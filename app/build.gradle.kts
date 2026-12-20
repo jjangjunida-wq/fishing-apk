@@ -20,6 +20,9 @@ android {
         targetSdk = 36
         versionCode = 21
         versionName = "1.8"
+        // Release keeps the original label; debug overrides it below so the test build
+        // is easy to tell apart on the home screen.
+        manifestPlaceholders["appLabel"] = "水深"
     }
 
     signingConfigs {
@@ -46,6 +49,9 @@ android {
         }
         getByName("debug") {
             // Signed with the default Android debug key, for phone testing.
+            // Separate package so the test APK installs side-by-side with com.susim.fishing.
+            applicationIdSuffix = ".test"
+            manifestPlaceholders["appLabel"] = "수심(테스트)"
         }
     }
 

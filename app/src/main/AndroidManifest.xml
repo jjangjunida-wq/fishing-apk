@@ -16,7 +16,7 @@
     <application
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="水深"
+        android:label="${appLabel}"
         android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
 
         <activity
