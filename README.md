@@ -12,7 +12,7 @@ GitHub Actions에서 자동으로 **release `.aab`** 와 **테스트용 debug `.
 | versionCode / versionName | `21` / `1.8` |
 | 앱 이름(label) | `水深` |
 | 실행 Activity | `com.fishing.sim.MainActivity` (원본과 동일한 클래스명) |
-| 화면 방향 | `landscape` (screenOrientation=6) |
+| 화면 방향 | `sensorLandscape` (screenOrientation=6, 센서에 따라 가로 좌우 회전) |
 | configChanges | `keyboardHidden\|orientation\|screenLayout\|screenSize\|smallestScreenSize` (0xda0) |
 | 테마 | `@android:style/Theme.NoTitleBar.Fullscreen` (0x01030007) |
 | 권한 | `INTERNET`, `VIBRATE` |

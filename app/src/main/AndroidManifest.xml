@@ -3,7 +3,7 @@
   Settings mirrored from the original APK's AndroidManifest.xml (package com.susim.fishing, versionCode 21, versionName 1.8):
     application : theme=@android:style/Theme.NoTitleBar.Fullscreen (0x01030007), label="水深",
                   icon=@mipmap/ic_launcher (0x7f010000), hardwareAccelerated=true
-    activity    : com.fishing.sim.MainActivity, exported=true, screenOrientation=landscape (6),
+    activity    : com.fishing.sim.MainActivity, exported=true, screenOrientation=sensorLandscape (6),
                   configChanges=keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize (0xda0)
     permissions : android.permission.INTERNET, android.permission.VIBRATE
   SDK levels are declared in app/build.gradle.kts (minSdk 21, compileSdk/targetSdk 36).
@@ -23,7 +23,7 @@
             android:name="com.fishing.sim.MainActivity"
             android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize"
             android:exported="true"
-            android:screenOrientation="landscape">
+            android:screenOrientation="sensorLandscape">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -37,6 +37,9 @@ android {
         getByName("release") {
             isMinifyEnabled = false
             isShrinkResources = false
+            // Keep the original ic_launcher.png byte-for-byte inside the .aab
+            // (no PNG re-compression by aapt2 crunching).
+            isCrunchPngs = false
             if (!releaseKeystorePath.isNullOrBlank()) {
                 signingConfig = signingConfigs.getByName("release")
             }
