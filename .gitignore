@@ -1,0 +1,18 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+app/build/
+local.properties
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Signing material must NEVER be committed to this public repo
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
