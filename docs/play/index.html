@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 수심 web build v1.9-web.20261222 (three.js r128 내장, v1.9 대형 업데이트: 그래픽·최적화·UI·사람·물고기) -->
+<!-- 수심 web build v1.9.1-web.20261222 (three.js r128 내장, v1.9.1 폴리시: 지느러미·꼬리·배지·어깨) -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -21,8 +21,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-version" content="v1.9-web.20261222">
-<meta name="build" content="v1.9-web.20261222">
+<meta name="game-version" content="v1.9.1-web.20261222">
+<meta name="build" content="v1.9.1-web.20261222">
 <style>
 :root{
  --ink:#eaf6f8;--ink2:#c6dde2;--mu:#8fb0b9;--ln:rgba(126,220,236,.18);--ln2:rgba(126,220,236,.32);
@@ -245,7 +245,7 @@ body.mob.pc #kw{}
 <div id="mdl" hidden><div id="mdlB"><div id="mdlT"></div><textarea id="mdlA" readonly rows="4"></textarea><div class="mdlR"><button id="mdlCp" hidden>복사</button><button id="mdlOk">확인</button><button id="mdlCx">취소</button></div></div></div>
 <div id="fl"></div><div id="phc" hidden></div>
 <div id="ou" hidden><div id="ouTop"><span class="ouLogo">水深</span><div id="ouNav"></div><span class="mu" id="ouC">재화 ∞ · 개발자 모드</span><button id="ouGo">낚시 시작</button></div><div id="ouBody"><div id="ouSide"><div id="ouSubs"></div><div id="ouL"></div><div class="mu" id="ouH"></div></div></div></div>
-<div id="sm"><div class="smb"><div class="smk">FISHING SIMULATOR · 水深</div><h1>수심</h1><div class="smr"></div><div class="sms">물을 읽는 낚시</div><div class="smc"><div id="ldw"><div id="ldb"><i id="ldi"></i></div><div id="ldt">불러오는 중 0%</div></div><button id="smGo" hidden><b>시작하기</b><span id="smD"></span></button></div><div class="smv"><span class="smb19">v1.9 대형 업데이트</span><span>v<span id="smVer"></span></span></div></div></div>
+<div id="sm"><div class="smb"><div class="smk">FISHING SIMULATOR · 水深</div><h1>수심</h1><div class="smr"></div><div class="sms">물을 읽는 낚시</div><div class="smc"><div id="ldw"><div id="ldb"><i id="ldi"></i></div><div id="ldt">불러오는 중 0%</div></div><button id="smGo" hidden><b>시작하기</b><span id="smD"></span></button></div><div class="smv"><span class="smb19">v1.9 대형 업데이트</span><span id="smVer" hidden></span></div></div></div>
 <div id="ui">
 <div class="r hudTop"><span class="chip" id="hT"></span><span class="chip" id="hW"></span><span class="chip" id="hC"></span><span class="chip" id="hL"></span><span class="chip" id="hLv"></span><span class="chip" id="hCo"></span><button id="upd" class="chip" hidden></button><button id="bP">채비·설정</button><button id="bShop">상점·의상</button><button id="bQ" hidden>수조</button></div>
 <div id="pan" hidden>
@@ -298,7 +298,7 @@ body.mob.pc #kw{}
 </div>
 
 <script>
-try{console.log('[수심] web build v1.9-web.20261222');console.log('[수심] '+('1.9')+' (번들 three.js 포함)')}catch(e){}
+try{console.log('[수심] web build v1.9.1-web.20261222');console.log('[수심] '+('1.9.1')+' (번들 three.js 포함)')}catch(e){}
 (function(){var t=0,v=0,done=false,fail=false,i=document.getElementById('ldi'),x=document.getElementById('ldt');
 window.ldSet=function(p){t=Math.max(t,p)};
 function f(){if(fail)return;v+=(t-v)*.22+.6;if(v>t)v=t;i.style.width=v+'%';x.textContent='불러오는 중 '+Math.floor(v)+'%';
@@ -307,7 +307,7 @@ function f(){if(fail)return;v+=(t-v)*.22+.6;if(v>t)v=t;i.style.width=v+'%';x.tex
 function err(){fail=true;x.textContent='3D 엔진을 불러오지 못했어요. 인터넷에 연결한 뒤 앱을 다시 실행해 주세요.';i.style.width='100%';i.style.background='#c0504d'}
 function run(){var el=document.createElement('script');el.textContent=document.getElementById('mainjs').textContent;document.body.appendChild(el)}
 ldSet(10);f();
-var sc=document.createElement('script');sc.src='three.min.js?v1.9-web.20261222';
+var sc=document.createElement('script');sc.src='three.min.js?v1.9.1-web.20261222';
 sc.onload=function(){ldSet(40);setTimeout(function(){requestAnimationFrame(function(){setTimeout(function(){try{run()}catch(e){err()}},30)})},30)};
 sc.onerror=err;document.head.appendChild(sc)})();
 </script>
@@ -420,8 +420,11 @@ for(let i=0;i<tp.count;i++)tp.setY(i,HF(tp.getX(i),tp.getZ(i)));
 TG.computeVertexNormals();
 const nr=TG.attributes.normal,col=new Float32Array(tp.count*3);
 function terCol(h,sl,k,x,mp,out,i){let c;
+ const ss=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
  if(mp){if(h<-.45)c=k>.6?[.09,.085,.075]:[.24,.2,.13];else if(sl>.32)c=[.25,.23,.2];else if(h<.5)c=[.5,.44,.31];else if(x<26)c=[.24,.24,.23];else c=[.13+.05*k,.19+.06*k,.08]}
- else{if(h<-.45)c=[.06,.055,.04];else if(sl>.3)c=[.23,.21,.18];else if(h<.42)c=[.46,.4,.29];else if(h<.9)c=[.14+.05*k,.22+.07*k,.07+.03*k];else c=[.08+.05*k,.18+.07*k,.05+.02*k]}
+ else if(h<-.45)c=[.06,.055,.04];
+ else{const rock=ss(.17,.40,sl),sand=1-ss(.34,.58,h),deep=ss(.72,1.05,h),g=[.13+.05*k,.21+.07*k,.065+.03*k],g2=[.075+.045*k,.17+.065*k,.045+.02*k],sa=[.46,.4,.29],rk=[.225,.205,.175];
+  c=g.map((v,j)=>v+(g2[j]-v)*deep);c=c.map((v,j)=>v+(sa[j]-v)*sand);c=c.map((v,j)=>v+(rk[j]-v)*rock*(1-sand*.65))}
  const v=.92+.16*Math.sin(x*1.3)*Math.cos(h*2.1+k*5);out[i*3]=c[0]*v;out[i*3+1]=c[1]*v;out[i*3+2]=c[2]*v}
 for(let i=0;i<tp.count;i++){const h=tp.getY(i),sl=1-nr.getY(i),k=Math.sin(tp.getX(i)*1.7)*Math.sin(tp.getZ(i)*2.3)*.5+.5;
 terCol(h,sl,k,tp.getX(i),0,col,i)}
@@ -652,14 +655,15 @@ function fishTex(j){const P=FMB[j],X=FXof(j),c=document.createElement('canvas');
  // eye socket halo at u≈.105
  [1,-1].forEach(sd=>{x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(px(.105),half+sd*py(X.fl?.32:.30),W*.022,half*.16,0,0,7);x.fill()});
  const t=new T3.CanvasTexture(c);t.encoding=T3.sRGBEncoding;t.anisotropy=4;return t}
-function finTexF(col,face){return cvs(128,64,(x,w,h)=>{const g=x.createLinearGradient(0,h,0,0);g.addColorStop(0,col);g.addColorStop(.55,col);g.addColorStop(.9,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h);x.lineWidth=1.4;for(let k=0;k<=16;k++){x.strokeStyle=k%2?'rgba(255,255,255,.26)':'rgba(10,10,10,.30)';x.beginPath();x.moveTo(k*w/16,h);x.lineTo(k*w/16+(k-8)*1.6,0);x.stroke()}x.strokeStyle='rgba(0,0,0,.25)';x.strokeRect(0,0,w,h);if(face){x.fillStyle='rgba(255,255,255,.16)';x.fillRect(0,0,w,h)}},'ff'+col+(face||0))}
+function finTexF(col,face){const n=parseInt(col.slice(1),16),rg=a=>'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')';return cvs(128,64,(x,w,h)=>{const g=x.createLinearGradient(0,h,0,0);g.addColorStop(0,rg(1));g.addColorStop(.30,rg(1));g.addColorStop(.74,rg(.96));g.addColorStop(.90,rg(.62));g.addColorStop(.97,rg(.28));g.addColorStop(1,rg(0));x.fillStyle=g;x.fillRect(0,0,w,h);x.lineWidth=1.2;for(let k=0;k<=16;k++){x.strokeStyle=k%2?'rgba(255,255,255,.15)':'rgba(10,10,10,.20)';x.beginPath();x.moveTo(k*w/16,h);x.lineTo(k*w/16+(k-8)*1.8,0);x.stroke()}const g2=x.createLinearGradient(0,h,0,h*.42);g2.addColorStop(0,'rgba(0,0,0,.30)');g2.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g2;x.fillRect(0,0,w,h);const g3=x.createLinearGradient(0,h*.42,0,0);g3.addColorStop(0,'rgba(255,255,255,0)');g3.addColorStop(.82,'rgba(255,255,255,.14)');g3.addColorStop(1,'rgba(255,255,255,.18)');x.fillStyle=g3;x.fillRect(0,0,w,h);if(face){x.fillStyle='rgba(255,255,255,.10)';x.fillRect(0,0,w,h)}},'ff'+col+(face||0))}
 function mkModel(j){const P=FMB[j],X=FXof(j);if(!FT[j])FT[j]=fishTex(j);
  const G=new T3.Group();
  if(X.pr==='ceph')return mkCeph(G,P,X,j);
- const H=X.h,W2=X.w,PR=FPROF(X.pr),up=t=>PR.up(t)*H,dn=t=>-PR.dn(t)*H,hw=t=>PR.hw(t)*W2;
+ const H=X.h,W2=X.w,PR=FPROF(X.pr),pw=X.fl?1.0:.86,up=t=>PR.up(t)*H,dn=t=>-PR.dn(t)*H,hw=t=>PR.hw(t)*W2;
+ const surfZ=(t,y)=>{const u=up(t),d=dn(t),R=y>=0?(u>1e-5?y/u:1):(d<-1e-5?y/d:1),c=Math.min(1,Math.abs(R));return hw(t)*Math.pow(Math.sqrt(Math.max(0,1-Math.pow(c,2/pw))),pw)};
  // ---------- body ----------
  const NS=46,NR=22,pos=[],uv=[],ix=[];
- for(let i=0;i<=NS;i++){const t=i/NS,x=0.5-t,u=up(t),d=dn(t),w=hw(t);const pw=X.fl?1.0:.86;
+ for(let i=0;i<=NS;i++){const t=i/NS,x=0.5-t,u=up(t),d=dn(t),w=hw(t);
   for(let r=0;r<=NR;r++){const a=r/NR*6.2831853,cy=Math.cos(a),sx=Math.sin(a);const yy=(cy>=0?u:d)*Math.pow(Math.abs(cy),pw);const zz=w*Math.pow(Math.abs(sx),pw)*Math.sign(sx||1);pos.push(x,yy,zz);uv.push(t,r/NR)}}
  for(let i=0;i<NS;i++)for(let r=0;r<NR;r++){const a=i*(NR+1)+r,b=a+NR+1;ix.push(a,b,a+1,b,b+1,a+1)}
  const bg=new T3.BufferGeometry();bg.setAttribute('position',new T3.Float32BufferAttribute(pos,3));bg.setAttribute('uv',new T3.Float32BufferAttribute(uv,2));bg.setIndex(ix);bg.computeVertexNormals();
@@ -668,17 +672,27 @@ function mkModel(j){const P=FMB[j],X=FXof(j);if(!FT[j])FT[j]=fishTex(j);
  // ---------- fins ----------
  const fc=X.finC||P.f;
  T3.__fm=T3.__fm||{};const fmat=(face)=>{const k='f'+fc+face;return T3.__fm[k]||(T3.__fm[k]=new T3.MeshStandardMaterial({map:finTexF(fc,face),color:0xffffff,transparent:true,alphaTest:.03,depthWrite:false,side:T3.DoubleSide,roughness:.5,envMapIntensity:.5}))};
- // polygon fin from base points (array [x,y]) and tip points ([x,y])
- const finPoly=(base,tip,parent,face,bend,zz)=>{
+ // polygon fin from base(root)-tip(free edge) polylines. uv: u along the fin, v 0(root)->1(free edge): opaque root, rays, transparent edge.
+ // mode: +1 dorsal / -1 anal (root and tip curves along x), 0 wing (root edge -> tips).
+ const finPoly=(base,tip,parent,face,bend,zz,mode)=>{
   const s=new T3.Shape();base.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));for(let i=tip.length-1;i>=0;i--)s.lineTo(tip[i][0],tip[i][1]);
-  const sg=new T3.ShapeGeometry(s),p=sg.attributes.position,uu=sg.attributes.uv;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-  for(let i=0;i<p.count;i++){x0=Math.min(x0,p.getX(i));x1=Math.max(x1,p.getX(i));y0=Math.min(y0,p.getY(i));y1=Math.max(y1,p.getY(i))}
-  for(let i=0;i<p.count;i++){uu.setXY(i,(p.getY(i)-y0)/(y1-y0||1),(p.getX(i)-x0)/(x1-x0||1));if(bend){const d=Math.abs(p.getY(i)-y0)/(y1-y0||1);p.setZ(i,(p.getX(i)-(x0+x1)/2)*(bend)*(1-d*.3))}}
+  const sg=new T3.ShapeGeometry(s),p=sg.attributes.position,uu=sg.attributes.uv;let x0=1e9,x1=-1e9;
+  for(let i=0;i<p.count;i++){x0=Math.min(x0,p.getX(i));x1=Math.max(x1,p.getX(i))}
+  const bl=base.slice().sort((a,b)=>a[0]-b[0]),tl=tip.slice().sort((a,b)=>a[0]-b[0]);
+  const lerp=(L,x)=>{const n=L.length;if(n===1||x<=L[0][0])return L[0][1];if(x>=L[n-1][0])return L[n-1][1];let k=0;while(k<n-2&&L[k+1][0]<x)k++;const A=L[k],B=L[k+1];return A[1]+(B[1]-A[1])*((x-A[0])/((B[0]-A[0])||1))};
+  let bcx=0,bcy=0,tcx=0,tcy=0;base.forEach(q=>{bcx+=q[0];bcy+=q[1]});tip.forEach(q=>{tcx+=q[0];tcy+=q[1]});bcx/=base.length;bcy/=base.length;tcx/=tip.length;tcy/=tip.length;
+  const dl=Math.hypot(tcx-bcx,tcy-bcy)||1,ddx=(tcx-bcx)/dl,ddy=(tcy-bcy)/dl,ppx=-ddy,ppy=ddx;
+  const tt=[];let tmn=1e9,tmx=-1e9;for(let i=0;i<p.count;i++){const v=(p.getX(i)-bcx)*ppx+(p.getY(i)-bcy)*ppy;tt.push(v);if(!mode){tmn=Math.min(tmn,v);tmx=Math.max(tmx,v)}}
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);let h,u;
+   if(mode){const by=lerp(bl,x),ty=lerp(tl,x);h=cC((y-by)*mode/(((ty-by)*mode)||1),0,1);u=(x-x0)/((x1-x0)||1);if(bend)p.setZ(i,(x-(x0+x1)/2)*bend*h)}
+   else{h=cC(((x-bcx)*ddx+(y-bcy)*ddy)/dl,0,1);u=(tt[i]-tmn)/((tmx-tmn)||1);if(bend)p.setZ(i,(x-(x0+x1)/2)*bend*(.25+.75*h))}
+   uu.setXY(i,u,h)}
   sg.computeVertexNormals();const m=new T3.Mesh(sg,fmat(face));m.position.z=zz||0;(parent||G).add(m);return m};
- // dorsal-type fin: along back (dir=+1) or belly (dir=-1)
+ // dorsal-type fin: the root is sunk well inside the body surface (halfH(x)) so it never floats at any angle
  const finLong=(t0,t1,hh,shape,dir,parent,face,off)=>{
   const n=10,base=[],tip=[];const yOf=t=>dir>0?up(t):dn(t);const sd=dir>0?1:-1;
-  for(let k=0;k<=n;k++){const u=k/n,t=t0+(t1-t0)*u,xx=0.5-t;base.push([xx,yOf(t)-sd*.006])}
+  const ins=t=>{const y=Math.abs(yOf(t));return Math.min(y*.5,Math.max(.011,y*.26))};
+  for(let k=0;k<=n;k++){const u=k/n,t=t0+(t1-t0)*u,xx=0.5-t;base.push([xx,yOf(t)-sd*ins(t)])}
   for(let k=n;k>=0;k--){const u=k/n,t=t0+(t1-t0)*u,xx=0.5-t;let pf;
    if(shape==='spiny')pf=.50+.50*Math.pow(1-u,.6)+.06*Math.abs(Math.sin(u*Math.PI*Math.max(2,Math.round((t1-t0)*26))));
    else if(shape==='sail')pf=.25+.75*Math.pow(Math.sin(Math.PI*Math.min(1,u*1.02)),.55);
@@ -686,60 +700,66 @@ function mkModel(j){const P=FMB[j],X=FXof(j);if(!FT[j])FT[j]=fishTex(j);
    else if(shape==='shark')pf=Math.pow(1-u,.75)*1.0;
    else pf=.55+.45*Math.pow(Math.sin(Math.PI*u),.7);
    const eh=hh*pf*(shape==='spiny'?1:Math.pow(Math.sin(Math.PI*Math.min(1,u*.96+.02)),.35));
-   tip.push([xx-(shape==='spiny'||shape==='shark'?.02*eh/hh*3:0),yOf(t)+sd*(.01+eh)+ (off||0)])}
-  return finPoly(base,tip,parent,face,shape==='sail'?.4:.12,0)};
- // tail
- const tailG=new T3.Group();tailG.position.set(-.495,0,0);G.add(tailG);G.userData.tail=tailG;
- const hpe=Math.abs(up(.98))+Math.abs(dn(.98));
+   tip.push([xx-(shape==='spiny'||shape==='shark'?.02*eh/hh*3:0),yOf(t)+sd*(eh+.005)+(off||0)])}
+  return finPoly(base,tip,parent,face,shape==='sail'?.4:.12,0,sd)};
+ // tail — real proportions: tail height ≈ 0.7–1.0× body depth, smooth taper, alpha fades toward the trailing edge
+ const tailG=new T3.Group();tailG.position.set(-.46,0,0);G.add(tailG);G.userData.tail=tailG;
+ const hpe=Math.abs(up(.96))+Math.abs(dn(.96));
  const TT=X.tail,ts=X.tailS||.6;
- {const L=.22*ts+ts*.03;
+ {let Dm=0;for(let k=0;k<=40;k++){const t=k/40;Dm=Math.max(Dm,up(t)-dn(t))}
+  const tf=TT==='lunate'?.97:TT==='round'?.92:TT==='fan'?.92:TT==='shark'?1.0:TT==='fork'?1.0:.9;
+  const lf=TT==='lunate'?.50:TT==='round'?.62:TT==='fan'?.55:TT==='shark'?.72:TT==='fork'?.52:.55;
+  const Tall=Dm*(.68+.30*ts)*tf,T=Tall/2,L=Math.max(Tall*lf,.055);
   const mf=fmat(1);
-  const mkTail=(pts)=>{const sh=new T3.Shape();pts.forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));sh.closePath();const sg=new T3.ShapeGeometry(sh);const pp=sg.attributes.position,uu=sg.attributes.uv;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<pp.count;i++){x0=Math.min(x0,pp.getX(i));x1=Math.max(x1,pp.getX(i));y0=Math.min(y0,pp.getY(i));y1=Math.max(y1,pp.getY(i))}for(let i=0;i<pp.count;i++)uu.setXY(i,(pp.getY(i)-y0)/(y1-y0||1),(pp.getX(i)-x0)/(x1-x0||1));const m=new T3.Mesh(sg,mf);tailG.add(m);return m};
-  if(TT==='fork'||TT==='lunate'){const T=H*(TT==='lunate'?1.45:1.12)*ts*1.7+ts*.03,r=Math.max(hpe*.5,.012),fk=TT==='lunate'?.55:.42;
-   mkTail([[0,r],[-L*.35,T*.5],[-L*.78,T*.9],[-L*1.02,T],[-L*.78,T*.55],[-L*.52,T*.18],[-L*fk,0],[-L*.52,-T*.18],[-L*.78,-T*.55],[-L*1.02,-T],[-L*.78,-T*.9],[-L*.35,-T*.5],[0,-r]])}
-  else if(TT==='fan'||TT==='round'){const T=H*(TT==='fan'?1.15:1.05)*ts*1.75+ts*.04,r=Math.max(hpe*.55,.014);
-   mkTail([[0,r],[-L*.3,T*.72],[-L*.72,T*.85],[-L*.98,T*.45],[-L*1.02,0],[-L*.98,-T*.45],[-L*.72,-T*.85],[-L*.3,-T*.72],[0,-r]])}
-  else if(TT==='shark'){const T=H*1.35*ts*1.85,r=Math.max(hpe*.55,.014);
-   mkTail([[0,r],[-L*.25,T*.25],[-L*.62,T*.75],[-L*1.18,T],[-L*.8,T*.62],[-L*.55,T*.25],[-L*.5,r*.2],[-L*.62,-T*.35],[-L*.68,-T*.52],[-L*.45,-T*.4],[-L*.22,-T*.15],[0,-r]])}
+  const mkTail=(pts)=>{const sh=new T3.Shape();pts.forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));sh.closePath();const sg=new T3.ShapeGeometry(sh);const pp=sg.attributes.position,uu=sg.attributes.uv;let y0=1e9,y1=-1e9,xmn=1e9;for(let i=0;i<pp.count;i++){y0=Math.min(y0,pp.getY(i));y1=Math.max(y1,pp.getY(i));xmn=Math.min(xmn,pp.getX(i))}for(let i=0;i<pp.count;i++)uu.setXY(i,(pp.getY(i)-y0)/(y1-y0||1),Math.min(1,Math.max(0,-pp.getX(i)/(Math.abs(xmn)||1))));const m=new T3.Mesh(sg,mf);tailG.add(m);return m};
+  if(TT==='fork'||TT==='lunate'){const r=Math.max(hpe*.42,.008),lu=TT==='lunate',fk=lu?.58:.44;
+   const lead=lu?[[0,r],[-.20*L,.26*T],[-.46*L,.62*T],[-.74*L,.90*T],[-.96*L,.99*T],[-L,T]]:[[0,r],[-.26*L,.36*T],[-.58*L,.72*T],[-.86*L,.94*T],[-L,T]];
+   const trail=lu?[[-.86*L,.78*T],[-.72*L,.50*T],[-.64*L,.22*T],[-fk*L,0]]:[[-.82*L,.68*T],[-.66*L,.40*T],[-.52*L,.16*T],[-fk*L,0]];
+   const up=lead.concat(trail);mkTail(up.concat(up.slice(1,-1).reverse().map(([x,y])=>[x,-y])).concat([[0,-r]]))}
+  else if(TT==='fan'||TT==='round'){const r=Math.max(hpe*.42,.008);
+   const up=[[0,r],[-.14*L,r+(T-r)*.28],[-.34*L,r+(T-r)*.66],[-.56*L,r+(T-r)*.93],[-.74*L,T*.985],[-.88*L,T*.86],[-.96*L,T*.60],[-.99*L,T*.32],[-L,T*.12],[-.96*L,0]];
+   mkTail(up.concat(up.slice(1,-1).reverse().map(([x,y])=>[x,-y])).concat([[0,-r]]))}
+  else if(TT==='shark'){const r=Math.max(hpe*.42,.008),Tu=Tall*.56,Tl=Tall*.40;
+   const up=[[0,r],[-.22*L,Tu*.30],[-.52*L,Tu*.64],[-.88*L,Tu*.92],[-1.04*L,Tu],[-.90*L,Tu*.80],[-.70*L,Tu*.46],[-.54*L,Tu*.16],[-.50*L,Tl*.10]];
+   const lo=[[-.54*L,-Tl*.30],[-.60*L,-Tl*.56],[-.64*L,-Tl*.80],[-.62*L,-Tl],[-.50*L,-Tl*.72],[-.34*L,-Tl*.44],[-.16*L,-Tl*.20],[0,-r]];
+   mkTail(up.concat(lo))}
  }
  // dorsal / second dorsal / third dorsal
  const D=X.dor;if(D)finLong(D[1],D[2],D[3],D[0],1,G,0);
- const offD=X.fl?hw(.5)+.002:0;
- if(D&&X.fl)finLong(D[1],D[2],D[3],D[0],1,G,0);
  if(X.dor2)finLong(X.dor2[1],X.dor2[2],X.dor2[3],X.dor2[0],1,G,0);
  if(X.dor3)finLong(X.dor3[1],X.dor3[2],X.dor3[3],X.dor3[0],1,G,0);
  if(X.anal)finLong(X.anal[1],X.anal[2],X.anal[3],X.anal[0],-1,G,0);
  if(X.anal1)finLong(X.anal1[1],X.anal1[2],X.anal1[3],X.anal1[0],-1,G,0);
  // adipose fin (trout)
- if(X.ab){const t=.82,xx=.5-t;finPoly([[xx-.02,up(t)-.005]],[[xx+.01,up(t)+.022],[xx-.05,up(t)+.03]],G,0,0)}
+ if(X.ab){const t=.82,xx=.5-t,uy=up(t),ins=Math.max(.012,uy*.3);finPoly([[xx-.004,uy-ins],[xx-.048,uy-ins]],[[xx+.008,uy+.020],[xx-.026,uy+.030],[xx-.056,uy+.018]],G,0,0)}
  // finlets (tuna / mackerel)
  if(X.finlets){for(let k=0;k<7;k++){const t=.60+k*.052;const xx=.5-t;const hf=H*.34*(1-k*.05);const fm2=X.finY?fmat(1):fmat(0);
-   [[1,0],[ -1,0.0]].forEach(([dir])=>{const yb=dir>0?up(t):dn(t);const s=new T3.Shape();s.moveTo(xx+.02,yb);s.lineTo(xx-.015,yb+dir*hf);s.lineTo(xx-.035,yb);s.closePath();const mf=new T3.Mesh(new T3.ShapeGeometry(s),fm2);G.add(mf)})}}
- // pectoral fins
- if(X.pec&&X.pec!=='none'){const t=.235,xx=.5-t,yy=dn(t)*.52,zz=hw(t)*.92;
+   [[1,0],[ -1,0.0]].forEach(([dir])=>{const yv=dir>0?up(t):dn(t),yb=yv-dir*Math.min(.012,Math.abs(yv)*.32);const s=new T3.Shape();s.moveTo(xx+.02,yb);s.lineTo(xx-.015,yv+dir*hf);s.lineTo(xx-.035,yb);s.closePath();const mf=new T3.Mesh(new T3.ShapeGeometry(s),fm2);G.add(mf)})}}
+ // pectoral fins: root group anchored inside the flank (surface z at that height), blade swings out
+ if(X.pec&&X.pec!=='none'){const t=.235,xx=.5-t,yy=dn(t)*.52,zs=Math.max(surfZ(t,yy),hw(t)*.35);
   [-1,1].forEach(sd=>{let base,tip;const p=X.pec;
-   if(p==='long'){base=[[xx+.02,yy-.005],[xx+.02,yy+.02]];tip=[[xx-.09,yy+.005],[xx-.15,yy-.02],[xx-.10,yy-.055],[xx-.03,yy-.035]]}
-   else if(p==='short'){base=[[xx+.01,yy-.005],[xx+.01,yy+.015]];tip=[[xx-.05,yy+.008],[xx-.085,yy-.012],[xx-.05,yy-.03]]}
-   else if(p==='sickle'){base=[[xx+.01,yy-.006],[xx+.01,yy+.016]];tip=[[xx-.06,yy+.01],[xx-.16,yy-.045],[xx-.16,yy-.075],[xx-.07,yy-.035]]}
-   else{base=[[xx+.015,yy-.006],[xx+.015,yy+.02]];tip=[[xx-.055,yy+.008],[xx-.095,yy-.018],[xx-.07,yy-.048],[xx-.02,yy-.03]]}
-   const m=finPoly(base,tip,G,0,.15,sd*zz);m.rotation.y=sd*(p==='sickle'?.5:.42);m.rotation.z=-.18;m.position.x=0})
+   if(p==='long'){base=[[.02,-.005],[.02,.02]];tip=[[-.09,.005],[-.15,-.02],[-.10,-.055],[-.03,-.035]]}
+   else if(p==='short'){base=[[.01,-.005],[.01,.015]];tip=[[-.05,.008],[-.085,-.012],[-.05,-.03]]}
+   else if(p==='sickle'){base=[[.01,-.006],[.01,.016]];tip=[[-.06,.01],[-.16,-.045],[-.16,-.075],[-.07,-.035]]}
+   else{base=[[.015,-.006],[.015,.02]];tip=[[-.055,.008],[-.095,-.018],[-.07,-.048],[-.02,-.03]]}
+   const g2=new T3.Group();g2.position.set(xx,yy,sd*zs*.70);finPoly(base,tip,g2,0,.15,0);g2.rotation.y=sd*(p==='sickle'?.5:.42);g2.rotation.z=-.18;G.add(g2)})
  }
  // pelvic fins
- if(X.pel!=='none'){const t=.36,xx=.5-t,yy=dn(t)+.004;[-1,1].forEach(sd=>{const base=[[xx+.012,yy+.004],[xx+.012,yy-.01]],tip=[[xx-.03,yy-.01],[xx-.055,yy-.045],[xx-.018,yy-.03]];const m=finPoly(base,tip,G,0,.1,sd*hw(t)*.5);m.rotation.x=sd*.85;m.rotation.z=-.3})}
+ if(X.pel!=='none'){const t=.36,xx=.5-t,yr=dn(t)+.020,zr=hw(t)*.34;[-1,1].forEach(sd=>{const g2=new T3.Group();g2.position.set(xx,yr,sd*zr);finPoly([[.012,.004],[.012,-.008]],[[-.034,-.004],[-.066,-.022],[-.028,-.034]],g2,0,.1,0);g2.rotation.x=-sd*.6;g2.rotation.z=-.25;G.add(g2)})}
  // bill (marlin)
  if(X.bill){const b=new T3.Mesh(new T3.ConeGeometry(.013,X.bill,10).rotateZ(-Math.PI/2).translate(.5+X.bill/2-.02,H*.06,0),new T3.MeshStandardMaterial({color:0x18202c,roughness:.35,envMapIntensity:.8}));G.add(b)}
  // barbels
- if(X.bb){const n=X.bb===2?4:2;for(let k=0;k<n;k++){const sd=k%2?1:-1,up2=k>=2;const pts=[new V(.47,up2?H*.02:-H*.08,sd*(up2?.02:.045)),new V(.50,-H*.05,sd*(up2?.05:.08)),new V(.54,-H*.16,sd*(up2?.10:.13)),new V(.55,-H*.27,sd*(up2?.12:.17))];const tb=new T3.Mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts),10,.006,6),new T3.MeshStandardMaterial({color:0x3a2c20,roughness:.6}));G.add(tb)}}
+ if(X.bb){const n=X.bb===2?4:2,t0=.03,rx=.5-t0,wy=hw(t0);for(let k=0;k<n;k++){const sd=k%2?1:-1,up2=k>=2;const ry=up2?up(t0)*.30:-dn(t0)*.32,rz=sd*wy*.62;const pts=[new V(rx,ry,rz),new V(rx+.022,ry*.9,rz+sd*(wy*.34+.004)),new V(rx+.05,ry-H*.06,rz+sd*(wy*.52+.010)),new V(rx+.068,ry-H*.17,rz+sd*(wy*.58+.018))];const tb=new T3.Mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts),10,.006,6),new T3.MeshStandardMaterial({color:0x3a2c20,roughness:.6}));G.add(tb)}}
  // gill plate highlight flap lines: thin dark tubes at t≈.155
- {const t=.152;[-1,1].forEach(sd=>{const pts=[];for(let k=0;k<=6;k++){const a=-.9+k*.3;pts.push(new V(.5-t+(k-3)*.004,Math.sin(a)*H*.62*PR.up(t)*1.2,(sd)*(hw(t)*Math.cos(a*.55)*.99)))}
+ {const t=.152;[-1,1].forEach(sd=>{const pts=[];for(let k=0;k<=6;k++){const a=-.9+k*.3,yy=Math.sin(a)*up(t)*.68,xx=.5-t+(k-3)*.004;pts.push(new V(xx,yy,sd*(surfZ(.5-xx,yy)+.0006)))}
   const gm=new T3.Mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(pts),12,.0032,5),new T3.MeshStandardMaterial({color:0x1b1b1b,roughness:.7,transparent:true,opacity:.35}));G.add(gm)})}
  // eyes
  const eyeR=X.eye||H*.085;const et=.105,etx=.5-et,eY=X.fl?0:up(.11)*.34;
  const eyeSide=[1,-1];
- (X.fl?[1]:eyeSide).forEach(sd=>{const zz=sd*Math.max(hw(et)*.86,.045);const e=new T3.Mesh(new T3.SphereGeometry(eyeR,16,12),new T3.MeshStandardMaterial({color:0xb8a47a,roughness:.25,envMapIntensity:.9}));if(X.fl){e.position.set(etx,etx*0+.0+up(.11)*.56,hw(.11)*.62);e.scale.set(1,1,.7)}else{e.position.set(etx,eY,zz*.92)}
+ (X.fl?[1]:eyeSide).forEach(sd=>{const zs=X.fl?hw(.11)*.62:Math.max(surfZ(et,eY),eyeR*.35);const ez=X.fl?zs:Math.max(zs-eyeR*.30,0)*sd;const e=new T3.Mesh(new T3.SphereGeometry(eyeR,16,12),new T3.MeshStandardMaterial({color:0xb8a47a,roughness:.25,envMapIntensity:.9}));if(X.fl){e.position.set(etx,up(.11)*.56,zs);e.scale.set(1,1,.7)}else{e.position.set(etx,eY,ez)}
   G.add(e);
   const q=new T3.Mesh(new T3.CircleGeometry(eyeR*.86,20),new T3.MeshBasicMaterial({map:eyeTex(),transparent:true,depthWrite:false}));q.renderOrder=3;
-  if(X.fl){q.position.set(etx,e.position.y+eyeR*.42,e.position.z+eyeR*.55);q.rotation.x=-1.1}else{q.position.set(etx,eY,zz*.92+sd*eyeR*.93);if(sd<0)q.rotation.y=Math.PI}
+  if(X.fl){q.position.set(etx,e.position.y+eyeR*.42,e.position.z+eyeR*.55);q.rotation.x=-1.1}else{q.position.set(etx,eY,ez+sd*eyeR*.90);if(sd<0)q.rotation.y=Math.PI}
   G.add(q)});
  // scutes on caudal peduncle (horse mackerel / jack)
  if(X.scute){for(let k=0;k<8;k++){const t=.72+k*.03,xx=.5-t;[-1,1].forEach(sd=>{const m=new T3.Mesh(new T3.BoxGeometry(.012,.02,.008),new T3.MeshStandardMaterial({color:0xd8c050,roughness:.4}));m.position.set(xx,-H*.02,sd*hw(t)*.92);G.add(m)})}}
@@ -1425,8 +1445,8 @@ function mkChar(o){
   {y:1.18,a:.164,bf:.108,bb:.108,e:2.35,cz:.002},
   {y:1.28,a:.178,bf:.116,bb:.114,e:2.45,cz:.004},
   {y:1.37,a:.192,bf:.120,bb:.118,e:2.5,cz:.004},
-  {y:1.44,a:.200,bf:.112,bb:.114,e:2.55,cz:.002},
-  {y:1.485,a:.182,bf:.094,bb:.100,e:2.4},
+  {y:1.44,a:.197,bf:.112,bb:.114,e:2.3,cz:.002},
+  {y:1.485,a:.172,bf:.094,bb:.100,e:2.2},
   {y:1.52,a:.112,bf:.068,bb:.076,e:2.15},
   {y:1.548,a:.060,bf:.056,bb:.060,e:2}];
  const sec=(y,t)=>{let i=0;while(i<TT.length-2&&TT[i+1].y<y)i++;const A=TT[i],B=TT[i+1],u=cC((y-A.y)/(B.y-A.y),0,1),L=k=>A[k]+((B[k]||0)-(A[k]||0))*u;
@@ -1451,6 +1471,7 @@ function mkChar(o){
    const cuff=rub?P.slice(0,13):P;
    const gleg=tubeG(cuff,u=>legR(rub?u*.80:u)+pad+(bt==='jeans'?.004*Math.sin(u*22):0),new V(0,0,1),20);
    add(paint(gleg),M.bot);
+   if(rub)add(tubeG(P.slice(11,13),u=>legR((11+u*2)/16*.8)+pad+.006,new V(0,0,1),18),M.botD);
    if(bt==='bibs'){const gp=tubeG(P.slice(0,13),u=>legR(u*.8)+.026,new V(0,0,1),18);gp.translate(sd*.004,0,0);add(gp,M.botD).visible=false}
    if(!rub)add(tubeG(P.slice(14),u=>.040+.004*Math.sin(u*Math.PI),new V(0,0,1),14),M.skin);
    if(bt==='cargo'){const px=sd*.112;add(new T3.SphereGeometry(1,12,10).scale(.014,.075,.058),M.pk,px,.66,.035);add(new T3.SphereGeometry(1,10,8).scale(.016,.02,.06),M.botD,px,.725,.035)}
@@ -1459,9 +1480,9 @@ function mkChar(o){
   // boots / shoes
   const fx=sd*.088;
   if(rub){
-   const sh2=[{y:.055,a:.060,bf:.062,bb:.058,cx:0,cz:.010,e:2.2},{y:.14,a:.062,bf:.066,bb:.058,cz:.008,e:2.2},{y:.26,a:.066,bf:.070,bb:.060,cz:.004,e:2.2},{y:.34,a:.070,bf:.074,bb:.064,cz:0,e:2.2},{y:.355,a:.072,bf:.076,bb:.066,e:2.2},{y:.375,a:.066,bf:.070,bb:.060,e:2.1}];
+   const sh2=[{y:.055,a:.060,bf:.062,bb:.058,cx:0,cz:.010,e:2.2},{y:.14,a:.062,bf:.066,bb:.058,cz:.008,e:2.2},{y:.26,a:.066,bf:.070,bb:.060,cz:.004,e:2.2},{y:.34,a:.070,bf:.074,bb:.064,cz:0,e:2.2},{y:.352,a:.0715,bf:.0755,bb:.0655,e:2.2},{y:.368,a:.070,bf:.074,bb:.064,e:2.2},{y:.382,a:.062,bf:.066,bb:.056,e:2.1}];
    add(loftY(sh2.map(s=>Object.assign({},s,{cx:fx}))),M.boot);
-   add(loftY([{y:.35,a:.073,bf:.077,bb:.067,cx:fx,e:2.2},{y:.375,a:.076,bf:.080,bb:.070,cx:fx,e:2.2},{y:.385,a:.070,bf:.074,bb:.064,cx:fx,e:2.1}]),M.bootD);
+   add(loftY([{y:.346,a:.0725,bf:.0765,bb:.0665,cx:fx,e:2.2},{y:.368,a:.075,bf:.079,bb:.069,cx:fx,e:2.2},{y:.382,a:.068,bf:.072,bb:.062,cx:fx,e:2.1}]),M.bootD);
    const sl=[{z:-.072,cy:.052,w:.050,h:.045},{z:-.02,cy:.056,w:.058,h:.052},{z:.045,cy:.052,w:.060,h:.048},{z:.11,cy:.045,w:.058,h:.040},{z:.17,cy:.036,w:.050,h:.032},{z:.205,cy:.028,w:.034,h:.022}];
    add(loftZ(sl),M.boot,fx,0,0);
    add(loftZ(sl.map(s=>({z:s.z,cy:.014,w:s.w+.006,h:.018}))),M.sole,fx,0,0);
@@ -1662,11 +1683,11 @@ function mkChar(o){
   for(let it=0;it<3;it++)for(let k=1;k<n;k++){P[k]=new V((P[k-1].x+P[k].x*2+P[k+1].x)/4,(P[k-1].y+P[k].y*2+P[k+1].y)/4,(P[k-1].z+P[k].z*2+P[k+1].z)/4)}
   return P};
  // radius along arm: shoulder (deltoid) -> upper arm -> elbow -> forearm -> wrist
- const armR=u=>u<.09?.047+.018*Math.sin(u/.09*Math.PI/2):u<.34?.065-.015*((u-.09)/.25):u<.50?.050-.005*((u-.34)/.16):u<.60?.045+.004*Math.sin((u-.5)*15.7):u<.86?.049-.010*((u-.6)/.26):u<.93?.039-.007*((u-.86)/.07):.032;
+ const armR=u=>u<.11?.040+.014*Math.sin(u/.11*Math.PI/2):u<.34?.054-.004*((u-.11)/.23):u<.50?.050-.005*((u-.34)/.16):u<.60?.045+.004*Math.sin((u-.5)*15.7):u<.86?.049-.010*((u-.6)/.26):u<.93?.039-.007*((u-.86)/.07):.032;
  g.userData.pose=p=>{
   armMeshes.forEach(m=>{armsG.remove(m);if(m.geometry&&m.geometry.dispose)m.geometry.dispose()});armMeshes=[];
   [-1,1].forEach((sd,hi)=>{
-   const S0=new V(sd*.168,1.447,0);let E,Hh,curl,roll;
+   const S0=new V(sd*.158,1.428,0);let E,Hh,curl,roll;
    if(p==='hold'){E=new V(sd*.275,1.16,.14);Hh=new V(sd*.115,1.085,.33);curl=[.60,.85,.55];roll=sd*1.15}
    else if(p==='cheer'){E=new V(sd*.30,1.42,.09);Hh=new V(sd*.24,1.70,.10);curl=[.45,.55,.4];roll=0}
    else if(p==='cast'){E=new V(sd*.30,1.30,.16);Hh=new V(sd*.12,1.52,.30);curl=[.75,.9,.6];roll=sd*1.1}
@@ -1795,8 +1816,8 @@ $('ouGo').onclick=ouClose;$('bShop').onclick=()=>ouOpen(false);
 /* ===== 버전 확인 =====
    새 버전을 배포할 때 아래 LATEST_VER / LATEST_URL / LATEST_NOTE만 바꿔서 다시 드리면,
    예전 버전을 쓰는 사람 화면에 업데이트 안내가 뜹니다. (자동 설치는 보안상 앱이 직접 할 수 없어서, 링크로 안내합니다) */
-const GAME_VER='1.9';
-const LATEST_VER='1.9';
+const GAME_VER='1.9.1';
+const LATEST_VER='1.9.1';
 const LATEST_URL='';
 const LATEST_NOTE='';
 function verNewer(a,b){const pa=a.split('.').map(Number),pb=b.split('.').map(Number);for(let i=0;i<Math.max(pa.length,pb.length);i++){const x=pa[i]||0,y=pb[i]||0;if(x!==y)return x>y}return false}
