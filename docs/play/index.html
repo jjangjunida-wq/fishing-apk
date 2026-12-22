@@ -1069,7 +1069,7 @@ const FX={
   metal:.14,rough:.53,lush:.34,eye:.019,et:.085,ev:.35,oper:.20,mouth:{t:.105,v0:.58,v1:.46,g:.115},
   tail:['round',.65],dor:['spiny',.25,.54,.08],dor2:['soft',.56,.76,.055],anal:['spiny',.58,.82,.06],pec:'round',pel:'small',bh:['DIVE','RUN','TIRED']},
  '참돔':{pr:{D:.40,us:.55,w:.095,pk:.36,snD:.18,snV:.17,mid:.84,ped:.27,pw:.8},
-  col:{bk:'#bf5a5a',fl:'#e59a8c',lo:'#f4d2c6',bl:'#f9e8e0'},fc:'#c85a50',pat:'rd',sc:.016,scA:.85,
+  col:{bk:'#b55355',fl:'#dd948a',lo:'#f0cdc2',bl:'#f7e6de'},fc:'#c85a50',pat:'rd',sc:.016,scA:.85,
   metal:.36,rough:.42,lush:.46,eye:.015,et:.086,ev:.36,oper:.19,mouth:{t:.06,v0:.62,v1:.55,g:.075},
   tail:['fork',.68],dor:['spiny',.28,.70,.082],anal:['spiny',.60,.84,.055],pec:'long',pel:'small',bh:['RUN','JUMP','TIRED']},
  '고등어':{pr:{D:.23,us:.53,w:.088,pk:.33,snD:.18,snV:.16,mid:.62,ped:.16,pw:.95},
@@ -1178,6 +1178,8 @@ function fishTex(j){
   const sg=x.createLinearGradient(0,0,W,0); sg.addColorStop(0,'rgba(255,255,255,.08)'); sg.addColorStop(.3,'rgba(255,255,255,0)'); sg.addColorStop(.86,'rgba(0,0,0,.05)'); sg.addColorStop(1,'rgba(0,0,0,.16)');
   x.fillStyle=sg; x.fillRect(0,0,W,H);
   const both=(ctx,Hh,fn)=>{[1,-1].forEach(s=>{ctx.save(); if(s<0){ctx.translate(0,Hh); ctx.scale(1,-1);} fn(); ctx.restore()})};
+  /* organic tone variation */
+  both(x,H,()=>{for(let k=0;k<16;k++){const u=R(),v=R(),rr=.05+R()*.09; const g2=x.createRadialGradient(u*W,v*half,0,u*W,v*half,rr*W); const dk=R()<.5; g2.addColorStop(0,dk?'rgba(0,0,0,.07)':'rgba(255,255,255,.06)'); g2.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g2; x.fillRect(u*W-rr*W,v*half-rr*W,rr*W*2,rr*W*2)}});
   /* --- scales: diffuse + bump + roughness --- */
   const scF=X.sc||0, scA=(X.scA!=null?X.scA:1);
   bx.fillStyle='rgb(128,128,128)'; bx.fillRect(0,0,BW,BHH);
@@ -1187,8 +1189,8 @@ function fishTex(j){
     const tile=(W2,hHalf,hs2,fn)=>{const step=hs2*.60, rH=hs2*.60, rr=Math.floor((hHalf-2)/rH);
       for(let r=rr;r>=0;r--){const cy=2+(r+.5)*rH, off=(r%2)*hs2*.5; for(let xx=-hs2+off;xx<W2+hs2;xx+=step){if(xx+hs2*.6<xHead*(W2/W))continue; fn(xx,cy,hs2)}}};
     both(x,H,()=>{tile(W,half,hs,(cx,cy,hs2)=>{const r2=hs2*.55;
-      x.strokeStyle='rgba(22,18,10,'+(.105*scA)+')'; x.lineWidth=Math.max(1,hs2*.055); x.beginPath(); x.arc(cx-hs2*.12,cy,r2,-1.22,1.22); x.stroke();
-      x.strokeStyle='rgba(255,248,230,'+(.075*scA)+')'; x.lineWidth=Math.max(.8,hs2*.035); x.beginPath(); x.arc(cx-hs2*.175,cy,r2*.88,-1.15,1.15); x.stroke();})});
+      x.strokeStyle='rgba(22,18,10,'+(.085*scA)+')'; x.lineWidth=Math.max(1,hs2*.05); x.beginPath(); x.arc(cx-hs2*.12,cy,r2,-1.22,1.22); x.stroke();
+      x.strokeStyle='rgba(255,248,230,'+(.060*scA)+')'; x.lineWidth=Math.max(.8,hs2*.032); x.beginPath(); x.arc(cx-hs2*.175,cy,r2*.88,-1.15,1.15); x.stroke();})});
     both(bx,BHH,()=>{tile(BW,bhalf,hs*.5,(cx,cy,hs2)=>{const sz=hs2*.6, g2=bx.createRadialGradient(cx-sz*.2,cy,sz*.05,cx-sz*.2,cy,sz*.70);
       g2.addColorStop(0,'rgba(255,255,255,1)'); g2.addColorStop(.60,'rgba(212,212,212,1)'); g2.addColorStop(.85,'rgba(84,84,84,1)'); g2.addColorStop(1,'rgba(26,26,26,1)');
       bx.fillStyle=g2; bx.beginPath(); bx.arc(cx-sz*.16,cy,sz*.72,0,7); bx.fill();})});
@@ -1201,7 +1203,7 @@ function fishTex(j){
   const barsV=(n,co,u0,u1,wf,v0,v1,al)=>{x.fillStyle=co; both(x,H,()=>{for(let k=0;k<n;k++){const u=u0+(u1-u0)*(k+.5)/n+(R()-.5)*.012; x.globalAlpha=al; x.beginPath(); x.ellipse(u*W,(v0+v1)*.5*half,wf*W,(v1-v0)*.5*half,0,0,7); x.fill()} x.globalAlpha=1})};
   const band=(vC,vT,co,u0,u1,al)=>{x.fillStyle=co; both(x,H,()=>{x.globalAlpha=al; x.beginPath(); x.ellipse((u0+u1)*.5*W,vC*half,(u1-u0)*.5*W,vT*half,0,0,7); x.fill(); x.globalAlpha=1})};
   const P=X.pat;
-  x.save(); x.beginPath(); x.rect(X.oper*W*.74,0,W-X.oper*W*.74,H); x.clip();
+  x.save(); x.beginPath(); x.rect(X.oper*W*.52,0,W-X.oper*W*.52,H); x.clip();
   if(P==='sc'){spots(30,'rgba(70,55,20,.30)',.12,.9,.06,.36,.004,.010,.45); band(.56,.018,'rgba(245,220,140,.28)',.16,.92,.5)}
   else if(P==='scC'){spots(24,'rgba(52,36,10,.34)',.12,.9,.06,.42,.005,.012,.42); band(.56,.02,'rgba(245,210,120,.34)',.14,.92,.55); band(.62,.08,'rgba(255,235,170,.10)',.1,.92,.7)}
   else if(P==='bs'){both(x,H,()=>{for(let k=0;k<15;k++){const u=.20+k*.044+(R()-.5)*.02,v=.36+(R()-.5)*.13; x.fillStyle='rgba(24,36,18,'+(.32+R()*.32)+')'; x.beginPath(); x.ellipse(u*W,v*half,W*(.022+R()*.014),half*(.06+R()*.05),.1,0,7); x.fill()}}); band(.20,.13,'rgba(36,50,22,.32)',.08,.92,.6)}
@@ -1519,10 +1521,10 @@ function mkCeph(G,P,X,j){
     const col2=add(new T3.Mesh(new T3.SphereGeometry(.048,16,12),mat)); col2.position.set(.115,0,0); col2.scale.set(1.5,.92,.9);
     const head=add(new T3.Mesh(new T3.SphereGeometry(.062,18,14),mat)); head.position.set(.185,0,0); head.scale.set(1.12,.9,.98);
     eye(.235,.012,.052,1,.026,false); eye(.235,.012,.052,-1,.026,false);
-    for(let k=0;k<8;k++){const ang=k/8*6.2832+.22, spread=.045, len=.24+.03*(k%2);
+    for(let k=0;k<8;k++){const ang=k/8*6.2832+.22, spread=.062, len=.27+.035*(k%2);
       const pts=[new V(.235,Math.cos(ang)*.028,Math.sin(ang)*.030), new V(.235+len*.42,Math.cos(ang)*spread,Math.sin(ang)*spread), new V(.235+len*.8,Math.cos(ang)*spread*1.15+Math.sin(k)*.01,Math.sin(ang)*spread*1.15), new V(.235+len,Math.cos(ang)*spread*1.05-.015,Math.sin(ang)*spread*1.05+Math.sin(k*2)*.012)];
       add(new T3.Mesh(F21HOSE(pts,.0125,.0035,10),mat))}
-    [-1,1].forEach(sd=>{const pts=[new V(.245,.012,sd*.014), new V(.40,.006,sd*.028), new V(.56,-.01,sd*.038), new V(.66,-.015,sd*.042)];
+    [-1,1].forEach(sd=>{const pts=[new V(.245,.012,sd*.014), new V(.42,.006,sd*.032), new V(.60,-.012,sd*.046), new V(.72,-.018,sd*.052)];
       add(new T3.Mesh(F21HOSE(pts,.009,.003,12),mat));
       const cl=new T3.Mesh(new T3.SphereGeometry(.020,10,8),mat); cl.position.copy(pts[3]); cl.scale.set(1.9,.5,.9); add(cl)});
   } else if(kind===2){ /* 갑오징어 (cuttlefish) */
@@ -1532,7 +1534,7 @@ function mkCeph(G,P,X,j){
       const g2=new T3.ShapeGeometry(s); g2.rotateX(Math.PI/2); const mm=new T3.Mesh(g2,fm); mm.position.y=-.012; mm.position.z=sd*.004; if(sd<0)mm.scale.z=-1; add(mm)});
     const head=add(new T3.Mesh(new T3.SphereGeometry(.055,18,14),mat)); head.position.set(.165,0,0); head.scale.set(1.1,.86,.86);
     eye(.205,.010,.048,1,.030,true); eye(.205,.010,.048,-1,.030,true);
-    for(let k=0;k<8;k++){const ang=k/8*6.2832+.1, spread=.036, len=(k===2||k===5)?.18:.145;
+    for(let k=0;k<8;k++){const ang=k/8*6.2832+.1, spread=.045, len=(k===2||k===5)?.19:.165;
       const pts=[new V(.21,Math.cos(ang)*.02,Math.sin(ang)*.022), new V(.21+len*.5,Math.cos(ang)*spread*.9,Math.sin(ang)*spread*.9), new V(.21+len,Math.cos(ang)*spread*1.1-.006,Math.sin(ang)*spread*1.1)];
       add(new T3.Mesh(F21HOSE(pts,.011,.004,10),mat))}
     [-1,1].forEach(sd=>{const pts=[new V(.22,-.006,sd*.022), new V(.36,-.012,sd*.034), new V(.50,-.018,sd*.040), new V(.56,-.020,sd*.042)];
