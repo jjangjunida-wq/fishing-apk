@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 수심 web build v2.1.1-web.20261222 (three.js r128 내장, v2.1.1: 물고기 주둥이·비늘 긴급 교정) -->
+<!-- 수심 web build v2.2-web.20261222 (three.js r128 내장, v2.2: 진동 설정 존중·포획 결정 물고기 표시·실사 그래픽·낚싯대/릴/물고기 개편) -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -21,8 +21,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-version" content="v2.1.1-web.20261222">
-<meta name="build" content="v2.1.1-web.20261222">
+<meta name="game-version" content="v2.2-web.20261222">
+<meta name="build" content="v2.2-web.20261222">
 <style>
 :root{
  --ink:#eaf6f8;--ink2:#c6dde2;--mu:#8fb0b9;--ln:rgba(126,220,236,.18);--ln2:rgba(126,220,236,.32);
@@ -236,6 +236,20 @@ body.mob.pc #kw{}
  #ui>.r{gap:5px}
 }
 
+/* ===== v2.2 포획 결정 화면: 물고기를 화면 중앙에 크게, 카드는 하단 컴팩트 바 ===== */
+body.dec #ui{pointer-events:none}
+body.dec #ui>*:not(#cd){display:none!important}
+body.dec #msg{display:none!important}
+body.dec #cd{pointer-events:auto;width:min(560px,calc(100% - 20px));padding:7px 12px 8px;border-radius:16px;bottom:max(8px,env(safe-area-inset-bottom));background:rgba(7,22,30,.84);border-color:rgba(126,220,236,.3)}
+body.dec #cdn{font-size:19px;display:inline;line-height:1.1}
+body.dec #cde{display:inline;margin-left:8px;font-size:11px}
+body.dec #cdr{margin-top:0;font-size:12px;letter-spacing:2px}
+body.dec #cds{margin-top:0;font-size:11.5px}
+body.dec #cdpb,body.dec #cdt{display:none}
+body.dec #cd .row{margin-top:5px;gap:6px}
+body.dec #cd .row button{min-height:36px;font-size:13px}
+#bVib{min-height:34px;padding:5px 7px;font-size:13px}
+#bVib.off{opacity:.5}
 /* ===== v2.1 손맛·재미 UI ===== */
 #ga{width:220px!important;height:84px!important}
 #bH.hot{animation:hotPulse .5s ease-in-out infinite;background:linear-gradient(160deg,#ffd24a,#f09a1a)!important;color:#241500!important;border:none!important;font-weight:900!important;box-shadow:0 0 22px rgba(255,200,60,.7)}
@@ -296,9 +310,9 @@ body.mob.pc #kw{}
 <div id="mdl" hidden><div id="mdlB"><div id="mdlT"></div><textarea id="mdlA" readonly rows="4"></textarea><div class="mdlR"><button id="mdlCp" hidden>복사</button><button id="mdlOk">확인</button><button id="mdlCx">취소</button></div></div></div>
 <div id="fl"></div><div id="phc" hidden></div>
 <div id="ou" hidden><div id="ouTop"><span class="ouLogo">水深</span><div id="ouNav"></div><span class="mu" id="ouC">재화 ∞ · 개발자 모드</span><button id="ouGo">낚시 시작</button></div><div id="ouBody"><div id="ouSide"><div id="ouSubs"></div><div id="ouL"></div><div class="mu" id="ouH"></div></div></div></div>
-<div id="sm"><div class="smb"><div class="smk">FISHING SIMULATOR · 水深</div><h1>수심</h1><div class="smr"></div><div class="sms">물을 읽는 낚시</div><div class="smc"><div id="ldw"><div id="ldb"><i id="ldi"></i></div><div id="ldt">불러오는 중 0%</div></div><button id="smGo" hidden><b>시작하기</b><span id="smD"></span></button></div><div class="smv"><span class="smb19">v2.1 실사 물고기 · 손맛 업데이트</span><span id="smVer" hidden></span></div></div></div>
+<div id="sm"><div class="smb"><div class="smk">FISHING SIMULATOR · 水深</div><h1>수심</h1><div class="smr"></div><div class="sms">물을 읽는 낚시</div><div class="smc"><div id="ldw"><div id="ldb"><i id="ldi"></i></div><div id="ldt">불러오는 중 0%</div></div><button id="smGo" hidden><b>시작하기</b><span id="smD"></span></button></div><div class="smv"><span class="smb19">v2.2 실사 장비 · 그래픽 업글</span><span id="smVer" hidden></span></div></div></div>
 <div id="ui">
-<div class="r hudTop"><span class="chip" id="hT"></span><span class="chip" id="hW"></span><span class="chip" id="hC"></span><span class="chip" id="hL"></span><span class="chip" id="hLv"></span><span class="chip" id="hCo"></span><span class="chip" id="hCb" hidden></span><button id="upd" class="chip" hidden></button><button id="bMi">🎯 미션</button><button id="bSnd" title="소리 켜기/끄기">🔊</button><button id="bP">채비·설정</button><button id="bShop">상점·의상</button><button id="bQ" hidden>수조</button></div>
+<div class="r hudTop"><span class="chip" id="hT"></span><span class="chip" id="hW"></span><span class="chip" id="hC"></span><span class="chip" id="hL"></span><span class="chip" id="hLv"></span><span class="chip" id="hCo"></span><span class="chip" id="hCb" hidden></span><button id="upd" class="chip" hidden></button><button id="bMi">🎯 미션</button><button id="bSnd" title="소리 켜기/끄기">🔊</button><button id="bVib" title="진동 켜기/끄기">📳</button><button id="bP">채비·설정</button><button id="bShop">상점·의상</button><button id="bQ" hidden>수조</button></div>
 <div id="pan" hidden>
 <div class="pnH"><b>채비 · 설정</b><button id="pnX">닫기</button></div>
 <div class="pnG">
@@ -335,7 +349,7 @@ body.mob.pc #kw{}
 <canvas id="sn" class="hud" width="220" height="110"></canvas>
 <canvas id="ga" class="hud" width="440" height="168" hidden></canvas>
 <div class="chip" id="hD"></div>
-<div id="cd" hidden><div id="cdn"></div><div id="cde"></div><div id="cdr"></div><div id="cdm" class="md md0"></div><div style="height:6px;border-radius:99px;background:rgba(126,220,236,.16);margin:7px 0"><div id="cdb" style="height:100%;border-radius:99px;background:linear-gradient(90deg,#2fd0e6,#7ef0ff);width:0"></div></div><div id="cds"></div><div id="cdt" class="mu"></div><div class="row" style="margin-top:8px"><button id="cR">놓아주기</button><button id="cK">보관</button><button id="cP">사진 저장</button></div></div>
+<div id="cd" hidden><div id="cdn"></div><div id="cde"></div><div id="cdr"></div><div id="cdm" class="md md0"></div><div id="cdpb" style="height:6px;border-radius:99px;background:rgba(126,220,236,.16);margin:7px 0"><div id="cdb" style="height:100%;border-radius:99px;background:linear-gradient(90deg,#2fd0e6,#7ef0ff);width:0"></div></div><div id="cds"></div><div id="cdt" class="mu"></div><div class="row" style="margin-top:8px"><button id="cR">놓아주기</button><button id="cK">보관</button><button id="cP">사진 저장</button></div></div>
 <div id="pop" hidden></div>
 <div id="mp" hidden><div class="mpH"><span>🎯 오늘의 미션</span><button id="mpX">닫기</button></div><div id="mpL"></div><div class="mu" style="font-size:10.5px;margin-top:2px">매일 자정에 새 미션이 열려요. 달성 즉시 코인 지급!</div></div>
 <div id="msg"></div>
@@ -351,7 +365,7 @@ body.mob.pc #kw{}
 </div>
 
 <script>
-try{console.log('[수심] web build v2.1.1-web.20261222');console.log('[수심] '+('2.1.1')+' (번들 three.js 포함)')}catch(e){}
+try{console.log('[수심] web build v2.2-web.20261222');console.log('[수심] '+('2.2')+' (번들 three.js 포함)')}catch(e){}
 (function(){var t=0,v=0,done=false,fail=false,i=document.getElementById('ldi'),x=document.getElementById('ldt');
 window.ldSet=function(p){t=Math.max(t,p)};
 function f(){if(fail)return;v+=(t-v)*.22+.6;if(v>t)v=t;i.style.width=v+'%';x.textContent='불러오는 중 '+Math.floor(v)+'%';
@@ -360,7 +374,7 @@ function f(){if(fail)return;v+=(t-v)*.22+.6;if(v>t)v=t;i.style.width=v+'%';x.tex
 function err(){fail=true;x.textContent='3D 엔진을 불러오지 못했어요. 인터넷에 연결한 뒤 앱을 다시 실행해 주세요.';i.style.width='100%';i.style.background='#c0504d'}
 function run(){var el=document.createElement('script');el.textContent=document.getElementById('mainjs').textContent;document.body.appendChild(el)}
 ldSet(10);f();
-var sc=document.createElement('script');sc.src='three.min.js?v2.1.1-web.20261222';
+var sc=document.createElement('script');sc.src='three.min.js?v2.2-web.20261222';
 sc.onload=function(){ldSet(40);setTimeout(function(){requestAnimationFrame(function(){setTimeout(function(){try{run()}catch(e){err()}},30)})},30)};
 sc.onerror=err;document.head.appendChild(sc)})();
 </script>
@@ -535,7 +549,7 @@ vec3 sky(vec3 d){
  float low=smoothstep(.42,0.,abs(uSun.y))*smoothstep(.22,1.,sd0)*uDay;
  hor=mix(hor,vec3(1.,.62,.34),low*.68);
  hor=mix(hor,vec3(1.,.48,.26),low*.30*smoothstep(.9,.0,sd0));
- hor=mix(hor,vec3(dot(hor,vec3(.333))*.8),uCl*.55);
+ hor=mix(hor,vec3(dot(hor,vec3(.333))*.8),uCl*.4);
  vec3 c=mix(hor,zen,pow(h,.42));
  float sd=max(dot(d,uSun),0.),md=max(dot(d,-uSun),0.);
  c+=vec3(1.,.82,.58)*(pow(sd,900.)*14.+pow(sd,24.)*.22+pow(sd,4.)*.06)*uDay*(1.-uCl*.72)*uSunK;
@@ -585,15 +599,15 @@ void main(){vec2 p=vW.xz;
  vec3 n=normalize(vec3(-gw.x-gs.x-rp.x,1.,-gw.y-gs.y-rp.y));
  vec3 v=normalize(uCam-vW);
  float ndv=max(dot(n,v),0.);
- float f0=.022+.978*pow(1.-ndv,4.6);
+ float f0=.020+.980*pow(1.-ndv,5.0);
  vec3 r=reflect(-v,n);r.y=abs(r.y)+.002;
  float dp=texture2D(uDepT,clamp(p/(2.*uDepR)+.5,0.,1.)).r*uDepS;
  float f=f0*uRef*mix(.05,1.,smoothstep(0.,uShD,dp));
  vec3 sh=mix(uWSh*.24+vec3(.006,.012,.016),uWSh,uDay)*(1.-uTurb*.3)+vec3(uTurb*.045);
- vec3 dc=mix(uWDp*.26+vec3(.004,.009,.014),uWDp,uDay);
+ vec3 dc=mix(uWDp*.26+vec3(.004,.009,.014),uWDp,uDay); dc=mix(dc,vec3(.055,.26,.25)*(uDay*.85+.1),smoothstep(1.9,0.,dp)*.5);
  sh*=.92+.16*sin(p.x*.031+p.y*.017+sin(uT*.3))*sin(p.y*.029-p.x*.011);
  float ca=smoothstep(.05,.5,dp)*(1.-smoothstep(.8,3.2,dp)); vec2 cq=p*2.6; float cau=abs(sin(cq.x+sin(cq.y*1.3+uT*1.1))+sin(cq.y*1.12+sin(cq.x*.9-uT*.9)))*.5; sh+=vec3(.9,1.,.86)*pow(1.-cau,3.5)*ca*uDay*.6;
- vec3 skyR=sky(r); skyR=mix(skyR,vec3(1.,.9,.78),f*.12*uDay); vec3 c=mix(mix(sh,dc,smoothstep(0.,uShD,dp)),skyR,min(1.,f*1.04));
+ vec3 skyR=sky(r); skyR=mix(skyR,vec3(1.,.92,.8),f*.10*uDay); skyR=pow(skyR,vec3(1.06))*.98; vec3 c=mix(mix(sh,dc,smoothstep(0.,uShD,dp)),skyR,min(1.,f*1.04));
  float sg=max(dot(r,uSun),0.);
  float tw=.72+.28*sin(p.x*1.3+p.y*1.7+uT*3.1)*sin(p.y*.7-p.x*.9-uT*2.3);
  c+=vec3(1.,.93,.78)*(pow(sg,420.)*4.4*tw+pow(sg,64.)*.5+pow(sg,12.)*.08)*uDay*(1.-uCl*.55)*uSunK*step(-.02,uSun.y)*uSpark;
@@ -603,7 +617,7 @@ void main(){vec2 p=vW.xz;
  float foam=(1.-smoothstep(0.,max(.05,.32*fo),dp))*(.35+.65*sin(p.x*2.3+p.y*1.7+uT*1.4))*.38*smoothstep(.12,.55,fo);
  float crest=smoothstep(.5,1.4,swC(p))*uCrest;
  c+=foam+crest*(.30+.38*sin(p.x*1.9+p.y*2.7+uT*1.5))*.55;
- float al=clamp(mix(clamp((.18+dp*(.22+uTurb*.22))*uClr,0.,.96),1.,f)+foam+crest*.45,0.,1.);
+ float al=clamp(mix(clamp((.12+dp*(.21+uTurb*.22))*uClr,0.,.96),1.,f)+foam+crest*.45,0.,1.);
  gl_FragColor=vec4(c,al);
  #include <tonemapping_fragment>
  #include <encodings_fragment>
@@ -1166,7 +1180,7 @@ function F21IRIS(col){
   for(let i=0;i<44;i++){const an=i/44*6.2832; x.strokeStyle=i%2?'rgba(255,245,220,.22)':'rgba(20,12,6,.28)'; x.beginPath(); x.moveTo(64+Math.cos(an)*23,64+Math.sin(an)*23); x.lineTo(64+Math.cos(an)*47,64+Math.sin(an)*47); x.stroke()}
   const t=new T3.CanvasTexture(c); t.encoding=T3.sRGBEncoding; F21C.iris[k]=t; return t;
 }
-const F21CORNEA=()=>F21C.cornea||(F21C.cornea=new T3.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.16,roughness:.02,metalness:0,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.9,depthWrite:false}));
+const F21CORNEA=()=>F21C.cornea||(F21C.cornea=new T3.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.24,roughness:.015,metalness:0,clearcoat:1,clearcoatRoughness:.015,envMapIntensity:2.6,depthWrite:false}));
 const F21EYEBALL=()=>F21C.eyeball||(F21C.eyeball=new T3.MeshStandardMaterial({color:0x06080a,roughness:.08,metalness:.25,envMapIntensity:.9}));
 
 /* 1024×512 실사형 PBR 텍스처: diffuse(겹비늘·측선·아가미·무늬) + bump + roughness */
@@ -1280,9 +1294,9 @@ function finTexF(col,face){
   const c=document.createElement('canvas'); c.width=256; c.height=128; const x=c.getContext('2d'), W=256, H=128;
   const a=F21HX(col);
   const g=x.createLinearGradient(0,H,0,0);
-  g.addColorStop(0,F21CA(F21ML(a,.82),1)); g.addColorStop(.42,F21CA(a,1)); g.addColorStop(.74,F21CA(a,.94)); g.addColorStop(.90,F21CA(F21MX(a,[255,255,255],.12),.62)); g.addColorStop(.97,F21CA(F21MX(a,[255,255,255],.2),.22)); g.addColorStop(1,F21CA(a,0));
+  g.addColorStop(0,F21CA(F21ML(a,.72),1)); g.addColorStop(.42,F21CA(a,1)); g.addColorStop(.74,F21CA(a,.95)); g.addColorStop(.86,F21CA(F21MX(a,[255,255,255],.16),.56)); g.addColorStop(.95,F21CA(F21MX(a,[255,255,255],.28),.24)); g.addColorStop(1,F21CA(F21MX(a,[255,255,255],.3),0));
   x.fillStyle=g; x.fillRect(0,0,W,H);
-  for(let k=0;k<=20;k++){const fx=k/20; x.strokeStyle=k%2?'rgba(255,255,255,.22)':'rgba(10,10,10,.30)'; x.lineWidth=k%2?1.4:1.0; x.beginPath(); x.moveTo(W/2,H); x.quadraticCurveTo(W/2+(fx-.5)*W*.55,H*.45,fx*W+ (fx-.5)*W*.06,0); x.stroke()}
+  for(let k=0;k<=26;k++){const fx=k/26; x.strokeStyle=k%2?'rgba(255,252,240,.36)':'rgba(8,8,8,.42)'; x.lineWidth=k%2?1.5:1.0; x.beginPath(); x.moveTo(W/2,H); x.quadraticCurveTo(W/2+(fx-.5)*W*.55,H*.45,fx*W+ (fx-.5)*W*.06,0); x.stroke()}
   const g2=x.createLinearGradient(0,H,0,H*.42); g2.addColorStop(0,'rgba(0,0,0,.28)'); g2.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g2; x.fillRect(0,0,W,H);
   if(face){x.fillStyle='rgba(255,255,255,.08)'; x.fillRect(0,0,W,H)}
   const t=new T3.CanvasTexture(c); t.encoding=T3.sRGBEncoding; F21C.fin[key]=t; return t;
@@ -1312,8 +1326,8 @@ function mkModel(j){
       const aM=a<=Math.PI?a:2*Math.PI-a, vAng=aM/Math.PI;
       let rad=1;
       const flank=Math.pow(Math.abs(sx),1.5);
-      rad*=1-.050*Math.exp(-Math.pow((t-opT)/.016,2))*flank;
-      rad*=1+.020*Math.exp(-Math.pow((t-(opT-.055))/.035,2))*flank;
+      rad*=1-.064*Math.exp(-Math.pow((t-opT)/.014,2))*flank;
+      rad*=1+.026*Math.exp(-Math.pow((t-(opT-.055))/.035,2))*flank;
       if(t<m.t){
         const vm=m.v1+(m.v0-m.v1)*Math.pow(F21CL(t/m.t,0,1),.85), fade=Math.pow(1-t/m.t,1.1);
         const g=Math.exp(-Math.pow((vAng-vm)/.085,2))*fade; rad*=1-g*m.g;
@@ -1336,12 +1350,12 @@ function mkModel(j){
   const T=FT[j];
   const bScale=X.bump!=null?X.bump:+(.004+.006*Math.min(1,Math.max(.15,X.scA!=null?X.scA:.7))).toFixed(4);
   const mMetal=Math.max(.15,Math.min(.42,X.metal!=null?X.metal:.3));
-  const bodyMat=new T3.MeshPhysicalMaterial({map:T.map,bumpMap:T.bump,bumpScale:bScale,roughnessMap:T.rough,roughness:1.0,metalness:mMetal,clearcoat:(X.lush!=null?X.lush:.42),clearcoatRoughness:.26,envMapIntensity:.95,side:T3.DoubleSide});
+  const bodyMat=new T3.MeshPhysicalMaterial({map:T.map,bumpMap:T.bump,bumpScale:bScale*1.12,roughnessMap:T.rough,roughness:.92,metalness:mMetal,clearcoat:Math.min(.85,(X.lush!=null?X.lush:.42)+.24),clearcoatRoughness:.14,envMapIntensity:1.12,side:T3.DoubleSide});
   G.add(new T3.Mesh(bg,bodyMat));
   const roots=[]; G.userData.finRoots=roots; G.userData.prof=F;
   /* ---------- fins ---------- */
   const fc=X.fc||'#8a8a8a';
-  const fmat=(face)=>{const k='f'+fc+face; return F21C.finm&&F21C.finm[k]||(F21C.finm=F21C.finm||{},F21C.finm[k]=new T3.MeshStandardMaterial({map:finTexF(fc,face),color:0xffffff,transparent:true,alphaTest:.03,depthWrite:false,side:T3.DoubleSide,roughness:.5,envMapIntensity:.55,metalness:.05}))};
+  const fmat=(face)=>{const k='f'+fc+face; return F21C.finm&&F21C.finm[k]||(F21C.finm=F21C.finm||{},F21C.finm[k]=new T3.MeshPhysicalMaterial({map:finTexF(fc,face),color:0xffffff,transparent:true,alphaTest:.03,depthWrite:false,side:T3.DoubleSide,roughness:.34,envMapIntensity:.85,metalness:.06,clearcoat:.55,clearcoatRoughness:.2}))};
   const finPoly=(base,tip,parent,face,bend,zz,mode)=>{
     const s=new T3.Shape(); base.forEach(([px2,py2],i)=>i?s.lineTo(px2,py2):s.moveTo(px2,py2)); for(let i=tip.length-1;i>=0;i--)s.lineTo(tip[i][0],tip[i][1]);
     const sg=new T3.ShapeGeometry(s), p=sg.attributes.position, uu=sg.attributes.uv; let x0=1e9,x1=-1e9;
@@ -1583,7 +1597,8 @@ function mkCeph(G,P,X,j){
 function mergeG(L){const P=[],N=[],C=[],I=[],U=[];let o=0;L.forEach(([g,c])=>{const p=g.attributes.position,n=g.attributes.normal,uu=g.attributes.uv,ix=g.index.array;for(let i=0;i<p.count;i++){U.push(uu.getX(i)*6,uu.getY(i)*6);P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(n.getX(i),n.getY(i),n.getZ(i));const k=.6+.4*cl((p.getY(i)-1)/6,0,1);C.push(c[0]*k,c[1]*k,c[2]*k)}for(let i=0;i<ix.length;i++)I.push(ix[i]+o);o+=p.count});const G=new T3.BufferGeometry();G.setAttribute('position',new T3.Float32BufferAttribute(P,3));G.setAttribute('normal',new T3.Float32BufferAttribute(N,3));G.setAttribute('uv',new T3.Float32BufferAttribute(U,2));G.setAttribute('color',new T3.Float32BufferAttribute(C,3));G.setIndex(I);return G}
 const cmL=new T3.PointLight(0xffffff,0,4);cmL.position.set(0,.3,.3);cam.add(cmL);
 function showCatch(s,f){const j=SP[f.i].n;while(cm.children.length)cm.remove(cm.children[0]);const m=mkModel(j);m.scale.setScalar(.62/Math.pow((FMB[j].lg||1)*(1+(FMB[j].bill||0)),.9));cm.add(m);cm.userData={t:0,rel:0,r:0,m,sp:s.n,sz:f.sz};cT=999;catchUI(s,f);photoStart(s,f)}
-function showFish(dt){cm.visible=cT>0;cmL.intensity=cT>0?1.6:0;if(cT<=0)return;const u=cm.userData;u.t+=dt;const e=Math.min(1,u.t/.7),ee=1-Math.pow(1-e,3);let x=0,y=-.55+.5*ee,z=-.45-.5*ee,sc2=.5+.5*ee,rz=Math.sin(tm*18)*.15*(1-ee*.7),ry=.6-.6*ee+Math.sin(tm*.8)*.12;
+function showFish(dt){cm.visible=cT>0;const u=cm.userData;const dec=!!(u&&cT>0&&!stg&&!u.rel);document.body.classList.toggle('dec',dec);cmL.intensity=cT>0?(dec?2.5:1.6):0;if(cT<=0)return;u.t+=dt;const e=Math.min(1,u.t/.7),ee=1-Math.pow(1-e,3);let x=0,y=-.55+.5*ee,z=-.45-.5*ee,sc2=.5+.5*ee,rz=Math.sin(tm*18)*.15*(1-ee*.7),ry=.6-.6*ee+Math.sin(tm*.8)*.12;
+if(!u.rel){x=Math.sin(tm*.6)*.04;y=.105+Math.sin(tm*1.8)*.02;z=-.86;sc2=1.08;rz=Math.sin(tm*7)*.04;ry=.5+Math.sin(tm*.85)*.24}
 if(u.rel){u.r+=dt;const q=Math.min(1,u.r/.6);if(u.rel===1){y+=.35*q-1.7*q*q;z-=1.4*q;sc2*=1-q*.55;rz=Math.sin(tm*34)*.5}else{x+=.55*q;y-=.9*q;sc2*=1-q*.8}if(q>=1){if(u.rel===1)splash(E.x-Math.sin(yaw)*2,E.z-Math.cos(yaw)*2,14,3);cT=0;cm.visible=false;return}}
 cm.position.set(x,y,z);cm.scale.setScalar(sc2);cm.rotation.set(0,ry,rz);u.m.userData.tail.rotation.y=Math.sin(tm*26)*.55*(1-ee*.6)}
 function catchUI20(s,f){const j=SP[f.i].n,kg=(f.sz*f.sz*f.sz*.0000156).toFixed(2),xp=Math.round(5+f.sz*.4),pr=Math.min(1,f.sz/s.s[1]),n5=Math.max(1,Math.round(pr*5));
@@ -2003,7 +2018,9 @@ const mkF=(i,A)=>{const s=SP[i],f={i,x:0,z:0,tx:0,tz:0,vx:1,vz:0,rt:0,sz:ns(s),w
 
 /* 로드, 낚싯줄, 찌 */
 const rodG=new T3.Group();cam.add(rodG);
-const rm=new T3.MeshStandardMaterial({color:0x1a1a1a,roughness:.45,metalness:.1,envMapIntensity:.3}),RS=[];
+const carbonC=document.createElement('canvas');carbonC.width=carbonC.height=64;{const x=carbonC.getContext('2d');x.fillStyle='#181b20';x.fillRect(0,0,64,64);for(let i=0;i<64;i+=8)for(let j=0;j<64;j+=8){const k=((i/8+j/8)&1);x.fillStyle=k?'#242a33':'#0d0f13';x.fillRect(i,j,7,7);x.fillStyle=k?'rgba(255,255,255,.10)':'rgba(255,255,255,.03)';x.fillRect(i,j,7,2);x.fillStyle='rgba(0,0,0,.28)';x.fillRect(i,j+5,7,2)}}
+const carbonT=new T3.CanvasTexture(carbonC);carbonT.wrapS=carbonT.wrapT=T3.RepeatWrapping;carbonT.repeat.set(3,12);carbonT.encoding=T3.sRGBEncoding;
+const rm=new T3.MeshPhysicalMaterial({color:0x2c3138,map:carbonT,roughness:.3,metalness:.34,clearcoat:.8,clearcoatRoughness:.12,envMapIntensity:1.05}),RS=[];
 for(let i=0;i<9;i++){const s=new T3.Mesh(new T3.CylinderGeometry(.006+.011*(1-(i+1)/9),.006+.011*(1-i/9),1,6).translate(0,.5,0),rm);rodG.add(s);RS.push(s)}
 const rl=new T3.Mesh(new T3.CylinderGeometry(.035,.035,.05,12).rotateZ(Math.PI/2),new T3.MeshStandardMaterial({color:0xb8bcc0,roughness:.3,metalness:.8}));rl.visible=false;rodG.add(rl);
 const cr=new T3.Group(),skin=new T3.MeshStandardMaterial({color:0x8e5a40,roughness:.75,envMapIntensity:.25}),slv=new T3.MeshStandardMaterial({color:0x2f3b34,roughness:.9,envMapIntensity:.3}),hv=new V(),dv2=new V();
@@ -2056,25 +2073,33 @@ ln(ld?.14:.08,ld==1?0xaad4f0:ld==2?0xe8d070:0xeef0f0,ld?.0024:.0016,ld==1?PM(0xc
 const mb=mkBait(bi(),false);mb.scale.setScalar(B.t?2.2:2.6);
 if(B.t){mb.position.y=y-.014;rigG.add(mb)}
 else{const hg=mkJHook(2.2*hs,stl);hg.position.set(0,y,0);rigG.add(hg);mb.position.set(0,y-.085*hs,0);rigG.add(mb)}}
-const reelG=new T3.Group(),rbm=new T3.MeshStandardMaterial({color:0x2a2a2a,roughness:.45,metalness:.5,envMapIntensity:.5}),sil=new T3.MeshStandardMaterial({color:0xb8bcc0,roughness:.3,metalness:.8,envMapIntensity:.6}),spoolL=new T3.MeshStandardMaterial({color:0xe8e8e8,roughness:.8}),rot=new T3.Group();
-const bd=new T3.Mesh(new T3.LatheGeometry([[0,-.055],[.022,-.056],[.037,-.048],[.044,-.03],[.046,-.005],[.045,.02],[.04,.04],[.03,.052],[.018,.056],[0,.056]].map(q=>new T3.Vector2(q[0],q[1])),28),rbm);bd.position.z=-.07;
-const ft=new T3.Mesh(new T3.BoxGeometry(.012,.09,.05),rbm);ft.position.z=-.025;
-const sp1=new T3.Mesh(new T3.CylinderGeometry(.05,.05,.035,16),sil),sp2=new T3.Mesh(new T3.CylinderGeometry(.043,.043,.03,16),spoolL);sp1.position.set(0,.075,-.07);sp2.position.copy(sp1.position);
-const rd1=new T3.Mesh(new T3.CylinderGeometry(.052,.052,.012,16),rbm),bl=new T3.Mesh(new T3.TorusGeometry(.055,.004,6,12,3.1),sil);rd1.position.y=.045;bl.position.y=.045;const lr=new T3.Mesh(new T3.CylinderGeometry(.0065,.0065,.018,14),sil);lr.position.set(-.055,.047,0);rot.add(rd1,bl,lr);rot.position.z=-.07;
-const kn=new T3.Mesh(new T3.LatheGeometry([[0,0],[.02,0],[.021,.004],[.018,.012],[0,.012]].map(q=>new T3.Vector2(q[0],q[1])),20),sil);kn.position.set(0,.098,-.07);reelG.add(bd,ft,sp1,sp2,rot,cr,kn);rodG.add(reelG);const SPIN=[bd,ft,sp1,sp2,rot,kn],elG=mkElec();reelG.add(elG);elG.visible=false;
+const reelG=new T3.Group(),rbm=new T3.MeshPhysicalMaterial({color:0x2b3036,roughness:.3,metalness:.74,clearcoat:.6,clearcoatRoughness:.2,envMapIntensity:1.15}),sil=new T3.MeshPhysicalMaterial({color:0xd6dbe0,roughness:.2,metalness:.92,clearcoat:.5,clearcoatRoughness:.15,envMapIntensity:1.5}),gold2=new T3.MeshStandardMaterial({color:0xd9b45c,roughness:.24,metalness:.95,envMapIntensity:1.6}),spoolL=new T3.MeshStandardMaterial({color:0x33383f,roughness:.42,metalness:.35,envMapIntensity:.9}),rot=new T3.Group();
+const bd=new T3.Mesh(new T3.LatheGeometry([[0,-.052],[.026,-.054],[.039,-.047],[.045,-.032],[.047,-.010],[.046,.014],[.042,.034],[.032,.048],[.018,.054],[0,.056]].map(q=>new T3.Vector2(q[0],q[1])),32),rbm);bd.position.z=-.072;
+const stem=new T3.Mesh(new T3.BoxGeometry(.017,.062,.022),rbm);stem.position.set(0,.030,-.017);stem.rotation.x=.35;
+const ft=new T3.Mesh(new T3.BoxGeometry(.013,.10,.052),rbm);ft.position.z=-.020;
+const sp1=new T3.Mesh(new T3.CylinderGeometry(.0505,.0505,.036,24),sil),sp2=new T3.Mesh(new T3.CylinderGeometry(.0435,.0435,.03,24),spoolL);sp1.position.set(0,.077,-.072);sp2.position.copy(sp1.position);
+const spLip=new T3.Mesh(new T3.TorusGeometry(.0505,.0022,8,28),gold2);spLip.rotation.x=Math.PI/2;spLip.position.set(0,.0595,-.072);
+const rd1=new T3.Mesh(new T3.CylinderGeometry(.053,.053,.010,24),rbm),bl=new T3.Mesh(new T3.TorusGeometry(.057,.0035,8,20,3.25),sil);rd1.position.y=.045;bl.position.y=.045;bl.rotation.z=.15;const lr=new T3.Mesh(new T3.CylinderGeometry(.0065,.0065,.020,14),sil);lr.position.set(-.057,.047,0);rot.add(rd1,bl,lr);rot.position.z=-.072;
+const kn=new T3.Mesh(new T3.LatheGeometry([[0,0],[.022,0],[.024,.005],[.022,.012],[.012,.016],[0,.017]].map(q=>new T3.Vector2(q[0],q[1])),24),gold2);kn.position.set(0,.0955,-.072);reelG.add(bd,stem,ft,sp1,sp2,spLip,rot,cr,kn);rodG.add(reelG);const SPIN=[bd,ft,sp1,sp2,rot,kn],elG=mkElec();reelG.add(elG);elG.visible=false;
 const cork=new T3.MeshStandardMaterial({color:0xb08454,roughness:.95,map:nt,envMapIntensity:.25});RS[0].material=RS[1].material=cork;RS[0].geometry=new T3.CylinderGeometry(.018,.0175,1,12).translate(0,.5,0);RS[1].geometry=new T3.CylinderGeometry(.0175,.0135,1,12).translate(0,.5,0);
 const gl=new T3.Line(new T3.BufferGeometry().setAttribute('position',new T3.BufferAttribute(new Float32Array(27),3)),new T3.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.5}));gl.frustumCulled=false;rodG.add(gl);
-const GD=[3,5,7,9].map(k=>{const m=new T3.Mesh(new T3.TorusGeometry(.011,.0016,5,12).rotateX(Math.PI/2),rm);rodG.add(m);const wr=new T3.Mesh(new T3.CylinderGeometry(.0095-.0075*k/9,.0095-.0075*k/9,.014,10),new T3.MeshStandardMaterial({color:0x8a1c1c,roughness:.4}));wr.position.set(0,0,.02);m.add(wr);return[m,k]});
+const sicM=new T3.MeshStandardMaterial({color:0x2b2f36,roughness:.1,metalness:.6,envMapIntensity:1.8}),tiM=new T3.MeshStandardMaterial({color:0x9aa1a8,roughness:.26,metalness:.92,envMapIntensity:1.5}),wrapM=new T3.MeshStandardMaterial({color:0x7a1a1a,roughness:.5,envMapIntensity:.4});
+const GD=[2,3,4,5,6,7,8].map(k=>{const rr=.0115-.0088*k/9,m=new T3.Mesh(new T3.TorusGeometry(rr+.0022,.0016,6,14).rotateX(Math.PI/2),tiM);const ring=new T3.Mesh(new T3.TorusGeometry(rr,.0011,6,16).rotateX(Math.PI/2),sicM);ring.position.set(0,.0024,0);m.add(ring);rodG.add(m);const wr=new T3.Mesh(new T3.CylinderGeometry(.0100-.0078*k/9,.0100-.0078*k/9,.016,10),wrapM);wr.position.set(0,0,.02);m.add(wr);return[m,k]});
 const rub=new T3.MeshStandardMaterial({color:0x1a1a1a,roughness:.7,envMapIntensity:.3}),bcap=new T3.Mesh(new T3.CylinderGeometry(.0185,.017,.03,18).translate(0,-.012,0),rub),fer=new T3.Mesh(new T3.CylinderGeometry(.0175,.0175,.022,12),sil);rodG.add(bcap,fer);
-const swB=mkSweep(31,12),swC=mkSweep(14,14),RP=Array.from({length:41},()=>new V()),RC=Array.from({length:14},()=>new V()),bladeM=new T3.Mesh(swB,rm),corkM=new T3.Mesh(swC,cork);bladeM.frustumCulled=corkM.frustumCulled=false;rm.side=cork.side=T3.DoubleSide;rodG.add(bladeM,corkM);RS.forEach(s=>{s.visible=false});
-const exv=new V(0,.095,-.07),CL=Array.from({length:41},()=>new V()),GC=Array.from({length:5},()=>new V()),LP=Array.from({length:25},()=>new V()),gv=new V(),tg=new V(),CT0=new V(),CN=new V();
+const eva=new T3.MeshStandardMaterial({color:0x1c1f25,roughness:.84,metalness:.02,map:nt,envMapIntensity:.4});
+const swB=mkSweep(31,12),swC=mkSweep(12,14),swE=mkSweep(7,14),RP=Array.from({length:41},()=>new V()),RC=Array.from({length:12},()=>new V()),RE=Array.from({length:7},()=>new V()),bladeM=new T3.Mesh(swB,rm),corkM=new T3.Mesh(swC,cork),evaM=new T3.Mesh(swE,eva);bladeM.frustumCulled=corkM.frustumCulled=evaM.frustumCulled=false;rm.side=cork.side=eva.side=T3.DoubleSide;rodG.add(bladeM,corkM,evaM);RS.forEach(s=>{s.visible=false});
+const exv=new V(0,.095,-.072),CL=Array.from({length:41},()=>new V()),GC=Array.from({length:8},()=>new V()),LP=Array.from({length:25},()=>new V()),gv=new V(),tg=new V(),CT0=new V(),CN=new V();
 /* ===== 진동 · 튜토리얼 ===== */
 var vbT=0,TUF=false,tuBT=0,tuI=-1,tuY0=0,tuIv=0;
 const vibe=p=>{try{const k=$('vibk');if(!(k&&k.checked))return;
- if(window.AndroidVib&&AndroidVib.vib){const a=Array.isArray(p)?p:[p];let t=0;a.forEach((d,i)=>{if(i%2===0)setTimeout(()=>{try{AndroidVib.vib(d)}catch(e){}},t);t+=d});return}
+ if(window.AndroidVib&&AndroidVib.vib){if(AndroidVib.vibAllowed&&!AndroidVib.vibAllowed())return;const a=Array.isArray(p)?p:[p];let t=0;a.forEach((d,i)=>{if(i%2===0)setTimeout(()=>{try{AndroidVib.vib(d)}catch(e){}},t);t+=d});return}
  if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 function vbL(a){const n=performance.now();if(n-vbT>350){vbT=n;vibe(Math.round(18+a*40))}}
-(function(){const k=$('vibk');if(!k)return;if(!navigator.vibrate&&!window.AndroidVib){k.parentElement.hidden=true;return}try{if(localStorage.getItem('fvib')==='0')k.checked=false}catch(e){}k.onchange=()=>{try{localStorage.setItem('fvib',k.checked?'1':'0')}catch(e){}if(k.checked)vibe(40)}})();
+(function(){const k=$('vibk');if(!k)return;const bv=$('bVib');if(!navigator.vibrate&&!window.AndroidVib){k.parentElement.hidden=true;if(bv)bv.hidden=true;return}try{if(localStorage.getItem('fvib')==='0')k.checked=false}catch(e){}
+ const ui=()=>{if(bv){bv.textContent=k.checked?'📳':'📴';bv.classList.toggle('off',!k.checked);bv.title=k.checked?'진동 켜짐 (누르면 끔)':'진동 꺼짐 (누르면 켬)'}};
+ k.onchange=()=>{try{localStorage.setItem('fvib',k.checked?'1':'0')}catch(e){}ui();if(k.checked)vibe(40)};
+ if(bv)bv.onclick=()=>{k.checked=!k.checked;k.onchange();say(k.checked?'진동을 켰다.':'진동을 껐다.')};
+ ui()})();
 const tuM=()=>document.body.classList.contains('mob');
 const TUS=[
  {t:()=>tuM()?'화면을 손가락으로 끌어서 주변을 둘러보세요.':'마우스를 누른 채 끌거나 방향키로 주변을 둘러보세요.',g:1,ok:()=>Math.abs(yaw-tuY0)>.6},
@@ -2574,8 +2599,8 @@ $('ouGo').onclick=ouClose;$('bShop').onclick=()=>ouOpen(false);
 /* ===== 버전 확인 =====
    새 버전을 배포할 때 아래 LATEST_VER / LATEST_URL / LATEST_NOTE만 바꿔서 다시 드리면,
    예전 버전을 쓰는 사람 화면에 업데이트 안내가 뜹니다. (자동 설치는 보안상 앱이 직접 할 수 없어서, 링크로 안내합니다) */
-const GAME_VER='2.1.1';
-const LATEST_VER='2.1.1';
+const GAME_VER='2.2';
+const LATEST_VER='2.2';
 const LATEST_URL='';
 const LATEST_NOTE='';
 function verNewer(a,b){const pa=a.split('.').map(Number),pb=b.split('.').map(Number);for(let i=0;i<Math.max(pa.length,pb.length);i++){const x=pa[i]||0,y=pb[i]||0;if(x!==y)return x>y}return false}
@@ -2650,18 +2675,19 @@ function rodSw(dt){let dy=cl(yaw-rYw,-.25,.25),dp=cl(pitch-rPt,-.25,.25);rYw=yaw
 function rodCL(bend,side){const len=rod().len,tx=Bp.x*.5,ty=1.1-Bp.y,tz=-2.6*len+.5,L=Math.hypot(tx,ty,tz);CT0.set(tx/L,ty/L,tz/L);CN.set(side*.8,-1,0).normalize();CN.x+=(pvX-CN.x)*pvW+side*.4*pvW;CN.y+=(pvY-CN.y)*pvW;CN.z+=(pvZ-CN.z)*pvW;const ld0=.45*Math.min(bend+.03,.8);rbv.set(CN.x*ld0+swL*.2,CN.y*ld0+swV*.2,CN.z*ld0);const ldm=rbv.length();CN.copy(rbv).addScaledVector(CT0,-rbv.dot(CT0));if(CN.lengthSq()<1e-9)CN.set(0,-1,0).addScaledVector(CT0,CT0.y);CN.normalize();const ds=L/40,ld=Math.min(ldm,.42);let ph=0;CL[0].copy(Bp);for(let i=1;i<=40;i++){const s=(i-.5)/40,r=s<.25?.0155:.0085-.0067*Math.pow((s-.25)/.75,.7),st=Math.max(.12,Math.pow(r/.0085,4));ph+=ld*(1-s)/st*ds;CL[i].copy(CL[i-1]).addScaledVector(CT0,Math.cos(ph)*ds).addScaledVector(CN,Math.sin(ph)*ds)}}
 function clAt(t,o){const i=Math.min(39,Math.floor(t));return o.copy(CL[i]).lerp(CL[i+1],t-i)}
 const RGm=new T3.MeshStandardMaterial({color:0x14141a,roughness:.8}),RG=[3,6,9].map(i=>{const m=new T3.Mesh(new T3.TorusGeometry(.0158,.0011,6,24).rotateX(Math.PI/2),RGm);rodG.add(m);return[m,i]});
-const seat=new T3.Mesh(new T3.CylinderGeometry(.0185,.0185,.06,20),sil),lineM=new T3.Mesh(mkSweep(25,6),new T3.MeshBasicMaterial({color:0xf2f2f2,transparent:true,opacity:.85}));lineM.frustumCulled=false;rodG.add(seat,lineM);gl.visible=false;
-function updRod(){for(let i=0;i<14;i++)clAt(i/13*10,RC[i]);swC.upd(RC,u=>.0155-.0012*u);swB.upd(CL.slice(10),u=>.0085-.0067*Math.pow(u,.7));RG.forEach(([m,i])=>{clAt(i,m.position);m.quaternion.setFromUnitVectors(UP,tg.copy(CL[i+1]).sub(CL[i-1]).normalize())});seat.position.copy(PT[1]);seat.quaternion.copy(RS[1].quaternion)}
+const seat=new T3.Mesh(new T3.CylinderGeometry(.0185,.0185,.06,20),sil),hood=new T3.Mesh(new T3.CylinderGeometry(.0215,.019,.026,20),new T3.MeshStandardMaterial({color:0x24272d,roughness:.3,metalness:.78,envMapIntensity:1.1})),wc1=new T3.Mesh(new T3.TorusGeometry(.0197,.0017,8,24).rotateX(Math.PI/2),gold2),wc2=new T3.Mesh(new T3.TorusGeometry(.0172,.0015,8,24).rotateX(Math.PI/2),gold2),lineM=new T3.Mesh(mkSweep(25,6),new T3.MeshBasicMaterial({color:0xf2f2f2,transparent:true,opacity:.85}));lineM.frustumCulled=false;rodG.add(seat,hood,wc1,wc2,lineM);gl.visible=false;
+function updRod(){for(let i=0;i<12;i++)clAt(3+i/11*7,RC[i]);swC.upd(RC,u=>.0155-.0012*u*.8);for(let i=0;i<7;i++)clAt(i/6*3,RE[i]);swE.upd(RE,u=>.0165-.0016*u);swB.upd(CL.slice(10),u=>.0085-.0067*Math.pow(u,.7));RG.forEach(([m,i])=>{clAt(i,m.position);m.quaternion.setFromUnitVectors(UP,tg.copy(CL[i+1]).sub(CL[i-1]).normalize())});seat.position.copy(PT[1]);seat.quaternion.copy(RS[1].quaternion);hood.position.copy(PT[1]);hood.quaternion.copy(RS[1].quaternion);hood.translateY(.040);wc1.position.copy(PT[1]);wc1.quaternion.copy(RS[1].quaternion);wc1.translateY(-.028);wc2.position.copy(PT[1]);wc2.quaternion.copy(RS[1].quaternion);wc2.translateY(-.060)}
 {const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#6b2a24';x.fillRect(0,0,64,64);x.fillStyle='rgba(20,20,20,.55)';for(let i=0;i<64;i+=16){x.fillRect(i,0,6,64);x.fillRect(0,i,64,6)}x.fillStyle='rgba(200,170,90,.35)';for(let i=8;i<64;i+=16){x.fillRect(i,0,2,64);x.fillRect(0,i,64,2)}const t=new T3.CanvasTexture(c);t.wrapS=t.wrapT=T3.RepeatWrapping;t.repeat.set(2,3);t.encoding=T3.sRGBEncoding;slv.map=t;slv.color.setHex(0xffffff);slv.needsUpdate=true}
 const slvCuff=new T3.MeshStandardMaterial({color:0x1c2620,roughness:.95,envMapIntensity:.25});
 const hands=[0,1].map((_,hi)=>{
  const h=mkHand(hi?.0148:.0125),g2=new T3.Group();
- const tube=new T3.Mesh(new T3.CylinderGeometry(.036,.0255,1,16,4,true).translate(0,.5,0),slv);
- const cuff=new T3.Mesh(new T3.TorusGeometry(.0258,.0042,8,22).rotateX(Math.PI/2),slvCuff);
- const wrist=new T3.Mesh(new T3.CylinderGeometry(.0215,.0242,.085,14).translate(0,.03,0),skin);
- g2.add(tube,wrist,cuff);rodG.add(g2);rodG.add(h);
+ const tube=new T3.Mesh(new T3.CylinderGeometry(.0305,.0245,1,18,6,true).translate(0,.5,0),slv);
+ const cuff=new T3.Mesh(new T3.TorusGeometry(.0272,.0036,8,24).rotateX(Math.PI/2),slvCuff);
+ const cuff2=new T3.Mesh(new T3.CylinderGeometry(.0284,.0262,.03,18).translate(0,.011,0),slvCuff);
+ const wrist=new T3.Mesh(new T3.CylinderGeometry(.0195,.0225,.095,16).translate(0,.036,0),skin);
+ g2.add(tube,wrist,cuff,cuff2);rodG.add(g2);rodG.add(h);
  if(hi)h.scale.x=-1;
- return{h,g2,tube,wrist,cuff}});
+ return{h,g2,tube,wrist,cuff,cuff2}});
 function limb(o,P,x,y,z,q){o.h.position.copy(P);if(q)o.h.quaternion.copy(q);dv2.set(x-P.x,y-P.y,z-P.z);const l=dv2.length();dv2.divideScalar(l);o.g2.position.copy(P).addScaledVector(dv2,.005);o.g2.quaternion.setFromUnitVectors(UP,dv2);o.cuff.position.y=.036;o.wrist.position.y=0;o.tube.position.y=.05;o.tube.scale.set(1,Math.max(.05,l-.06),1)}
 
 const cmat=new T3.MeshStandardMaterial({roughness:.5}),cm=new T3.Group();cm.visible=false;cam.add(cm);
@@ -2669,7 +2695,7 @@ const PT=Array.from({length:10},()=>new V()),Bp=new V(),Tp=new V(),Cp=new V(),UP
 function rodPose(bend,side){const t=Math.tan(cam.fov*Math.PI/360),hw=t*cam.aspect*.5;Bp.set(Math.min(.2,hw*.6),-t*.1,-.5);rodCL(bend,side);
 for(let i=0;i<10;i++)PT[i].copy(CL[Math.round(i/9*40)]);
 for(let i=0;i<9;i++){dv.subVectors(PT[i+1],PT[i]);const l=dv.length(),s=RS[i];s.position.copy(PT[i]);s.scale.set(1,l,1);s.quaternion.setFromUnitVectors(UP,dv.divideScalar(l))}
-rl.position.set(Bp.x,Bp.y-.05,Bp.z+.06);reelG.position.copy(PT[1]);reelG.quaternion.copy(RS[1].quaternion);kv.set(cr.position.x,-.09*cr.scale.x*Math.cos(cr.rotation.x),cr.position.z-.09*cr.scale.x*Math.sin(cr.rotation.x)).multiplyScalar(reelG.scale.x).applyQuaternion(reelG.quaternion).add(reelG.position);hv.copy(kv);hq.copy(reelG.quaternion).multiply(qK);limb(hands[0],hv,hv.x+.25,hv.y-.45,hv.z+.3,hq);hv.copy(PT[0]).lerp(PT[1],.45);limb(hands[1],hv,hv.x-.3,hv.y-.45,hv.z+.3,RS[0].quaternion);GD.forEach(([m,k],i)=>{m.quaternion.copy(RS[k-1].quaternion);m.position.copy(PT[k]).add(gv.set(0,0,-.02).applyQuaternion(m.quaternion));GC[i+1].copy(m.position)});GC[0].copy(exv).multiplyScalar(reelG.scale.x).applyQuaternion(reelG.quaternion).add(reelG.position);for(let i=0;i<25;i++){const t=i/24*4,a=Math.min(3,Math.floor(t));LP[i].copy(GC[a]).lerp(GC[a+1],t-a)}lineM.geometry.upd(LP,()=>.0005);bcap.position.copy(PT[0]);bcap.quaternion.copy(RS[0].quaternion);fer.position.copy(PT[2]);fer.quaternion.copy(RS[1].quaternion);updRod()}
+rl.position.set(Bp.x,Bp.y-.05,Bp.z+.06);reelG.position.copy(PT[1]);reelG.quaternion.copy(RS[1].quaternion);kv.set(cr.position.x,-.09*cr.scale.x*Math.cos(cr.rotation.x),cr.position.z-.09*cr.scale.x*Math.sin(cr.rotation.x)).multiplyScalar(reelG.scale.x).applyQuaternion(reelG.quaternion).add(reelG.position);hv.copy(kv);hq.copy(reelG.quaternion).multiply(qK);limb(hands[0],hv,hv.x+.15,hv.y-.36,hv.z+.13,hq);hv.copy(PT[0]).lerp(PT[1],.45);limb(hands[1],hv,hv.x-.11,hv.y-.34,hv.z+.15,RS[0].quaternion);GD.forEach(([m,k],i)=>{m.quaternion.copy(RS[k-1].quaternion);m.position.copy(PT[k]).add(gv.set(0,0,-.02).applyQuaternion(m.quaternion));GC[i+1].copy(m.position)});GC[0].copy(exv).multiplyScalar(reelG.scale.x).applyQuaternion(reelG.quaternion).add(reelG.position);const gn=GD.length;for(let i=0;i<25;i++){const t=i/24*gn,a=Math.min(gn-1,Math.floor(t));LP[i].copy(GC[a]).lerp(GC[a+1],t-a)}lineM.geometry.upd(LP,()=>.0005);bcap.position.copy(PT[0]);bcap.quaternion.copy(RS[0].quaternion);fer.position.copy(PT[2]);fer.quaternion.copy(RS[1].quaternion);updRod()}
 const LN=20,lg=new T3.BufferGeometry();lg.setAttribute('position',new T3.BufferAttribute(new Float32Array((LN+1)*3),3));
 const line=new T3.Line(lg,new T3.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55}));line.frustumCulled=false;sc.add(line);
 function lineTo(px,py,pz,hx,hy,hz,sg){const a=lg.attributes.position;for(let i=0;i<LN;i++){const u=i/(LN-1);a.setXYZ(i,tipW.x+(px-tipW.x)*u,tipW.y+(py-tipW.y)*u-Math.sin(u*Math.PI)*(sg+Math.sin(tm*2.2+u*7)*.06),tipW.z+(pz-tipW.z)*u)}a.setXYZ(LN,hx,hy,hz);a.needsUpdate=true}
@@ -2753,11 +2779,11 @@ function arrive20(){st='wait';bx=cx;bz=cz;splash(cx,cz,16,3.5);rip(cx,cz);bD=bDe
 function env(){const E0=RENV[MP][RI[MP]],e=(hour-6)*Math.PI/12,sy=Math.sin(e),day=MU.smoothstep(sy,-.08,.22),gr=[1,.8,.6][wx],cw=cl([.25,.6,.9][wx]+(E0.cloud||0),0,1);
 U.uSun.value.set(Math.cos(e),sy,.35).normalize();U.uDay.value=day;U.uCl.value=cw;
 const S=U.uSun.value,k=sy>-.05?1:-1;sun.position.set(E.x+S.x*k*120,E.y+S.y*k*120,E.z+S.z*k*120);sun.target.position.copy(E);
-sun.intensity=Math.max(day*1.25*gr*(E0.sunI||1),(1-day)*.2*(1-cw*.5));
+sun.intensity=Math.max(day*1.42*gr*(E0.sunI||1),(1-day)*.2*(1-cw*.5));
 const w=MU.smoothstep(sy,0,.5);sun.color.setRGB(.55+.45*day,day*(.6+.4*w)+(1-day)*.65,day*(.4+.6*w)+(1-day));
-hemi.intensity=.05+.28*day*gr;
+hemi.intensity=.05+.2*day*gr;
 const hn=[.03,.05,.1],hd=E0.fogC;let c=hn.map((v,i)=>v+(hd[i]-v)*day);const g3=(c[0]+c[1]+c[2])/3*.8;c=c.map(v=>v+(g3-v)*cw*.35);
-sc.fog.color.setRGB(...aces(c).map(enc));sc.fog.density=[.0042,.0065,.011][wx]*(E0.fog||1);
+sc.fog.color.setRGB(...aces(c).map(enc));sc.fog.density=[.0032,.0054,.0092][wx]*(E0.fog||1);
 const G=RGROUPS[MP][RI[MP]];
 if(G){const bk=G.userData.bk;if(bk)for(let i=0;i<bk.length;i++){const o=bk[i];o.m.material.color.copy(sc.fog.color).multiplyScalar(o.k).convertSRGBToLinear()}
  const rt=G.userData.rot;if(rt)for(let i=0;i<rt.length;i++){rt[i].rot.rotation.z=tm*rt[i].sp+i*1.3}
