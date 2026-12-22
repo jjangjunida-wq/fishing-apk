@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 수심 web build v2.1-web.20261222 (three.js r128 내장, v2.1: 실사 물고기 28종 리메이크 + 손맛·재미 업데이트) -->
+<!-- 수심 web build v2.1.1-web.20261222 (three.js r128 내장, v2.1.1: 물고기 주둥이·비늘 긴급 교정) -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -21,8 +21,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-version" content="v2.1-web.20261222">
-<meta name="build" content="v2.1-web.20261222">
+<meta name="game-version" content="v2.1.1-web.20261222">
+<meta name="build" content="v2.1.1-web.20261222">
 <style>
 :root{
  --ink:#eaf6f8;--ink2:#c6dde2;--mu:#8fb0b9;--ln:rgba(126,220,236,.18);--ln2:rgba(126,220,236,.32);
@@ -351,7 +351,7 @@ body.mob.pc #kw{}
 </div>
 
 <script>
-try{console.log('[수심] web build v2.1-web.20261222');console.log('[수심] '+('2.1')+' (번들 three.js 포함)')}catch(e){}
+try{console.log('[수심] web build v2.1.1-web.20261222');console.log('[수심] '+('2.1.1')+' (번들 three.js 포함)')}catch(e){}
 (function(){var t=0,v=0,done=false,fail=false,i=document.getElementById('ldi'),x=document.getElementById('ldt');
 window.ldSet=function(p){t=Math.max(t,p)};
 function f(){if(fail)return;v+=(t-v)*.22+.6;if(v>t)v=t;i.style.width=v+'%';x.textContent='불러오는 중 '+Math.floor(v)+'%';
@@ -360,7 +360,7 @@ function f(){if(fail)return;v+=(t-v)*.22+.6;if(v>t)v=t;i.style.width=v+'%';x.tex
 function err(){fail=true;x.textContent='3D 엔진을 불러오지 못했어요. 인터넷에 연결한 뒤 앱을 다시 실행해 주세요.';i.style.width='100%';i.style.background='#c0504d'}
 function run(){var el=document.createElement('script');el.textContent=document.getElementById('mainjs').textContent;document.body.appendChild(el)}
 ldSet(10);f();
-var sc=document.createElement('script');sc.src='three.min.js?v2.1-web.20261222';
+var sc=document.createElement('script');sc.src='three.min.js?v2.1.1-web.20261222';
 sc.onload=function(){ldSet(40);setTimeout(function(){requestAnimationFrame(function(){setTimeout(function(){try{run()}catch(e){err()}},30)})},30)};
 sc.onerror=err;document.head.appendChild(sc)})();
 </script>
@@ -1012,103 +1012,103 @@ const FT={};
 /* ===== 물고기 유기적 3D 모델 (실물 형태 반영: 체형·지느러미·무늬) ===== */
 /* ===== v2.1 실사 물고기 28종 (해부학 프로파일 로프트 + PBR 텍스처) __FISH_DATA__ ===== */
 const FX={
- '붕어':{pr:{D:.455,us:.56,w:.104,pk:.365,snD:.27,snV:.25,mid:.80,ped:.29,pw:.80},
+ '붕어':{pr:{D:.455,us:.56,w:.104,pk:.365,snD:.27,snV:.25,mid:.80,ped:.29,pw:.80,ha:0.78},
   col:{bk:'#55612f',fl:'#b0944a',lo:'#d8c58a',bl:'#efe6cf'},fc:'#8a7642',pat:'sc',sc:.029,scA:.85,
   metal:.34,rough:.46,lush:.42,eye:.0135,et:.088,ev:.38,oper:.176,mouth:{t:.045,v0:.68,v1:.62,g:.075},
   tail:['fork',.62],dor:['soft',.30,.78,.10],anal:['small',.68,.86,.062],pec:'round',pel:'small',bh:['RUN','DIVE','TIRED']},
- '잉어':{pr:{D:.40,us:.52,w:.115,pk:.345,snD:.17,snV:.13,mid:.78,ped:.28,pw:.82},
+ '잉어':{pr:{D:.40,us:.52,w:.115,pk:.345,snD:.17,snV:.13,mid:.78,ped:.28,pw:.82,ha:0.82},
   col:{bk:'#544c28',fl:'#a8893e',lo:'#ccb474',bl:'#e9ddbb'},fc:'#8a5a30',pat:'scC',sc:.031,scA:.95,
   metal:.36,rough:.45,lush:.44,eye:.015,et:.085,ev:.37,oper:.175,mouth:{t:.05,v0:.70,v1:.64,g:.085},bb:2,
   tail:['fork',.68],dor:['soft',.26,.78,.098],anal:['small',.66,.86,.065],pec:'round',pel:'small',bh:['RUN','DIVE','TIRED']},
- '배스':{pr:{D:.32,us:.52,w:.100,pk:.36,snD:.17,snV:.15,mid:.72,ped:.26,pw:.86},
+ '배스':{pr:{D:.32,us:.52,w:.100,pk:.36,snD:.17,snV:.15,mid:.72,ped:.26,pw:.86,ha:0.96},
   col:{bk:'#445026',fl:'#8f9a54',lo:'#d4d4b4',bl:'#eef0dd'},fc:'#6c7a44',pat:'bs',sc:.017,scA:.85,
   metal:.16,rough:.54,lush:.34,eye:.0165,et:.088,ev:.36,oper:.19,mouth:{t:.115,v0:.60,v1:.44,g:.125},
   tail:['fork',.62],dor:['spiny',.27,.50,.072],dor2:['soft',.52,.80,.068],anal:['small',.66,.84,.058],pec:'round',pel:'small',bh:['RUN','JUMP','TIRED']},
- '블루길':{pr:{D:.50,us:.55,w:.078,pk:.375,snD:.18,snV:.18,mid:.88,ped:.25,pw:.74},
+ '블루길':{pr:{D:.50,us:.55,w:.078,pk:.375,snD:.18,snV:.18,mid:.88,ped:.25,pw:.74,ha:0.84},
   col:{bk:'#3c5235',fl:'#6c8a56',lo:'#d7a25e',bl:'#efb066'},fc:'#56744a',pat:'bg',sc:.014,scA:.7,
   metal:.2,rough:.5,lush:.36,eye:.017,et:.082,ev:.34,oper:.19,mouth:{t:.045,v0:.60,v1:.55,g:.06},
   tail:['fork',.55],dor:['spiny',.26,.72,.075],anal:['spiny',.60,.82,.085],pec:'long',pel:'small',bh:['RUN','TIRED','JUMP']},
- '메기':{pr:{D:.20,us:.45,w:.130,pk:.24,snD:.34,snV:.15,mid:.78,ped:.46,pw:1.06},
+ '메기':{pr:{D:.20,us:.45,w:.130,pk:.24,snD:.34,snV:.15,mid:.78,ped:.46,pw:1.06,ha:0.8},
   col:{bk:'#3a332a',fl:'#5c5243',lo:'#a09680',bl:'#bcb3a0'},fc:'#3e372e',pat:'cf',sc:.006,scA:.2,
   metal:.04,rough:.62,lush:.28,eye:.0085,et:.070,ev:.30,oper:.20,mouth:{t:.13,v0:.56,v1:.52,g:.15},bb:2,
   tail:['round',.58],dor:['small',.30,.44,.048],ad:2,anal:['long',.48,.88,.05],pec:'round',pel:'small',bh:['DIVE','RUN','TIRED']},
- '쏘가리':{pr:{D:.30,us:.52,w:.104,pk:.335,snD:.24,snV:.21,mid:.76,ped:.25,pw:.84},
+ '쏘가리':{pr:{D:.30,us:.52,w:.104,pk:.335,snD:.24,snV:.21,mid:.76,ped:.25,pw:.84,ha:0.84},
   col:{bk:'#7a6520',fl:'#caa630',lo:'#e5d68c',bl:'#f0e9c4'},fc:'#b08a2a',pat:'lp',sc:.017,scA:.7,
   metal:.2,rough:.52,lush:.34,eye:.017,et:.085,ev:.35,oper:.195,mouth:{t:.10,v0:.58,v1:.46,g:.11},
   tail:['round',.58],dor:['spiny',.24,.58,.10],dor2:['soft',.60,.80,.06],anal:['spiny',.60,.84,.075],pec:'round',pel:'small',bh:['DIVE','RUN','TIRED']},
- '송어':{pr:{D:.24,us:.52,w:.086,pk:.35,snD:.19,snV:.17,mid:.70,ped:.27,pw:.92},
+ '송어':{pr:{D:.24,us:.52,w:.086,pk:.35,snD:.19,snV:.17,mid:.70,ped:.27,pw:.92,ha:0.98},
   col:{bk:'#4c5a44',fl:'#a9b6a4',lo:'#dfe2d6',bl:'#eef1e7'},fc:'#8a9a86',pat:'rt',sc:.014,scA:.65,
   metal:.34,rough:.42,lush:.5,eye:.0135,et:.088,ev:.36,oper:.18,mouth:{t:.06,v0:.60,v1:.54,g:.075},
   tail:['fork',.62],dor:['spiny',.30,.52,.055],ad:1,anal:['small',.62,.82,.05],pec:'round',pel:'small',bh:['RUN','JUMP','TIRED']},
- '가물치':{pr:{D:.18,us:.48,w:.096,pk:.28,snD:.24,snV:.22,mid:.78,ped:.42,pw:.98},
+ '가물치':{pr:{D:.18,us:.48,w:.096,pk:.28,snD:.24,snV:.22,mid:.78,ped:.42,pw:.98,ha:0.84},
   col:{bk:'#2d281d',fl:'#585038',lo:'#928c72',bl:'#b9b29a'},fc:'#3a3326',pat:'sn',sc:.013,scA:.5,
   metal:.06,rough:.58,lush:.3,eye:.0125,et:.072,ev:.34,oper:.19,mouth:{t:.11,v0:.56,v1:.46,g:.11},
   tail:['round',.60],dor:['long',.20,.84,.046],anal:['long',.42,.88,.042],pec:'round',pel:'small',bh:['DIVE','RUN','TIRED']},
- '우럭':{pr:{D:.30,us:.50,w:.105,pk:.335,snD:.24,snV:.21,mid:.76,ped:.28,pw:.9},
+ '우럭':{pr:{D:.30,us:.50,w:.105,pk:.335,snD:.24,snV:.21,mid:.76,ped:.28,pw:.9,ha:0.84},
   col:{bk:'#5a4838',fl:'#8a6b4e',lo:'#b09a80',bl:'#cfc2aa'},fc:'#6a4c3a',pat:'rf',sc:.016,scA:.75,
   metal:.14,rough:.55,lush:.32,eye:.0185,et:.086,ev:.35,oper:.20,mouth:{t:.105,v0:.58,v1:.46,g:.115},
   tail:['round',.68],dor:['spiny',.24,.54,.085],dor2:['soft',.56,.76,.06],anal:['spiny',.58,.82,.065],pec:'round',pel:'small',bh:['DIVE','RUN','TIRED']},
- '광어':{pr:{D:.47,us:.50,w:.092,pk:.395,snD:.20,snV:.20,mid:.88,ped:.25,pw:.72},
+ '광어':{pr:{D:.47,us:.50,w:.092,pk:.395,snD:.20,snV:.20,mid:.88,ped:.25,pw:.72,ha:0.84},
   col:{bk:'#5c4f32',fl:'#84724a',lo:'#b4a682',bl:'#cfc4a6'},fc:'#7c6c46',pat:'fl',sc:.015,scA:.55,
   metal:.1,rough:.58,lush:.34,eye:.0135,et:.072,ev:.36,oper:.20,mouth:{t:.10,v0:.56,v1:.42,g:.115},fl:1,
   tail:['fan',.44],dor:['long',.08,.95,.034],anal:['long',.10,.95,.034],pec:'long',pel:'small',bh:['DIVE','RUN','TIRED']},
- '감성돔':{pr:{D:.42,us:.54,w:.095,pk:.365,snD:.21,snV:.19,mid:.85,ped:.27,pw:.8},
+ '감성돔':{pr:{D:.42,us:.54,w:.095,pk:.365,snD:.21,snV:.19,mid:.85,ped:.27,pw:.8,ha:0.84},
   col:{bk:'#2c3137',fl:'#7a8289',lo:'#b6bcc0',bl:'#dadde0'},fc:'#3a4046',pat:'bp',sc:.016,scA:.85,
   metal:.46,rough:.4,lush:.5,eye:.015,et:.088,ev:.37,oper:.185,mouth:{t:.055,v0:.62,v1:.56,g:.07},
   tail:['fork',.66],dor:['spiny',.28,.68,.09],anal:['spiny',.60,.82,.06],pec:'long',pel:'small',bh:['RUN','DIVE','TIRED']},
- '농어':{pr:{D:.26,us:.52,w:.09,pk:.35,snD:.20,snV:.18,mid:.68,ped:.24,pw:.9},
+ '농어':{pr:{D:.26,us:.52,w:.09,pk:.35,snD:.20,snV:.18,mid:.68,ped:.24,pw:.9,ha:0.92},
   col:{bk:'#4a555d',fl:'#aeb8be',lo:'#dfe4e6',bl:'#eef0ee'},fc:'#78828a',pat:'sb',sc:.014,scA:.75,
   metal:.42,rough:.4,lush:.48,eye:.014,et:.088,ev:.36,oper:.19,mouth:{t:.11,v0:.58,v1:.44,g:.115},
   tail:['fork',.68],dor:['spiny',.26,.47,.075],dor2:['soft',.50,.80,.06],anal:['small',.60,.84,.055],pec:'round',pel:'small',bh:['RUN','JUMP','TIRED']},
- '전갱이':{pr:{D:.23,us:.52,w:.088,pk:.345,snD:.19,snV:.17,mid:.66,ped:.20,pw:.94},
+ '전갱이':{pr:{D:.23,us:.52,w:.088,pk:.345,snD:.19,snV:.17,mid:.66,ped:.20,pw:.94,ha:1.02},
   col:{bk:'#38606f',fl:'#a9bcc2',lo:'#dbe4e6',bl:'#f0f2f2'},fc:'#8aa0a8',pat:'jk',sc:.011,scA:.7,
   metal:.52,rough:.36,lush:.55,eye:.0165,et:.085,ev:.35,oper:.185,mouth:{t:.055,v0:.60,v1:.54,g:.07},scute:1,
   tail:['lunate',.60],dor:['spiny',.24,.42,.06],dor2:['soft',.50,.76,.05],anal:['long',.52,.80,.045],pec:'long',pel:'small',bh:['RUN','TIRED']},
- '볼락':{pr:{D:.30,us:.50,w:.10,pk:.325,snD:.24,snV:.20,mid:.76,ped:.27,pw:.88},
+ '볼락':{pr:{D:.30,us:.50,w:.10,pk:.325,snD:.24,snV:.20,mid:.76,ped:.27,pw:.88,ha:0.84},
   col:{bk:'#7a4a36',fl:'#b06a48',lo:'#d2a184',bl:'#e4c4a8'},fc:'#a65e3e',pat:'bd',sc:.016,scA:.75,
   metal:.14,rough:.53,lush:.34,eye:.019,et:.085,ev:.35,oper:.20,mouth:{t:.105,v0:.58,v1:.46,g:.115},
   tail:['round',.65],dor:['spiny',.25,.54,.08],dor2:['soft',.56,.76,.055],anal:['spiny',.58,.82,.06],pec:'round',pel:'small',bh:['DIVE','RUN','TIRED']},
- '참돔':{pr:{D:.40,us:.55,w:.095,pk:.36,snD:.18,snV:.17,mid:.84,ped:.27,pw:.8},
+ '참돔':{pr:{D:.40,us:.55,w:.095,pk:.36,snD:.18,snV:.17,mid:.84,ped:.27,pw:.8,ha:0.84},
   col:{bk:'#b55355',fl:'#dd948a',lo:'#f0cdc2',bl:'#f7e6de'},fc:'#c85a50',pat:'rd',sc:.016,scA:.85,
   metal:.36,rough:.42,lush:.46,eye:.015,et:.086,ev:.36,oper:.19,mouth:{t:.06,v0:.62,v1:.55,g:.075},
   tail:['fork',.68],dor:['spiny',.28,.70,.082],anal:['spiny',.60,.84,.055],pec:'long',pel:'small',bh:['RUN','JUMP','TIRED']},
- '고등어':{pr:{D:.23,us:.53,w:.088,pk:.33,snD:.18,snV:.16,mid:.62,ped:.16,pw:.95},
+ '고등어':{pr:{D:.23,us:.53,w:.088,pk:.33,snD:.18,snV:.16,mid:.62,ped:.16,pw:.95,ha:1.04},
   col:{bk:'#2c6272',fl:'#c4d0d6',lo:'#e4eaea',bl:'#f0f4f4'},fc:'#6a8a96',pat:'mk',sc:.009,scA:.6,
   metal:.55,rough:.34,lush:.58,eye:.016,et:.082,ev:.34,oper:.185,mouth:{t:.055,v0:.60,v1:.54,g:.07},finlets:1,
   tail:['lunate',.58],dor:['spiny',.24,.38,.06],dor2:['soft',.50,.68,.05],anal1:['soft',.50,.68,.048],anal:['long',.52,.78,.035],pec:'round',pel:'small',bh:['RUN','TIRED']},
- '부시리':{pr:{D:.26,us:.52,w:.095,pk:.34,snD:.19,snV:.17,mid:.66,ped:.20,pw:.95},
+ '부시리':{pr:{D:.26,us:.52,w:.095,pk:.34,snD:.19,snV:.17,mid:.66,ped:.20,pw:.95,ha:1.0},
   col:{bk:'#47644a',fl:'#abb69a',lo:'#dce2d2',bl:'#e9ecde'},fc:'#b8a848',pat:'yt',sc:.012,scA:.7,
   metal:.5,rough:.36,lush:.54,eye:.0155,et:.086,ev:.35,oper:.185,mouth:{t:.075,v0:.60,v1:.52,g:.08},
   tail:['fork',.52],dor:['spiny',.26,.42,.06],dor2:['soft',.50,.76,.055],anal:['soft',.52,.80,.055],pec:'round',pel:'small',bh:['RUN','JUMP','TIRED']},
- '참치':{pr:{D:.30,us:.50,w:.130,pk:.34,snD:.18,snV:.16,mid:.68,ped:.17,pw:1.02},
+ '참치':{pr:{D:.30,us:.50,w:.130,pk:.34,snD:.18,snV:.16,mid:.68,ped:.17,pw:1.02,ha:1.02},
   col:{bk:'#13253a',fl:'#6a8aa8',lo:'#c4ccd4',bl:'#e8ecf0'},fc:'#3a5670',pat:'tn',sc:.009,scA:.65,
   metal:.55,rough:.32,lush:.62,eye:.014,et:.086,ev:.35,oper:.185,mouth:{t:.075,v0:.58,v1:.52,g:.08},finlets:1,
   tail:['lunate',.45],dor:['spiny',.26,.40,.08],dor2:['soft',.52,.70,.075],anal:['soft',.54,.72,.07],pec:'short',pel:'small',bh:['RUN','TIRED','JUMP']},
- '청새치':{pr:{D:.22,us:.52,w:.085,pk:.34,snD:.16,snV:.15,mid:.64,ped:.20,pw:.92},
+ '청새치':{pr:{D:.22,us:.52,w:.085,pk:.34,snD:.16,snV:.15,mid:.64,ped:.20,pw:.92,ha:1.05},
   col:{bk:'#172f5c',fl:'#4a7ab0',lo:'#b8cce0',bl:'#e6ecf2'},fc:'#1e3a6a',pat:'mr',sc:.010,scA:.6,
   metal:.5,rough:.34,lush:.58,eye:.014,et:.085,ev:.34,oper:.185,mouth:{t:.05,v0:.58,v1:.52,g:.05},bill:.46,
   tail:['lunate',.50],dor:['sail',.22,.44,.16],dor2:['soft',.58,.70,.06],anal:['small',.60,.74,.055],pec:'long',pel:'small',bh:['RUN','JUMP','TIRED']},
- '청상아리':{pr:{D:.24,us:.55,w:.108,pk:.35,snD:.15,snV:.15,mid:.70,ped:.18,pw:1.0},
+ '청상아리':{pr:{D:.24,us:.55,w:.108,pk:.35,snD:.15,snV:.15,mid:.70,ped:.18,pw:1.0,ha:1.0},
   col:{bk:'#2c5370',fl:'#8199b0',lo:'#d2dde4',bl:'#f4f5f5'},fc:'#3a5a78',pat:'sh',sc:.009,scA:.35,
   metal:.4,rough:.42,lush:.5,eye:.0105,et:.084,ev:.33,oper:.185,mouth:{t:.08,v0:.68,v1:.60,g:.115},
   tail:['shark',.60],dor:['shark',.30,.46,.13],dor2:['small',.80,.88,.028],anal:['small',.80,.88,.028],pec:'sickle',pel:'small',bh:['RUN','JUMP','TIRED']},
- '만새기':{pr:{D:.27,us:.53,w:.072,pk:.265,snD:.34,snV:.18,mid:.64,ped:.20,pw:.9},
+ '만새기':{pr:{D:.27,us:.53,w:.072,pk:.265,snD:.34,snV:.18,mid:.64,ped:.20,pw:.9,ha:0.78},
   col:{bk:'#238a5c',fl:'#c2c23c',lo:'#ebe070',bl:'#f4eea8'},fc:'#2a8a8a',pat:'mh',sc:.012,scA:.6,
   metal:.42,rough:.38,lush:.52,eye:.015,et:.075,ev:.34,oper:.175,mouth:{t:.065,v0:.60,v1:.54,g:.07},
   tail:['fork',.72],dor:['long',.10,.86,.058],anal:['long',.22,.84,.052],pec:'long',pel:'small',bh:['RUN','JUMP','TIRED']},
- '갈치':{pr:{D:.085,us:.50,w:.036,pk:.30,snD:.28,snV:.26,mid:.72,ped:.10,pw:1.0},
+ '갈치':{pr:{D:.085,us:.50,w:.036,pk:.30,snD:.28,snV:.26,mid:.72,ped:.10,pw:1.0,ha:0.95},
   col:{bk:'#8b9aa8',fl:'#c6d0d8',lo:'#e6ecef',bl:'#f4f6f7'},fc:'#c8d0d6',pat:'sv',sc:.007,scA:.35,
   metal:.58,rough:.28,lush:.66,eye:.0085,et:.045,ev:.36,oper:.115,mouth:{t:.055,v0:.62,v1:.52,g:.10},lg:2.4,
   tail:['none',.2],dor:['long',.03,.97,.034],anal:['long',.55,.98,.012],pec:'small',pel:'none',bh:['RUN','TIRED']},
- '대구':{pr:{D:.24,us:.50,w:.105,pk:.30,snD:.21,snV:.21,mid:.70,ped:.24,pw:.95},
+ '대구':{pr:{D:.24,us:.50,w:.105,pk:.30,snD:.21,snV:.21,mid:.70,ped:.24,pw:.95,ha:0.9},
   col:{bk:'#68634a',fl:'#948a62',lo:'#c4bb9c',bl:'#e8e2cc'},fc:'#6c6a4c',pat:'cd',sc:.014,scA:.7,
   metal:.24,rough:.5,lush:.38,eye:.015,et:.075,ev:.35,oper:.185,mouth:{t:.085,v0:.62,v1:.54,g:.09},bb:1,
   tail:['round',.55],dor:['soft',.24,.40,.075],dor2:['soft',.46,.60,.06],dor3:['soft',.66,.78,.05],anal:['long',.50,.82,.055],pec:'round',pel:'small',bh:['RUN','DIVE','TIRED']},
- '능성어':{pr:{D:.32,us:.50,w:.128,pk:.34,snD:.23,snV:.22,mid:.78,ped:.32,pw:1.04},
+ '능성어':{pr:{D:.32,us:.50,w:.128,pk:.34,snD:.23,snV:.22,mid:.78,ped:.32,pw:1.04,ha:0.84},
   col:{bk:'#4a3c2c',fl:'#8a6a4a',lo:'#b49c7c',bl:'#c9b696'},fc:'#5a4632',pat:'gp',sc:.016,scA:.7,
   metal:.08,rough:.58,lush:.3,eye:.014,et:.078,ev:.34,oper:.195,mouth:{t:.11,v0:.58,v1:.46,g:.12},
   tail:['round',.70],dor:['spiny',.24,.54,.085],dor2:['soft',.56,.78,.06],anal:['spiny',.58,.82,.065],pec:'round',pel:'small',bh:['DIVE','RUN','TIRED']},
- '방어':{pr:{D:.26,us:.52,w:.095,pk:.34,snD:.19,snV:.17,mid:.66,ped:.20,pw:.95},
+ '방어':{pr:{D:.26,us:.52,w:.095,pk:.34,snD:.19,snV:.17,mid:.66,ped:.20,pw:.95,ha:1.0},
   col:{bk:'#3a5c6c',fl:'#b0bcc0',lo:'#dde4e4',bl:'#eef0ec'},fc:'#b8a848',pat:'yt',sc:.012,scA:.7,
   metal:.5,rough:.36,lush:.54,eye:.0155,et:.086,ev:.35,oper:.185,mouth:{t:.075,v0:.60,v1:.52,g:.08},
   tail:['fork',.50],dor:['spiny',.26,.42,.058],dor2:['soft',.50,.76,.052],anal:['soft',.52,.80,.052],pec:'round',pel:'small',bh:['RUN','JUMP','TIRED']},
@@ -1117,20 +1117,35 @@ const FX={
  '문어':{cp:3,pat:'oc',col:{bk:'#6e3326',fl:'#a85a42',lo:'#cc9176',bl:'#e2c0a8'},fc:'#a85a42',bh:['DIVE','TIRED']}
 };
 const FXof=j=>FX[j]||FX['붕어'];
-/* 프로파일: 등곡선(dorsal)·배곡선(ventral)·반폭(halfW)을 종별 키프레임으로 분리 생성 */
+/* 프로파일 v2.1.1: 주둥이(t=0)→최대체고(pk)는 단조 증가 '볼록' 곡선(병목/돼지코 원천 제거),
+   pk→꼬리는 단조 PCHIP(3차 에르미트, 오버슈트·역전 0). t∈[0,pk]에서 d(up)/dt,d(dn)/dt >= 0 보장. */
 function F21PROF(X){
   if(X._p)return X._p;
   const pr=X.pr,D=pr.D,us=pr.us,w=pr.w,pk=pr.pk,mid=pr.mid,ped=pr.ped,pw=pr.pw||.95;
-  const keysOf=sn=>[[0,sn],[pk*.28,sn*.55+.19],[pk*.58,.80],[pk,1.0],[pk+(.62-pk)*.55,1-(1-mid)*.55],[.62,mid],[.80,mid*.62+ped*.38],[.93,mid*.18+ped*.82],[1,ped]];
+  const snD=pr.snD||.2, snV=pr.snV||.18;
+  /* 종별 머리 곡선 지수 a: 둥근 이마(붕어·잉어·참돔·광어 등) a<1, 유선형 어뢰(참치·고등어·청새치 등) a≈1 */
+  const ha=pr.ha!=null?pr.ha:(snD>=.22?.82:snD>=.19?.92:1.05);
+  const haD=pr.haD!=null?pr.haD:ha, haV=pr.haV!=null?pr.haV:ha;
+  /* 머리 곡선: g(u)=sn+(1-sn)*sin(πu/2)^a , u=t/pk → g'(u)>0(단조 증가), g(1)=1, g'(1)=0(정점 매끈) */
+  const headCurve=(sn,a)=>{const A=Math.max(.05,a); return u=>{u=cl(u,0,1); return sn+(1-sn)*Math.pow(Math.sin(u*Math.PI*.5),A)}};
+  /* pk→꼬리 키프레임(기존 몸통 실루엣 유지) + 단조 PCHIP 보간 */
+  const bodyK=()=>[[pk,1.0],[pk+(.62-pk)*.55,1-(1-mid)*.55],[.62,mid],[.80,mid*.62+ped*.38],[.93,mid*.18+ped*.82],[1,ped]];
+  const pchip=K=>{const n=K.length,xs=K.map(a=>a[0]),ys=K.map(a=>a[1]),h=[],d=[],m=new Array(n).fill(0);
+    for(let i=0;i<n-1;i++){h[i]=xs[i+1]-xs[i]; d[i]=(ys[i+1]-ys[i])/h[i]}
+    for(let i=1;i<n-1;i++){ if(d[i-1]*d[i]<=0)m[i]=0; else {const w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1]; m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i])} }
+    return t=>{ if(t<=xs[0])return ys[0]; if(t>=xs[n-1])return ys[n-1];
+      let i=0; while(i<n-2&&xs[i+1]<t)i++; const u=(t-xs[i])/h[i],u2=u*u,u3=u2*u;
+      return (2*u3-3*u2+1)*ys[i]+(u3-2*u2+u)*h[i]*m[i]+(-2*u3+3*u2)*ys[i+1]+(u3-u2)*h[i]*m[i+1]}};
+  const hU=headCurve(snD,haD), hV=headCurve(snV,haV), bU=pchip(bodyK()), bV=pchip(bodyK());
+  const sU=t=>t<=pk?hU(cl(t/pk,0,1)):bU(t), sV=t=>t<=pk?hV(cl(t/pk,0,1)):bV(t);
   const wpk=Math.min(.66,pk+.07);
   const mkF=K=>{const n=K.length,T=new Float32Array(161);
     const get=t=>{t=cl(t,0,1);let i=0;while(i<n-2&&K[i+1][0]<t)i++;const p0=K[Math.max(0,i-1)],p1=K[i],p2=K[i+1],p3=K[Math.min(n-1,i+2)],span=(p2[0]-p1[0])||1,u=cl((t-p1[0])/span,0,1),u2=u*u,u3=u2*u;
       return Math.max(.002,.5*((2*p1[1])+(-p0[1]+p2[1])*u+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*u2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*u3))};
     for(let k=0;k<=160;k++)T[k]=get(k/160);
     return t=>{const q=cl(t,0,1)*160,i=Math.min(159,Math.floor(q)),f=q-i;return T[i]+(T[i+1]-T[i])*f};};
-  const sU=mkF(keysOf(pr.snD||.2)), sV=mkF(keysOf(pr.snV||.18));
   const sW=mkF([[0,.20],[.05,.46],[wpk*.58,.80],[wpk,1],[.64,.84],[.80,.52],[.93,.30],[1,.24]]);
-  const P={up:t=>D*us*sU(t),dn:t=>D*(1-us)*sV(t),hw:t=>Math.min(w*1.03,w*sW(t)),pw,D,w};
+  const P={up:t=>D*us*sU(t),dn:t=>D*(1-us)*sV(t),hw:t=>Math.min(w*1.03,w*sW(t)),pw,D,w,pk,snD,snV,haD,haV};
   X._p=P; return P;
 }
 const F21HX=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
@@ -1180,23 +1195,29 @@ function fishTex(j){
   const both=(ctx,Hh,fn)=>{[1,-1].forEach(s=>{ctx.save(); if(s<0){ctx.translate(0,Hh); ctx.scale(1,-1);} fn(); ctx.restore()})};
   /* organic tone variation */
   both(x,H,()=>{for(let k=0;k<16;k++){const u=R(),v=R(),rr=.05+R()*.09; const g2=x.createRadialGradient(u*W,v*half,0,u*W,v*half,rr*W); const dk=R()<.5; g2.addColorStop(0,dk?'rgba(0,0,0,.07)':'rgba(255,255,255,.06)'); g2.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g2; x.fillRect(u*W-rr*W,v*half-rr*W,rr*W*2,rr*W*2)}});
-  /* --- scales: diffuse + bump + roughness --- */
+  /* --- scales v2.1.1: 연한 그림자 아크 1줄(alpha .03~.06) + 완만한 bump/roughness (가로 줄무늬 0) --- */
   const scF=X.sc||0, scA=(X.scA!=null?X.scA:1);
   bx.fillStyle='rgb(128,128,128)'; bx.fillRect(0,0,BW,BHH);
   rx.fillStyle='rgb(196,196,196)'; rx.fillRect(0,0,BW,BHH);
   if(scF>0&&scA>0){
     const hs=scF*W, xHead=X.oper*W*.97;
-    const tile=(W2,hHalf,hs2,fn)=>{const step=hs2*.60, rH=hs2*.60, rr=Math.floor((hHalf-2)/rH);
-      for(let r=rr;r>=0;r--){const cy=2+(r+.5)*rH, off=(r%2)*hs2*.5; for(let xx=-hs2+off;xx<W2+hs2;xx+=step){if(xx+hs2*.6<xHead*(W2/W))continue; fn(xx,cy,hs2)}}};
-    both(x,H,()=>{tile(W,half,hs,(cx,cy,hs2)=>{const r2=hs2*.55;
-      x.strokeStyle='rgba(22,18,10,'+(.085*scA)+')'; x.lineWidth=Math.max(1,hs2*.05); x.beginPath(); x.arc(cx-hs2*.12,cy,r2,-1.22,1.22); x.stroke();
-      x.strokeStyle='rgba(255,248,230,'+(.060*scA)+')'; x.lineWidth=Math.max(.8,hs2*.032); x.beginPath(); x.arc(cx-hs2*.175,cy,r2*.88,-1.15,1.15); x.stroke();})});
-    both(bx,BHH,()=>{tile(BW,bhalf,hs*.5,(cx,cy,hs2)=>{const sz=hs2*.6, g2=bx.createRadialGradient(cx-sz*.2,cy,sz*.05,cx-sz*.2,cy,sz*.70);
-      g2.addColorStop(0,'rgba(255,255,255,1)'); g2.addColorStop(.60,'rgba(212,212,212,1)'); g2.addColorStop(.85,'rgba(84,84,84,1)'); g2.addColorStop(1,'rgba(26,26,26,1)');
-      bx.fillStyle=g2; bx.beginPath(); bx.arc(cx-sz*.16,cy,sz*.72,0,7); bx.fill();})});
-    both(rx,BHH,()=>{tile(BW,RH,hs*.5,(cx,cy,hs2)=>{const sz=hs2*.6, g2=rx.createRadialGradient(cx-sz*.16,cy,sz*.06,cx-sz*.16,cy,sz*.68);
-      g2.addColorStop(0,'rgb(92,92,92)'); g2.addColorStop(.62,'rgb(134,134,134)'); g2.addColorStop(1,'rgb(224,224,224)');
-      rx.fillStyle=g2; rx.beginPath(); rx.arc(cx-sz*.16,cy,sz*.7,0,7); rx.fill();})});
+    /* 실제 겹비늘 비율: 가로 step=hs*.95, 세로 rowH=hs*.58, 교차 행 반칸 엇갈림 */
+    const tile=(W2,hHalf,hs2,fn)=>{const step=hs2*.95, rH=hs2*.58, rr=Math.floor((hHalf-2)/rH);
+      for(let r=rr;r>=0;r--){const cy=2+(r+.5)*rH, off=(r%2)*step*.5;
+        for(let xx=-step+off;xx<W2+step;xx+=step){if(xx+hs2*.5<xHead*(W2/W))continue; fn(xx,cy,hs2)}}}
+    /* diffuse: 비늘마다 아주 옅은 그림자 아크 1줄만 — 행이 이어져 가로 띠가 되지 않게 */
+    const sa=cl(.03+.03*scA,.03,.06);
+    both(x,H,()=>{tile(W,half,hs,(cx,cy,hs2)=>{const r2=hs2*(.46+R()*.06);
+      x.strokeStyle='rgba(22,18,10,'+sa.toFixed(3)+')'; x.lineWidth=Math.max(.8,hs2*.028);
+      x.beginPath(); x.arc(cx-hs2*.08,cy,r2,-1.10,1.10); x.stroke();})});
+    /* bump: 완만한 돔(128±10) — 재질 bumpScale 자체를 .004~.010으로 낮춤 */
+    both(bx,BHH,()=>{tile(BW,bhalf,hs*.5,(cx,cy,hs2)=>{const sz=hs2*.50, g2=bx.createRadialGradient(cx-sz*.10,cy,sz*.05,cx-sz*.10,cy,sz*.95);
+      g2.addColorStop(0,'rgba(146,146,146,1)'); g2.addColorStop(.55,'rgba(132,132,132,1)'); g2.addColorStop(1,'rgba(112,112,112,0)');
+      bx.fillStyle=g2; bx.beginPath(); bx.arc(cx-sz*.10,cy,sz*.95,0,7); bx.fill();})});
+    /* roughness: 비늘 중앙만 살짝 매끈(젖은 광택) */
+    both(rx,BHH,()=>{tile(BW,RH,hs*.5,(cx,cy,hs2)=>{const sz=hs2*.50, g2=rx.createRadialGradient(cx-sz*.10,cy,sz*.05,cx-sz*.10,cy,sz*.95);
+      g2.addColorStop(0,'rgba(158,158,158,1)'); g2.addColorStop(.6,'rgba(186,186,186,1)'); g2.addColorStop(1,'rgba(206,206,206,0)');
+      rx.fillStyle=g2; rx.beginPath(); rx.arc(cx-sz*.10,cy,sz*.95,0,7); rx.fill();})});
   }
   /* --- species patterns (flank, both sides) --- */
   const spots=(n,co,u0,u1,v0,v1,r0,r1,al)=>{x.fillStyle=co; both(x,H,()=>{for(let k=0;k<n;k++){const u=u0+R()*(u1-u0),v=v0+R()*(v1-v0),rr=(r0+R()*(r1-r0))*W; x.globalAlpha=al*(.5+R()*.5); x.beginPath(); x.ellipse(u*W,v*half,rr,rr*(.55+R()*.5),(R()-.5)*2,0,7); x.fill()} x.globalAlpha=1})};
@@ -1217,7 +1238,7 @@ function fishTex(j){
   else if(P==='bp'){band(.12,.10,'rgba(10,12,16,.35)',.1,.9,.6)}
   else if(P==='sb'){spots(36,'rgba(24,30,36,.55)',.14,.9,.06,.4,.003,.007,.6)}
   else if(P==='bd'){barsV(5,'rgba(58,26,16,.50)',.20,.56,.062,.05,.55,.72); spots(30,'rgba(60,30,18,.4)',.15,.9,.06,.42,.003,.007,.5)}
-  else if(P==='rd'){spots(46,'rgba(40,110,220,.55)',.16,.82,.06,.34,.0025,.005,.65); both(x,H,()=>{x.fillStyle='rgba(18,18,22,.5)'; x.fillRect(.955*W,0,.045*W,half*.5)})}
+  else if(P==='rd'){spots(66,'rgba(34,104,226,.64)',.12,.86,.05,.40,.0035,.0075,.72); both(x,H,()=>{x.fillStyle='rgba(18,18,22,.5)'; x.fillRect(.955*W,0,.045*W,half*.5)})}
   else if(P==='mk'){both(x,H,()=>{for(let k=0;k<17;k++){const u=.10+k*.052; x.strokeStyle='rgba(10,26,40,.7)'; x.lineWidth=W*.007; x.beginPath(); x.moveTo(u*W,.02*half); x.bezierCurveTo((u+.022)*W,.14*half,(u-.005)*W,.26*half,(u+.02)*W,.44*half); x.stroke()}})}
   else if(P==='yt'){band(.44,.028,'rgba(238,200,66,.55)',.08,.95,.68)}
   else if(P==='tn'){both(x,H,()=>{x.fillStyle='rgba(230,238,246,.24)'; for(let k=0;k<22;k++){const u=.14+k*.037; x.fillRect(u*W,.30*half,W*.004,half*.16)}})}
@@ -1281,9 +1302,9 @@ function mkModel(j){
   const surfZ=(t,v)=>{const s=Math.sin(v*Math.PI); return hw(t)*Math.pow(Math.abs(s),pw)};
   const opT=X.oper, m=X.mouth;
   /* ---------- body: x축 단면 34링 × 22세그먼트 ---------- */
-  const NS=34, NR=22, pos=[], uv=[], ix=[];
+  const NS=40, NR=22, pos=[], uv=[], ix=[];
   for(let i=0;i<=NS;i++){
-    const t=i/NS, x=0.5-t, u=up(t), d=dn(t), w=hw(t);
+    const t=.5-.5*Math.cos(Math.PI*i/NS), x=0.5-t, u=up(t), d=dn(t), w=hw(t);
     for(let r=0;r<=NR;r++){
       const a=r/NR*Math.PI*2, cy=Math.cos(a), sx=Math.sin(a);
       let yy=(cy>=0?u:-d)*Math.pow(Math.abs(cy),pw);
@@ -1313,7 +1334,9 @@ function mkModel(j){
     for(let i=0;i<=NS;i++){const a=i*(NR+1), b=a+NR; const nx=(N.getX(a)+N.getX(b))/2, ny=(N.getY(a)+N.getY(b))/2, nz=(N.getZ(a)+N.getZ(b))/2; N.setXYZ(a,nx,ny,nz); N.setXYZ(b,nx,ny,nz)}
   }
   const T=FT[j];
-  const bodyMat=new T3.MeshPhysicalMaterial({map:T.map,bumpMap:T.bump,bumpScale:(X.bump!=null?X.bump:1.15),roughnessMap:T.rough,roughness:1.0,metalness:(X.metal!=null?X.metal:.3),clearcoat:(X.lush!=null?X.lush:.42),clearcoatRoughness:.26,envMapIntensity:.95,side:T3.DoubleSide});
+  const bScale=X.bump!=null?X.bump:+(.004+.006*Math.min(1,Math.max(.15,X.scA!=null?X.scA:.7))).toFixed(4);
+  const mMetal=Math.max(.15,Math.min(.42,X.metal!=null?X.metal:.3));
+  const bodyMat=new T3.MeshPhysicalMaterial({map:T.map,bumpMap:T.bump,bumpScale:bScale,roughnessMap:T.rough,roughness:1.0,metalness:mMetal,clearcoat:(X.lush!=null?X.lush:.42),clearcoatRoughness:.26,envMapIntensity:.95,side:T3.DoubleSide});
   G.add(new T3.Mesh(bg,bodyMat));
   const roots=[]; G.userData.finRoots=roots; G.userData.prof=F;
   /* ---------- fins ---------- */
@@ -1438,7 +1461,8 @@ function fishCheck(j){
     const yLim=(p[1]>=0?F.up(t):F.dn(t))+.007, zLim=F.hw(t)+.007;
     if(Math.abs(p[1])>yLim||Math.abs(p[2])>zLim){out++; bad.push(r.n+':'+p.map(v=>+v.toFixed(3)).join(','))}
   }}
-  return {name:j,roots,out,bad,tailRatio:(G.userData.tailRatio!=null?G.userData.tailRatio:null),rings:35,segs:22};
+  let rev=0,prevU=F.up(0),prevV=F.dn(0); const NN=240; for(let k=1;k<=NN;k++){const t=F.pk*k/NN,u=F.up(t),v=F.dn(t); if(u<prevU-1e-7||v<prevV-1e-7)rev++; prevU=u;prevV=v}
+  return {name:j,roots,out,bad,rev,tailRatio:(G.userData.tailRatio!=null?G.userData.tailRatio:null),rings:41,segs:22};
 }
 
 /* ===== 두족류 (무늬오징어·갑오징어·문어) 실사 리메이크 ===== */
@@ -2550,8 +2574,8 @@ $('ouGo').onclick=ouClose;$('bShop').onclick=()=>ouOpen(false);
 /* ===== 버전 확인 =====
    새 버전을 배포할 때 아래 LATEST_VER / LATEST_URL / LATEST_NOTE만 바꿔서 다시 드리면,
    예전 버전을 쓰는 사람 화면에 업데이트 안내가 뜹니다. (자동 설치는 보안상 앱이 직접 할 수 없어서, 링크로 안내합니다) */
-const GAME_VER='2.1';
-const LATEST_VER='2.1';
+const GAME_VER='2.1.1';
+const LATEST_VER='2.1.1';
 const LATEST_URL='';
 const LATEST_NOTE='';
 function verNewer(a,b){const pa=a.split('.').map(Number),pb=b.split('.').map(Number);for(let i=0;i<Math.max(pa.length,pb.length);i++){const x=pa[i]||0,y=pb[i]||0;if(x!==y)return x>y}return false}
