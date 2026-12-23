@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 게임 스튜디오</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="theme-color" content="#F5F2EC">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI 게임 스튜디오">
+<style>
+/*
+  Three possible looks:
+  1. Warm bright isometric clay studio (white walls, soft daylight floor, pastel sticky notes, plump colorful clay AI workers)
+  2. Dark terminal mission control (black grid, green mono text)
+  3. Cork bulletin board (pinned paper scraps)
+  Chosen: #1 — warm bright isometric clay studio, directly matching 장준님's reel photo.
+  Ground: warm sunlit studio ivory #F5F2EC, dark mode dims the lights to cozy late-night studio #1E2028.
+*/
+:root {
+  --bg: #F5F2EC;
+  --bg-2: #EBE6DC;
+  --wall-l: #EFECE5;
+  --wall-r: #E4DFD4;
+  --floor-a: #FAF8F4;
+  --floor-b: #F1EDE5;
+  --desk: #FFFFFF;
+  --desk-edge: #DBD4C8;
+  --ink: #26231F;
+  --ink-soft: #645E55;
+  --card: rgba(255,255,255,0.92);
+  --line: rgba(38,35,31,0.10);
+  --shadow: 0 10px 28px rgba(48,40,28,0.10);
+  --accent: #E86C3A;
+  --accent-ink: #FFFFFF;
+  --bubble-bg: #FFFFFF;
+  --bubble-ink: #23201C;
+  --pill-bg: #EFEBE2;
+  --orange: #E86C3A;
+  --blue: #2F78D8;
+  --purple: #9A72CF;
+  --green: #58B483;
+  --gray: #8C857D;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1B1D24;
+    --bg-2: #232630;
+    --wall-l: #2B2F3B;
+    --wall-r: #242834;
+    --floor-a: #2E3240;
+    --floor-b: #282C38;
+    --desk: #3A3F4F;
+    --desk-edge: #242833;
+    --ink: #F3F0EA;
+    --ink-soft: #B4AEA4;
+    --card: rgba(38,42,54,0.94);
+    --line: rgba(255,255,255,0.11);
+    --shadow: 0 14px 34px rgba(0,0,0,0.38);
+    --bubble-bg: #FBF9F5;
+    --bubble-ink: #221F1B;
+    --pill-bg: #323645;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+body {
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 2px;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.brand h1 {
+  margin: 0;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: var(--pill-bg);
+  padding: 5px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #43B978;
+  box-shadow: 0 0 0 3px rgba(67,185,120,0.22);
+}
+.dot.busy {
+  background: #E86C3A;
+  box-shadow: 0 0 0 3px rgba(232,108,58,0.24);
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.7; }
+}
+
+/* Main responsive layout */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  min-width: 0;
+}
+@media (min-width: 820px) {
+  .grid {
+    grid-template-columns: 1.22fr 0.78fr;
+    align-items: start;
+  }
+}
+
+/* Isometric Office Stage */
+.stage-wrap {
+  position: relative;
+  border-radius: 24px;
+  background: linear-gradient(160deg, var(--wall-l), var(--bg-2));
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  min-width: 0;
+}
+.stage-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.speech-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.speech {
+  position: absolute;
+  max-width: 58%;
+  background: var(--bubble-bg);
+  color: var(--bubble-ink);
+  font-size: 12.5px;
+  line-height: 1.38;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+  transform: translate(-50%, -100%);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(.22,1,.36,1);
+  z-index: 5;
+  pointer-events: none;
+  word-break: keep-all;
+}
+.speech::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  transform: translateX(-50%);
+  border-width: 7px 6px 0;
+  border-style: solid;
+  border-color: var(--bubble-bg) transparent transparent;
+}
+.speech .who {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-bottom: 1px;
+  letter-spacing: 0.01em;
+}
+.stage-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 10px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  background: rgba(255,255,255,0.22);
+  gap: 8px;
+}
+.stage-hint strong { color: var(--ink); font-weight: 700; }
+
+/* Cute worker animations */
+.worker {
+  cursor: pointer;
+  transition: transform 1.15s cubic-bezier(.34,.12,.22,1);
+}
+.worker .body-bob {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: idleSit 2.6s ease-in-out infinite;
+}
+.worker.sitting .arm-l {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: typeL 0.62s ease-in-out infinite alternate;
+}
+.worker.sitting .arm-r {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: typeR 0.62s ease-in-out infinite alternate;
+}
+.worker.walking .body-bob {
+  animation: waddle 0.34s ease-in-out infinite alternate !important;
+}
+.worker.walking .foot-l {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: stepL 0.34s ease-in-out infinite alternate;
+}
+.worker.walking .foot-r {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: stepR 0.34s ease-in-out infinite alternate;
+}
+.worker.presenting .arm-l {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  animation: writeBoard 0.55s ease-in-out infinite alternate;
+}
+.worker.talking .body-bob {
+  animation: talkBounce 0.44s ease-in-out infinite;
+}
+.worker.selected .ring {
+  opacity: 1;
+}
+.ring {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+@keyframes idleSit {
+  0%,100% { transform: translateY(0px) scale(1,1); }
+  50% { transform: translateY(-2px) scale(1.015,0.985); }
+}
+@keyframes waddle {
+  0% { transform: translateY(0px) rotate(-5deg); }
+  100% { transform: translateY(-5px) rotate(5deg); }
+}
+@keyframes stepL {
+  0% { transform: translateY(-2px); }
+  100% { transform: translateY(2.5px); }
+}
+@keyframes stepR {
+  0% { transform: translateY(2.5px); }
+  100% { transform: translateY(-2px); }
+}
+@keyframes typeL {
+  0% { transform: rotate(0deg) translateY(0px); }
+  100% { transform: rotate(-11deg) translateY(-2.5px); }
+}
+@keyframes typeR {
+  0% { transform: rotate(0deg) translateY(-2.5px); }
+  100% { transform: rotate(11deg) translateY(0px); }
+}
+@keyframes writeBoard {
+  0% { transform: rotate(0deg) translateY(0px); }
+  100% { transform: rotate(14deg) translateY(-4px); }
+}
+@keyframes talkBounce {
+  0%,100% { transform: translateY(0px) scale(1,1); }
+  50% { transform: translateY(-6px) scale(1.03,0.97); }
+}
+
+/* Roster chips (tap to inspect/select) */
+.roster {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.roster::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.2s;
+}
+.chip:active { transform: scale(0.96); }
+.chip.active {
+  border-color: var(--c);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 24%, transparent);
+}
+.avatar {
+  width: 26px; height: 26px;
+  border-radius: 50% 50% 44% 44%;
+  background: var(--c);
+  position: relative;
+  flex-shrink: 0;
+}
+.avatar::before, .avatar::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  width: 3px; height: 4px;
+  border-radius: 50%;
+  background: #1F1C18;
+}
+.avatar::before { left: 7px; }
+.avatar::after { right: 7px; }
+.chip-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+.chip-role { font-size: 10.5px; color: var(--ink-soft); font-weight: 500; }
+
+/* Right column: Task & Chat Panel */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.panel-head h2 {
+  margin: 0;
+  font-family: Jua, Pretendard, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+.presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.preset {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--pill-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.preset:active { transform: scale(0.96); }
+
+.task-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+textarea {
+  width: 100%;
+  min-height: 62px;
+  resize: none;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 10px 12px;
+}
+textarea:focus { outline: none; border-color: var(--accent); }
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 13px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.12s, opacity 0.2s;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-secondary {
+  background: var(--pill-bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* Conversation Feed */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.msg {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.msg .dot-who {
+  width: 10px; height: 10px; border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.msg-body { min-width: 0; font-size: 13px; line-height: 1.42; }
+.msg-name { font-weight: 700; margin-right: 6px; font-size: 12.5px; }
+.msg-time { font-size: 10.5px; color: var(--ink-soft); }
+.msg-text { margin-top: 2px; word-break: keep-all; color: var(--ink); }
+
+.summary-box {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  font-size: 12.5px;
+  line-height: 1.45;
+  display: none;
+}
+.summary-box.show { display: block; }
+.summary-box strong { display: block; margin-bottom: 3px; font-size: 12.5px; }
+
+.real-note {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  padding: 0 2px;
+}
+
+/* Sticky notes on whiteboard */
+.wb-note { transition: opacity 0.35s ease, transform 0.35s ease; }
+/* Web (standalone) additions */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  background: rgba(38,35,31,0.94);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  padding: 11px 18px;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.24);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(.22,1,.36,1);
+  z-index: 1000;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  word-break: keep-all;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 480px) {
+  .topbar { flex-wrap: wrap; row-gap: 6px; }
+  .brand { flex-wrap: wrap; flex: 1 1 100%; justify-content: space-between; gap: 6px; }
+  .brand h1 { font-size: 20px; white-space: nowrap; }
+  .status-dot { font-size: 11px; padding: 4px 8px; }
+  .btn-row { flex-direction: column; }
+  .btn { white-space: nowrap; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>AI 게임 스튜디오</h1>
+      <span class="status-dot"><span class="dot" id="statusDot"></span><span id="statusText">출근 대기 중</span></span>
+    </div>
+    <span class="status-dot" id="roundBadge">대표 + AI 5명</span>
+  </header>
+
+  <div class="grid">
+    <!-- Left: Isometric Office Scene -->
+    <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
+      <div class="stage-wrap" id="stageWrap">
+        <svg class="stage-svg" id="officeSvg" viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gFloor" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FBF9F5"/>
+              <stop offset="100%" stop-color="#ECE7DD"/>
+            </linearGradient>
+            <linearGradient id="gWallL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F2EFE8"/>
+              <stop offset="100%" stop-color="#E5DFD3"/>
+            </linearGradient>
+            <linearGradient id="gWallR" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E9E4D9"/>
+              <stop offset="100%" stop-color="#DCD5C6"/>
+            </linearGradient>
+            <radialGradient id="cOrange" cx="38%" cy="24%" r="76%">
+              <stop offset="0%" stop-color="#EB946A"/><stop offset="55%" stop-color="#D86E3E"/><stop offset="100%" stop-color="#A84A21"/>
+            </radialGradient>
+            <radialGradient id="cBlue" cx="38%" cy="24%" r="76%">
+              <stop offset="0%" stop-color="#5B91DA"/><stop offset="55%" stop-color="#2D67B5"/><stop offset="100%" stop-color="#1D447B"/>
+            </radialGradient>
+            <radialGradient id="cPurple" cx="38%" cy="24%" r="76%">
+              <stop offset="0%" stop-color="#CFC0E8"/><stop offset="55%" stop-color="#AC96CF"/><stop offset="100%" stop-color="#8069A3"/>
+            </radialGradient>
+            <radialGradient id="cGreen" cx="38%" cy="24%" r="76%">
+              <stop offset="0%" stop-color="#9BD1AE"/><stop offset="55%" stop-color="#74B58C"/><stop offset="100%" stop-color="#4B8461"/>
+            </radialGradient>
+            <radialGradient id="cGray" cx="38%" cy="24%" r="76%">
+              <stop offset="0%" stop-color="#B8B3AD"/><stop offset="55%" stop-color="#8F8B86"/><stop offset="100%" stop-color="#64605B"/>
+            </radialGradient>
+            <radialGradient id="cGold" cx="38%" cy="24%" r="76%">
+              <stop offset="0%" stop-color="#FFE484"/><stop offset="55%" stop-color="#E5B73B"/><stop offset="100%" stop-color="#AD8116"/>
+            </radialGradient>
+            <linearGradient id="gChair" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F7F5F0"/><stop offset="100%" stop-color="#DDD7CB"/>
+            </linearGradient>
+            <filter id="softShadow" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+              <feOffset dx="0" dy="4"/>
+              <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+              <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- Walls -->
+          <polygon points="320,18 42,162 42,272 320,128" fill="url(#gWallL)"/>
+          <polygon points="320,18 598,162 598,272 320,128" fill="url(#gWallR)"/>
+          <!-- Floor -->
+          <polygon points="320,128 598,272 320,416 42,272" fill="url(#gFloor)"/>
+          <!-- Soft floor tiles -->
+          <g stroke="rgba(60,52,40,0.05)" stroke-width="1">
+            <line x1="250" y1="164" x2="528" y2="308"/>
+            <line x1="181" y1="200" x2="459" y2="344"/>
+            <line x1="112" y1="236" x2="390" y2="380"/>
+            <line x1="390" y1="164" x2="112" y2="308"/>
+            <line x1="459" y1="200" x2="181" y2="344"/>
+            <line x1="528" y1="236" x2="250" y2="380"/>
+          </g>
+
+          <!-- Hanging ivy on center wall -->
+          <g transform="translate(290,48)">
+            <ellipse cx="30" cy="40" rx="18" ry="11" fill="#FBF9F5" stroke="#D7D1C5"/>
+            <path d="M18,38 C10,55 12,72 15,84 M26,38 C22,60 27,82 23,98 M35,38 C40,58 36,78 40,94 M43,39 C50,55 48,68 46,78" stroke="#4D8A57" stroke-width="2" fill="none"/>
+            <g fill="#61A367">
+              <circle cx="15" cy="54" r="5"/><circle cx="12" cy="68" r="4.5"/><circle cx="15" cy="82" r="4"/>
+              <circle cx="24" cy="52" r="5.5"/><circle cx="26" cy="70" r="5"/><circle cx="23" cy="86" r="4.5"/><circle cx="23" cy="98" r="3.5"/>
+              <circle cx="36" cy="50" r="5"/><circle cx="38" cy="66" r="5.5"/><circle cx="40" cy="84" r="4"/>
+              <circle cx="46" cy="56" r="4.5"/><circle cx="47" cy="72" r="4"/>
+            </g>
+            <g fill="#4A8A52">
+              <circle cx="20" cy="42" r="6"/><circle cx="30" cy="40" r="6.5"/><circle cx="40" cy="42" r="5.5"/>
+            </g>
+          </g>
+
+          <!-- Potted plant near whiteboard -->
+          <g transform="translate(212,118)" filter="url(#softShadow)">
+            <ellipse cx="0" cy="58" rx="18" ry="7" fill="rgba(40,35,28,0.12)"/>
+            <path d="M-12,38 L12,38 L9,57 L-9,57 Z" fill="#D9D3C7" stroke="#C0B9AC"/>
+            <path d="M0,40 L-1,10 M0,35 L-14,18 M0,33 L15,17 M0,25 L-12,4 M0,25 L13,5" stroke="#4F8A56" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="-14" cy="14" rx="10" ry="7" fill="#599E60" transform="rotate(-24 -14 14)"/>
+            <ellipse cx="15" cy="14" rx="10" ry="7" fill="#4D9054" transform="rotate(24 15 14)"/>
+            <ellipse cx="-11" cy="2" rx="9" ry="6" fill="#6BB370" transform="rotate(-15 -11 2)"/>
+            <ellipse cx="12" cy="3" rx="9" ry="6" fill="#58A05E" transform="rotate(15 12 3)"/>
+            <ellipse cx="0" cy="-2" rx="11" ry="8" fill="#62AC67"/>
+          </g>
+
+          <!-- Whiteboard on left wall -->
+          <g transform="translate(86,120)">
+            <!-- legs -->
+            <line x1="16" y1="108" x2="10" y2="140" stroke="#B7B0A4" stroke-width="4" stroke-linecap="round"/>
+            <line x1="88" y1="71" x2="94" y2="106" stroke="#B7B0A4" stroke-width="4" stroke-linecap="round"/>
+            <!-- board frame -->
+            <polygon points="0,34 102,-19 102,62 0,115" fill="#CFC9BE"/>
+            <polygon points="4,36 98,-12 98,58 4,106" fill="#FDFDFB"/>
+            <!-- faint marker lines -->
+            <g stroke="#CFCAC0" stroke-width="2" stroke-linecap="round">
+              <line x1="14" y1="44" x2="40" y2="31"/>
+              <line x1="14" y1="56" x2="34" y2="46"/>
+              <line x1="14" y1="86" x2="62" y2="62"/>
+            </g>
+            <!-- sticky notes (toggled dynamically) -->
+            <g id="wbNotes">
+              <polygon class="wb-note" points="16,42 32,34 32,50 16,58" fill="#FFE680"/>
+              <polygon class="wb-note" points="38,31 54,23 54,39 38,47" fill="#A9E5C1"/>
+              <polygon class="wb-note" points="60,20 76,12 76,28 60,36" fill="#FFB8A6"/>
+              <polygon class="wb-note" points="26,64 42,56 42,72 26,80" fill="#B5D8FF"/>
+              <polygon class="wb-note" points="48,53 64,45 64,61 48,69" fill="#DEC8FF"/>
+              <polygon class="wb-note" points="70,42 86,34 86,50 70,58" fill="#FFE680"/>
+            </g>
+          </g>
+
+          <!-- Desk 1 (Back-center-right: Blue / 코딩이) -->
+          <g transform="translate(362,175)">
+            <polygon points="0,0 78,40 40,60 -38,20" fill="#FFFFFF" stroke="#DBD4C8"/>
+            <polygon points="40,60 78,40 78,47 40,67" fill="#DDD6C9"/>
+            <polygon points="-38,20 40,60 40,67 -38,27" fill="#EAE4D9"/>
+            <line x1="-30" y1="27" x2="-30" y2="60" stroke="#C5BEB2" stroke-width="3"/>
+            <line x1="70" y1="47" x2="70" y2="80" stroke="#C5BEB2" stroke-width="3"/>
+            <line x1="38" y1="67" x2="38" y2="96" stroke="#C5BEB2" stroke-width="3"/>
+            <!-- Monitor -->
+            <polygon points="22,-18 62,2 62,30 22,10" fill="#E3DED4" stroke="#C6BFB3"/>
+            <polygon points="25,-13 58,4 58,25 25,8" fill="#2A394E"/>
+            <line x1="29" y1="-5" x2="48" y2="5" stroke="#6FA8FF" stroke-width="2"/>
+            <line x1="29" y1="1" x2="42" y2="8" stroke="#7AE0B5" stroke-width="2"/>
+            <line x1="42" y1="20" x2="42" y2="29" stroke="#C6BFB3" stroke-width="4"/>
+          </g>
+
+          <!-- Desk 2 (Right: Purple / 디자인이) -->
+          <g transform="translate(474,232)">
+            <polygon points="0,0 78,40 40,60 -38,20" fill="#FFFFFF" stroke="#DBD4C8"/>
+            <polygon points="40,60 78,40 78,47 40,67" fill="#DDD6C9"/>
+            <polygon points="-38,20 40,60 40,67 -38,27" fill="#EAE4D9"/>
+            <line x1="-30" y1="27" x2="-30" y2="60" stroke="#C5BEB2" stroke-width="3"/>
+            <line x1="70" y1="47" x2="70" y2="80" stroke="#C5BEB2" stroke-width="3"/>
+            <line x1="38" y1="67" x2="38" y2="96" stroke="#C5BEB2" stroke-width="3"/>
+            <polygon points="22,-18 62,2 62,30 22,10" fill="#E3DED4" stroke="#C6BFB3"/>
+            <polygon points="25,-13 58,4 58,25 25,8" fill="#3C2F52"/>
+            <circle cx="38" cy="3" r="5" fill="#C9A8F5"/>
+            <circle cx="50" cy="10" r="4" fill="#FFA891"/>
+            <line x1="42" y1="20" x2="42" y2="29" stroke="#C6BFB3" stroke-width="4"/>
+          </g>
+
+          <!-- Desk 3 (Front-left: Green / 리서치) -->
+          <g transform="translate(216,262)">
+            <polygon points="0,0 78,40 40,60 -38,20" fill="#FFFFFF" stroke="#DBD4C8"/>
+            <polygon points="40,60 78,40 78,47 40,67" fill="#DDD6C9"/>
+            <polygon points="-38,20 40,60 40,67 -38,27" fill="#EAE4D9"/>
+            <line x1="-30" y1="27" x2="-30" y2="60" stroke="#C5BEB2" stroke-width="3"/>
+            <line x1="70" y1="47" x2="70" y2="80" stroke="#C5BEB2" stroke-width="3"/>
+            <line x1="38" y1="67" x2="38" y2="96" stroke="#C5BEB2" stroke-width="3"/>
+            <polygon points="-24,14 16,-6 16,22 -24,42" fill="#E3DED4" stroke="#C6BFB3"/>
+            <polygon points="-20,17 12,1 12,21 -20,37" fill="#274236"/>
+            <line x1="-15" y1="22" x2="6" y2="11" stroke="#7AE0B5" stroke-width="2"/>
+            <line x1="-15" y1="29" x2="1" y2="21" stroke="#FFE680" stroke-width="2"/>
+          </g>
+
+          <!-- Desk 4 (Front-right: Gray / 테스터) -->
+          <g transform="translate(416,322)">
+            <polygon points="0,0 78,40 40,60 -38,20" fill="#FFFFFF" stroke="#DBD4C8"/>
+            <polygon points="40,60 78,40 78,47 40,67" fill="#DDD6C9"/>
+            <polygon points="-38,20 40,60 40,67 -38,27" fill="#EAE4D9"/>
+            <line x1="-30" y1="27" x2="-30" y2="60" stroke="#C5BEB2" stroke-width="3"/>
+            <line x1="70" y1="47" x2="70" y2="80" stroke="#C5BEB2" stroke-width="3"/>
+            <line x1="38" y1="67" x2="38" y2="96" stroke="#C5BEB2" stroke-width="3"/>
+            <polygon points="-20,14 20,-6 20,22 -20,42" fill="#E3DED4" stroke="#C6BFB3"/>
+            <polygon points="-16,17 16,1 16,21 -16,37" fill="#3C3935"/>
+            <circle cx="-4" cy="20" r="3" fill="#5ED190"/>
+            <circle cx="6" cy="15" r="3" fill="#5ED190"/>
+          </g>
+
+          <!-- Small floor plants for coziness -->
+          <g transform="translate(534,342)">
+            <ellipse cx="0" cy="16" rx="11" ry="4" fill="rgba(40,35,28,0.10)"/>
+            <path d="M-7,2 L7,2 L5,15 L-5,15 Z" fill="#E2DBD0"/>
+            <circle cx="-5" cy="-4" r="6" fill="#63A86A"/>
+            <circle cx="5" cy="-3" r="6" fill="#53965B"/>
+            <circle cx="0" cy="-9" r="6.5" fill="#71B877"/>
+          </g>
+
+          <!-- Fixed parked swivel chairs (stay at desks when workers walk to whiteboard!) -->
+          <g id="chairsLayer"></g>
+          <!-- Workers (positioned dynamically via transform) -->
+          <g id="workersLayer"></g>
+        </svg>
+        <div class="speech-layer" id="speechLayer"></div>
+        <div class="stage-hint">
+          <span id="selectedInfo">직원을 누르면 역할과 상태를 볼 수 있어요</span>
+          <button class="preset" id="gatherBtn" type="button" style="min-height:32px;padding:4px 10px;font-size:11.5px;">모이기</button>
+          <span id="stickyCount">포스트잇 6개</span>
+        </div>
+      </div>
+
+      <!-- Roster chips -->
+      <div class="roster" id="roster"></div>
+    </div>
+
+    <!-- Right: Task Input & Live Discussion -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>업무 시키기 & 회의실</h2>
+        <button class="preset" id="clearBtn" type="button">초기화</button>
+      </div>
+
+      <div class="presets">
+        <button class="preset" type="button" data-task="딥캐스트 v2.6 다음 업데이트 아이디어 회의">딥캐스트 v2.6</button>
+        <button class="preset" type="button" data-task="드리프트 운전석 뒷모습이랑 연기 효과 개선">드리프트 개선</button>
+        <button class="preset" type="button" data-task="새 미니게임 아이디어 3개 뽑아줘">새 게임 기획</button>
+      </div>
+
+      <div class="task-box">
+        <div class="presets" id="targetBar" style="align-items:center;">
+          <button class="preset" type="button" id="targetAllBtn" style="background:var(--accent);color:#fff;border-color:var(--accent);">전체 회의</button>
+          <button class="preset" type="button" id="targetOneBtn">선택 직원에게만</button>
+          <span id="targetHint" style="font-size:11.5px;color:var(--ink-soft);margin-left:auto;">받는 사람: 전체</span>
+        </div>
+        <textarea id="taskInput" placeholder="예: 딥캐스트 v2.6에 넣을 재미 요소 같이 토론해 줘"></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="startBtn" type="button">사무실 회의 시작</button>
+          <button class="btn btn-secondary" id="copyBtn" type="button">복사해서 새벽에게 보내기</button>
+        </div>
+      </div>
+
+      <div class="summary-box" id="summaryBox"></div>
+
+      <div class="feed" id="feed"></div>
+
+      <div class="real-note">
+        <strong>사무실 회의 시작</strong>은 앱 안에서 바로 캐릭터들이 움직이며 아이디어 회의를 시뮬레이션해요. 진짜 코드·자료 조사·결과물까지 만들려면 <strong>복사해서 새벽에게 보내기</strong>를 누른 뒤, 피클 채팅에 붙여넣어 보내 주세요. 새벽이 5명 역할로 실제로 토론해서 결과를 올려 드려요!
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const WORKERS = [
+    { id: 'ceo',    name: '장준 대표', role: '대표 · CEO (최종 결정)', color: '#D4A424', grad: 'url(#cGold)',   home: [188, 286], talk: [120, 260], greeting: '오늘 어떤 게임 만들어 볼까요, 대표님!', stand: true, crown: true },
+    { id: 'orange', name: '클로드',    role: 'Claude · 게임기획/코드', color: '#D86E3E', grad: 'url(#cOrange)', home: [132, 240], talk: [152, 224], greeting: '게임 설계랑 코드 짜는 중이에요!', stand: true },
+    { id: 'blue',   name: '마누스',    role: 'Manus · 실행 에이전트',  color: '#2D67B5', grad: 'url(#cBlue)',   home: [350, 232], talk: [224, 212], greeting: '대표님 지시 떨어지면 바로 뛸게요!', stand: false },
+    { id: 'purple', name: 'ChatGPT',   role: 'OpenAI · 스토리/아이디어', color: '#AC96CF', grad: 'url(#cPurple)', home: [462, 288], talk: [262, 232], greeting: '재미 요소랑 스토리 담당이에요!', stand: false },
+    { id: 'green',  name: '새벽',      role: 'Pickle · 총괄 PD/최종실행', color: '#74B58C', grad: 'url(#cGreen)',  home: [256, 326], talk: [194, 250], greeting: '대표님! 토론 모아 제가 직접 실행할게요!', stand: false },
+    { id: 'gray',   name: '검수팀장',  role: 'QA · 버그/밸런스',       color: '#8F8B86', grad: 'url(#cGray)',   home: [408, 378], talk: [236, 266], greeting: '버그랑 렉은 제가 다 잡아요!', stand: false }
+  ];
+
+  const SCRIPTS = {
+    '딥캐스트': [
+      ['orange', '자, 딥캐스트 v2.6 아이디어 모아 보자! 리서치, 뭐 괜찮은 거 있어?'],
+      ['green',  '요즘 인기 낚시겜은 수중 카메라랑 시간대별 어종 변화가 반응 제일 좋아!'],
+      ['purple', '좋아! 물속에 찌가 떨어지는 순간 잠깐 비추는 컷인 넣으면 확 살아날 듯.'],
+      ['blue',   '모바일 렉 안 걸리게 3D 추가는 최소화하고 카메라 연출+파티클로 만들 수 있어.'],
+      ['gray',   '포획 결정 화면이랑 수조 다수 마리 셰이더도 같이 점검 체크리스트에 넣을게!'],
+      ['orange', '정리 끝! ① 수중 컷인 ② 시간대별 희귀 어종 ③ 수조 경량화로 제안하자.']
+    ],
+    '드리프트': [
+      ['orange', '드리프트 운전석 다음 개선 포인트 정리해 볼게. 디자인이부터!'],
+      ['purple', '추격 시점의 내 차(주황) 뒷모습이 아직 각져 보여. 스포일러랑 리어 디퓨저 넣자!'],
+      ['green',  '실제 아케이드 드리프트겜은 타이어 연기 색이랑 코너 진입 소리만 좋아도 손맛 2배야.'],
+      ['blue',   '스키드마크 수명 늘리고 드리프트 각도 20도 넘으면 배기 불꽃 나오게 짤게.'],
+      ['gray',   '맑음 하늘 왼쪽 위 태양 과노출도 같이 줄여야 시야가 편해져!'],
+      ['orange', '좋았어. ① 주황 차 뒷모습 리디자인 ② 연기·불꽃 강화 ③ 태양 글로우 조절!']
+    ],
+    '게임': [
+      ['orange', '새 미니게임 아이디어 3개만 빠르게 뽑아 보자!'],
+      ['green',  '폰에서 한 손으로 짧게 하는 1분짜리 점수 경쟁 게임이 반응 좋대.'],
+      ['purple', '첫째, 밤하늘 별자리 잇는 감성 퍼즐! 둘째, 고양이 편의점 알바 타이쿤!'],
+      ['blue',   '셋째, 종이비행기 바람 타고 멀리 날리기! 셋 다 단일 HTML로 뚝딱 가능해.'],
+      ['gray',   '터치 판정만 큼직하게 잡으면 폰에서 버그 없이 재밌게 돌아갈 듯!'],
+      ['orange', '3개 확정! 장준님이 제일 끌리는 거 하나만 골라 주시면 바로 시작하자.']
+    ]
+  };
+
+  function makeGenericScript(task) {
+    const short = task.length > 26 ? task.slice(0, 26) + '…' : task;
+    return [
+      ['orange', `"${short}" 이거 같이 풀어 보자! 각자 의견 줘.`],
+      ['green',  '비슷한 사례랑 핵심 조건부터 빠르게 정리해 올게.'],
+      ['purple', '보기 편하게 화면 구조랑 색감 톤도 딱 맞춰 보자.'],
+      ['blue',   '복잡한 건 빼고 가볍고 빠르게 돌아가게 구현 가능해!'],
+      ['gray',   '다 나오면 폰 화면 기준으로 깨지거나 막히는 데 없는지 끝까지 검수할게.'],
+      ['orange', '회의 정리 완료! "복사해서 새벽에게 보내기"를 누르면 진짜 작업 결과까지 올려 드릴게요.']
+    ];
+  }
+
+  // Storage helpers (key-by-key as recommended)
+  const LS_TASK = 'ai_office_task';
+  const LS_LOG = 'ai_office_log';
+  const LS_SUMMARY = 'ai_office_summary';
+  const LS_STATUS = 'ai_office_status';
+  const LS_TARGET = 'ai_office_target';
+
+  const targetAllBtn = document.getElementById('targetAllBtn');
+  const targetOneBtn = document.getElementById('targetOneBtn');
+  const targetHint = document.getElementById('targetHint');
+  let targetMode = 'all'; // 'all' or worker.id
+
+  const chairsLayer = document.getElementById('chairsLayer');
+  const workersLayer = document.getElementById('workersLayer');
+  const gatherBtn = document.getElementById('gatherBtn');
+  const speechLayer = document.getElementById('speechLayer');
+  const roster = document.getElementById('roster');
+  const feed = document.getElementById('feed');
+  const taskInput = document.getElementById('taskInput');
+  const startBtn = document.getElementById('startBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const statusDot = document.getElementById('statusDot');
+  const statusText = document.getElementById('statusText');
+  const selectedInfo = document.getElementById('selectedInfo');
+  const summaryBox = document.getElementById('summaryBox');
+  const wbNotes = Array.from(document.querySelectorAll('#wbNotes .wb-note'));
+
+  let selectedId = 'orange';
+  let timer = null;
+  let positions = {};
+  let gathered = false;
+  let walkTimers = {};
+
+  function buildChairSvg(x, y) {
+    return `
+      <g transform="translate(${x}, ${y})">
+        <ellipse cx="0" cy="8" rx="18" ry="6.5" fill="rgba(40,35,28,0.12)"/>
+        <g stroke="#B5AFA4" stroke-width="2.6" stroke-linecap="round">
+          <line x1="0" y1="0" x2="-15" y2="7"/><line x1="0" y1="0" x2="15" y2="7"/>
+          <line x1="0" y1="0" x2="-8" y2="11"/><line x1="0" y1="0" x2="8" y2="11"/>
+          <line x1="0" y1="-2" x2="0" y2="-11"/>
+        </g>
+        <circle cx="-15" cy="8" r="2.1" fill="#6F6A62"/><circle cx="15" cy="8" r="2.1" fill="#6F6A62"/>
+        <circle cx="-8" cy="12" r="2.1" fill="#6F6A62"/><circle cx="8" cy="12" r="2.1" fill="#6F6A62"/>
+        <!-- curved swivel seat & backrest -->
+        <ellipse cx="0" cy="-11" rx="20" ry="7.8" fill="url(#gChair)" stroke="#CFC9BD" stroke-width="1"/>
+        <path d="M-16,-14 C-18,-36 -11,-43 0,-43 C11,-43 18,-36 16,-14 C11,-11 -11,-11 -16,-14 Z" fill="url(#gChair)" stroke="#CFC9BD" stroke-width="1"/>
+      </g>
+    `;
+  }
+
+  function buildWorkers() {
+    chairsLayer.innerHTML = '';
+    workersLayer.innerHTML = '';
+    roster.innerHTML = '';
+    WORKERS.forEach((w, idx) => {
+      positions[w.id] = [...w.home];
+      if (!w.stand) {
+        chairsLayer.insertAdjacentHTML('beforeend', buildChairSvg(w.home[0], w.home[1]));
+      }
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      const initCls = w.stand ? 'worker presenting' : 'worker sitting';
+      g.setAttribute('class', initCls + (w.id === selectedId ? ' selected' : ''));
+      g.setAttribute('id', 'w-' + w.id);
+      g.setAttribute('transform', `translate(${w.home[0]}, ${w.home[1]})`);
+      const armSvg = w.stand ? `
+          <path class="arm-l" d="M-16,-28 C-27,-34 -31,-41 -25,-46 C-20,-49 -14,-41 -10,-33 Z" fill="${w.grad}"/>
+          <path class="arm-r" d="M16,-25 C24,-20 26,-12 20,-10 C15,-9 11,-15 11,-22 Z" fill="${w.grad}"/>
+      ` : `
+          <path class="arm-l" d="M-18,-25 C-27,-22 -28,-13 -21,-11 C-15,-10 -12,-17 -12,-23 Z" fill="${w.grad}"/>
+          <path class="arm-r" d="M18,-25 C27,-22 28,-13 21,-11 C15,-10 12,-17 12,-23 Z" fill="${w.grad}"/>
+      `;
+      const crownSvg = w.crown ? `
+          <!-- tiny cute CEO golden crown -->
+          <path d="M-9,-53 L-11,-63 L-4,-58 L0,-65 L4,-58 L11,-63 L9,-53 Z" fill="#FFD447" stroke="#B8860B" stroke-width="1.2" stroke-linejoin="round"/>
+      ` : '';
+      g.innerHTML = `
+        <ellipse class="ring" cx="0" cy="6" rx="28" ry="12" fill="none" stroke="${w.color}" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <ellipse cx="0" cy="6" rx="20" ry="7.5" fill="rgba(40,35,28,0.12)"/>
+        <g class="body-bob" style="animation-delay:${(idx*0.35).toFixed(2)}s">
+          <!-- chunky clay feet (animated when walking, tucked neatly when sitting!) -->
+          <ellipse class="foot-l" cx="-7.5" cy="-2" rx="6.2" ry="4.4" fill="${w.grad}"/>
+          <ellipse class="foot-r" cx="7.5" cy="-2" rx="6.2" ry="4.4" fill="${w.grad}"/>
+          ${armSvg}
+          <!-- plump matte-clay bean/potato body matching reel -->
+          <path d="M-20,-11 C-23,-29 -17,-51 -2,-55 C14,-59 22,-38 21,-16 C20,-6 12,-4 0,-4 C-12,-4 -19,-6 -20,-11 Z" fill="${w.grad}"/>
+          <!-- ultra-soft velvety matte highlight -->
+          <ellipse cx="-6" cy="-42" rx="8" ry="5" fill="rgba(255,255,255,0.14)" transform="rotate(-14 -6 -42)"/>
+          ${crownSvg}
+          <!-- tiny subtle face dot accents -->
+          <circle cx="-5.5" cy="-35" r="1.4" fill="rgba(36,28,22,0.52)"/>
+          <circle cx="5.5" cy="-35" r="1.4" fill="rgba(36,28,22,0.52)"/>
+        </g>
+      `;
+      g.addEventListener('click', () => selectWorker(w.id, true));
+      workersLayer.appendChild(g);
+
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip' + (w.id === selectedId ? ' active' : '');
+      chip.id = 'chip-' + w.id;
+      chip.style.setProperty('--c', w.color);
+      chip.innerHTML = `<span class="avatar"></span><span class="chip-meta"><span>${w.name}</span><span class="chip-role">${w.role.split(' · ')[0]}</span></span>`;
+      chip.addEventListener('click', () => selectWorker(w.id, true));
+      roster.appendChild(chip);
+    });
+    updateSelectedInfo();
+  }
+
+  function selectWorker(id, showHello) {
+    selectedId = id;
+    WORKERS.forEach(w => {
+      document.getElementById('w-' + w.id)?.classList.toggle('selected', w.id === id);
+      document.getElementById('chip-' + w.id)?.classList.toggle('active', w.id === id);
+    });
+    updateSelectedInfo();
+    if (targetMode !== 'all') {
+      targetMode = id;
+      localStorage.setItem(LS_TARGET, targetMode);
+      updateTargetUI();
+    }
+    if (showHello) {
+      const w = WORKERS.find(x => x.id === id);
+      if (w) showBubble(w, w.greeting, 2400);
+    }
+  }
+
+  function updateTargetUI() {
+    const isAll = (targetMode === 'all');
+    const w = WORKERS.find(x => x.id === (isAll ? selectedId : targetMode)) || WORKERS[0];
+    if (targetAllBtn) {
+      targetAllBtn.style.background = isAll ? 'var(--accent)' : 'var(--pill-bg)';
+      targetAllBtn.style.color = isAll ? '#fff' : 'var(--ink)';
+      targetAllBtn.style.borderColor = isAll ? 'var(--accent)' : 'var(--line)';
+    }
+    if (targetOneBtn) {
+      targetOneBtn.textContent = `${w.name}에게만`;
+      targetOneBtn.style.background = !isAll ? w.color : 'var(--pill-bg)';
+      targetOneBtn.style.color = !isAll ? '#fff' : 'var(--ink)';
+      targetOneBtn.style.borderColor = !isAll ? w.color : 'var(--line)';
+    }
+    if (targetHint) {
+      targetHint.textContent = isAll ? '받는 사람: 전원' : `1:1 대화: ${w.name}`;
+    }
+    if (startBtn) {
+      startBtn.textContent = isAll ? '사무실 회의 시작' : `${w.name}에게 보내기`;
+    }
+    if (taskInput && !taskInput.value) {
+      taskInput.placeholder = isAll
+        ? '예: 딥캐스트 v2.6에 넣을 재미 요소 같이 토론해 줘'
+        : `예: ${w.name}, 이것 좀 확인해서 답해 줘`;
+    }
+  }
+  if (targetAllBtn) targetAllBtn.addEventListener('click', () => {
+    targetMode = 'all';
+    localStorage.setItem(LS_TARGET, 'all');
+    updateTargetUI();
+  });
+  if (targetOneBtn) targetOneBtn.addEventListener('click', () => {
+    targetMode = selectedId;
+    localStorage.setItem(LS_TARGET, targetMode);
+    updateTargetUI();
+    const w = WORKERS.find(x => x.id === selectedId);
+    if (w) showBubble(w, '네 대표님, 저한테만 말씀하세요!', 1800);
+  });
+
+  function updateSelectedInfo() {
+    const w = WORKERS.find(x => x.id === selectedId);
+    if (w) selectedInfo.innerHTML = `<strong style="color:${w.color}">${w.name}</strong> · ${w.role}`;
+  }
+
+  function moveWorkers(mode) {
+    gathered = (mode === 'meet');
+    if (gatherBtn) gatherBtn.textContent = gathered ? '자리로' : '모이기';
+    WORKERS.forEach(w => {
+      const p = mode === 'meet' ? w.talk : w.home;
+      const prev = positions[w.id] || w.home;
+      const moved = Math.hypot(p[0] - prev[0], p[1] - prev[1]) > 4;
+      positions[w.id] = [...p];
+      const el = document.getElementById('w-' + w.id);
+      if (!el) return;
+      clearTimeout(walkTimers[w.id]);
+      el.classList.remove('sitting', 'walking', 'presenting');
+      if (moved) {
+        el.classList.add('walking');
+        el.setAttribute('transform', `translate(${p[0]}, ${p[1]})`);
+        walkTimers[w.id] = setTimeout(() => {
+          el.classList.remove('walking');
+          if (w.stand) el.classList.add('presenting');
+          else if (mode !== 'meet') el.classList.add('sitting');
+        }, 1180);
+      } else {
+        el.setAttribute('transform', `translate(${p[0]}, ${p[1]})`);
+        if (w.stand) el.classList.add('presenting');
+        else if (mode !== 'meet') el.classList.add('sitting');
+      }
+    });
+  }
+
+  if (gatherBtn) {
+    gatherBtn.addEventListener('click', () => {
+      moveWorkers(gathered ? 'home' : 'meet');
+      showBubble(WORKERS[0], gathered ? '자 다들 화이트보드 앞으로!' : '각자 자리로 돌아가서 작업해요!', 2000);
+    });
+  }
+
+  let bubbleTimeout = null;
+  function showBubble(worker, text, ms) {
+    speechLayer.innerHTML = '';
+    const p = positions[worker.id] || worker.home;
+    const leftPct = Math.min(70, Math.max(30, (p[0] / 640) * 100));
+    const topPct = Math.max(10, ((p[1] - 58) / 430) * 100);
+    const b = document.createElement('div');
+    b.className = 'speech';
+    b.style.left = leftPct + '%';
+    b.style.top = topPct + '%';
+    b.innerHTML = `<span class="who" style="color:${worker.color}">${worker.name}</span>${escapeHtml(text)}`;
+    speechLayer.appendChild(b);
+
+    WORKERS.forEach(w => document.getElementById('w-' + w.id)?.classList.toggle('talking', w.id === worker.id));
+    clearTimeout(bubbleTimeout);
+    if (ms) {
+      bubbleTimeout = setTimeout(() => {
+        b.style.opacity = '0';
+        WORKERS.forEach(w => document.getElementById('w-' + w.id)?.classList.remove('talking'));
+      }, ms);
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function timeNow() {
+    const d = new Date();
+    return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+  }
+
+  function renderFeed(logs) {
+    feed.innerHTML = '';
+    logs.forEach(item => {
+      const w = WORKERS.find(x => x.id === item.who) || WORKERS[0];
+      const div = document.createElement('div');
+      div.className = 'msg';
+      div.innerHTML = `
+        <span class="dot-who" style="background:${w.color}"></span>
+        <div class="msg-body">
+          <div><span class="msg-name" style="color:${w.color}">${w.name}</span><span class="msg-time">${escapeHtml(item.time || '')}</span></div>
+          <div class="msg-text">${escapeHtml(item.text)}</div>
+        </div>
+      `;
+      feed.appendChild(div);
+    });
+    feed.scrollTop = feed.scrollHeight;
+  }
+
+  function renderSummary(text) {
+    if (!text) {
+      summaryBox.classList.remove('show');
+      summaryBox.innerHTML = '';
+      return;
+    }
+    summaryBox.innerHTML = `<strong>회의 결론</strong>${escapeHtml(text)}`;
+    summaryBox.classList.add('show');
+  }
+
+  function pickScript(task) {
+    if (task.includes('딥캐스트') || task.includes('낚시')) return SCRIPTS['딥캐스트'];
+    if (task.includes('드리프트') || task.includes('자동차') || task.includes('차')) return SCRIPTS['드리프트'];
+    if (task.includes('게임')) return SCRIPTS['게임'];
+    return makeGenericScript(task);
+  }
+
+  function setStatus(busy, text) {
+    statusDot.classList.toggle('busy', busy);
+    statusText.textContent = text;
+  }
+
+  function startMeeting(taskText) {
+    const task = (taskText || '').trim();
+    if (!task) {
+      taskInput.focus();
+      showBubble(WORKERS[0], '시킬 일을 먼저 적어 주세요!', 2200);
+      return;
+    }
+    if (timer) { clearInterval(timer); timer = null; }
+    localStorage.setItem(LS_TASK, task);
+
+    // 1:1 personal message mode!
+    if (targetMode !== 'all') {
+      const target = WORKERS.find(x => x.id === targetMode) || WORKERS[0];
+      localStorage.setItem(LS_STATUS, `${target.name}에게 1:1 전달`);
+      setStatus(true, `${target.name}에게 1:1 전달 중`);
+      let logs = [];
+      try { logs = JSON.parse(localStorage.getItem(LS_LOG) || '[]'); } catch(e) { logs = []; }
+      if (!Array.isArray(logs)) logs = [];
+      logs.push({ who: 'ceo', text: `[@${target.name}] ${task}`, time: timeNow() });
+      renderFeed(logs);
+      showBubble(WORKERS[0], `${target.name}, 이것 좀 봐줘!`, 1800);
+      setTimeout(() => {
+        const replyText = target.id === 'green'
+          ? `대표님 말씀 들었어요! 제가 직접 실행해서 이 방에 보고할게요.`
+          : `대표님 1:1 메시지 확인했어요! "복사해서 새벽에게 보내기"를 누른 뒤 피클 채팅에 붙여넣으면 실제 ${target.name}에게 전달할게요.`;
+        logs.push({ who: target.id, text: replyText, time: timeNow() });
+        renderFeed(logs);
+        showBubble(target, replyText, 3000);
+        localStorage.setItem(LS_LOG, JSON.stringify(logs));
+        localStorage.setItem(LS_STATUS, `${target.name} 답변 대기`);
+        setStatus(false, `${target.name} 확인`);
+      }, 900);
+      return;
+    }
+
+    localStorage.setItem(LS_STATUS, '회의 중');
+
+    moveWorkers('meet');
+    setStatus(true, '화이트보드 회의 중');
+    renderSummary('');
+    wbNotes.forEach(n => { n.style.opacity = '0.2'; });
+    document.getElementById('stickyCount').textContent = '포스트잇 0개';
+
+    const script = pickScript(task);
+    const logs = [];
+    renderFeed(logs);
+
+    let i = 0;
+    function step() {
+      if (i >= script.length) {
+        clearInterval(timer); timer = null;
+        setStatus(false, '회의 완료');
+        moveWorkers('home');
+        const lastText = script[script.length - 1][1];
+        renderSummary(lastText);
+        localStorage.setItem(LS_LOG, JSON.stringify(logs));
+        localStorage.setItem(LS_SUMMARY, lastText);
+        localStorage.setItem(LS_STATUS, '회의 완료');
+        WORKERS.forEach(w => document.getElementById('w-' + w.id)?.classList.remove('talking'));
+        return;
+      }
+      const [whoId, line] = script[i];
+      const w = WORKERS.find(x => x.id === whoId);
+      const entry = { who: whoId, text: line, time: timeNow() };
+      logs.push(entry);
+      renderFeed(logs);
+      showBubble(w, line, 0);
+      if (wbNotes[i]) {
+        wbNotes[i].style.opacity = '1';
+        document.getElementById('stickyCount').textContent = `포스트잇 ${i + 1}개`;
+      }
+      i++;
+    }
+    step();
+    timer = setInterval(step, 2000);
+  }
+
+  // Load saved state (without overwriting on boot)
+  function loadState() {
+    buildWorkers();
+    const savedTask = localStorage.getItem(LS_TASK);
+    const savedLog = localStorage.getItem(LS_LOG);
+    const savedSummary = localStorage.getItem(LS_SUMMARY);
+    const savedStatus = localStorage.getItem(LS_STATUS);
+    const savedTarget = localStorage.getItem(LS_TARGET);
+
+    if (savedTarget) targetMode = savedTarget;
+    updateTargetUI();
+    if (savedTask) taskInput.value = savedTask;
+    if (savedSummary) renderSummary(savedSummary);
+    if (savedStatus) setStatus(false, savedStatus);
+
+    if (savedLog) {
+      try {
+        const parsed = JSON.parse(savedLog);
+        if (Array.isArray(parsed) && parsed.length) {
+          renderFeed(parsed);
+          return;
+        }
+      } catch (e) {}
+    }
+
+    // Welcome seed dialogue (display only, not written to localStorage on load)
+    renderFeed([
+      { who: 'ceo',    text: 'AI 게임 스튜디오 오픈! 오늘부터 내가 대표다.', time: '오픈' },
+      { who: 'green',  text: '새벽(피클) 총괄 PD 출근 완료! 대표님 지시 기다릴게요.', time: '출근' },
+      { who: 'orange', text: '클로드 출근! 게임 기획이랑 코드 바로 들어갈게요.', time: '출근' },
+      { who: 'blue',   text: '마누스 출근 준비 중! 로그인 끝나면 바로 합류할게요.', time: '출근' },
+      { who: 'purple', text: 'ChatGPT 출근! 재미 요소랑 아이디어 담당이에요.', time: '출근' }
+    ]);
+    setTimeout(() => showBubble(WORKERS[0], '오늘 어떤 게임 만들어 볼까?', 3200), 400);
+  }
+
+  taskInput.addEventListener('input', () => {
+    localStorage.setItem(LS_TASK, taskInput.value);
+  });
+
+  startBtn.addEventListener('click', () => startMeeting(taskInput.value));
+
+  document.querySelectorAll('.preset[data-task]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      taskInput.value = btn.dataset.task;
+      localStorage.setItem(LS_TASK, taskInput.value);
+      startMeeting(btn.dataset.task);
+    });
+  });
+
+  clearBtn.addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = null; }
+    taskInput.value = '';
+    localStorage.removeItem(LS_TASK);
+    localStorage.removeItem(LS_LOG);
+    localStorage.removeItem(LS_SUMMARY);
+    localStorage.removeItem(LS_STATUS);
+    renderSummary('');
+    moveWorkers('home');
+    setStatus(false, '회의 대기 중');
+    wbNotes.forEach(n => { n.style.opacity = '1'; });
+    document.getElementById('stickyCount').textContent = '포스트잇 6개';
+    renderFeed([
+      { who: 'orange', text: '회의실을 깨끗이 비웠어요. 새 업무를 적어 주세요!', time: timeNow() }
+    ]);
+    showBubble(WORKERS[0], '새 업무 대기 중!', 2200);
+  });
+
+  // ---- Web version: copy the task and paste it into the Pickle chat ----
+  const copyBtn = document.getElementById('copyBtn');
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(text, ms) {
+    if (!toast) return;
+    toast.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.classList.remove('show'); }, ms || 2600);
+  }
+
+  function buildRelayText(task) {
+    const isAll = (targetMode === 'all');
+    const target = WORKERS.find(x => x.id === targetMode) || WORKERS[0];
+    const who = isAll ? '전체 회의 (사무실 식구 전원)' : target.name + ' 1:1';
+    return 'AI 게임 스튜디오에 적어 둔 업무를 실제로 처리해 줘.\n받는 사람: ' + who + '\n업무: ' + task;
+  }
+
+  function copyTextFallback(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, ta.value.length); } catch (e) {}
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copyRelayText() {
+    const task = (taskInput.value || '').trim();
+    if (!task) {
+      taskInput.focus();
+      showBubble(WORKERS[0], '시킬 일을 먼저 적어 주세요!', 2200);
+      return;
+    }
+    const text = buildRelayText(task);
+    localStorage.setItem(LS_TASK, task);
+    const done = () => {
+      showToast('복사 완료! 피클 채팅에 붙여넣기 해 주세요', 2800);
+      showBubble(WORKERS[0], '복사했어요! 피클 채팅에 붙여넣어 주세요!', 2400);
+    };
+    const fail = () => {
+      showToast('복사하지 못했어요. 업무 칸을 길게 눌러 직접 복사해 주세요', 3200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, () => {
+        if (copyTextFallback(text)) done(); else fail();
+      });
+    } else if (copyTextFallback(text)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
+  if (copyBtn) copyBtn.addEventListener('click', copyRelayText);
+
+  loadState();
+})();
+</script>
+</body>
+</html>
