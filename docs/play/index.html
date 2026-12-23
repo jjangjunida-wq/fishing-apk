@@ -1765,10 +1765,10 @@ function finTexF(col, rootCol, nRays, style){
   const NR=Math.max(4,nRays||16);
   for(let k2=0;k2<=NR;k2++){const fx=k2/NR*W;
     const lg=x.createLinearGradient(0,H,0,0);
-    const st=(style==='spiny')?.62:.5;
+    const st=(style==='spiny')?.46:.5;
     lg.addColorStop(0,'rgba(16,10,6,'+(st*.42).toFixed(3)+')'); lg.addColorStop(.45,'rgba(16,10,6,'+(st*.5).toFixed(3)+')'); lg.addColorStop(1,'rgba(16,10,6,0)');
     x.strokeStyle=lg; x.lineWidth=(style==='spiny')?2.4:1.5; x.beginPath(); x.moveTo(fx,H); x.lineTo(fx,0); x.stroke();
-    x.strokeStyle='rgba(255,250,238,'+(style==='spiny'?.17:.14)+')'; x.lineWidth=1.0; x.beginPath(); x.moveTo(fx+1.6,H); x.lineTo(fx+1.6,0); x.stroke();
+    x.strokeStyle='rgba(255,250,238,'+(style==='spiny'?.11:.14)+')'; x.lineWidth=(style==='spiny')?1.1:1.0; x.beginPath(); x.moveTo(fx+1.6,H); x.lineTo(fx+1.6,0); x.stroke();
   }
   /* soft inner shadow at the fin base (root crease) */
   const g2=x.createLinearGradient(0,H,0,H*.74); g2.addColorStop(0,'rgba(0,0,0,.22)'); g2.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g2; x.fillRect(0,0,W,H);
@@ -1879,7 +1879,8 @@ function mkModel(j){
     for(let r=0;r<=NR;r++){
       const a=r/NR*Math.PI*2, cy=Math.cos(a), sx=Math.sin(a);
       const aM=a<=Math.PI?a:2*Math.PI-a, vAng=aM/Math.PI;
-      const yy=(cy>=0?up(R0.t):-dn(R0.t))*Math.pow(Math.abs(cy),pw);
+      const eT=X.ridge!=null?X.ridge:1.07, eB=X.belly!=null?X.belly:.88;
+      const yy=(cy>=0?up(R0.t):-dn(R0.t))*Math.pow(Math.abs(cy),cy>=0?pw*eT:pw*eB);
       const zz=hw(R0.t)*Math.pow(Math.abs(sx),pw)*(sx>=0?1:-1);
       const flank=Math.pow(Math.abs(sx),1.5);
       const rad=applyMod(R0.t,vAng,flank)*R0.sc;
@@ -1927,7 +1928,7 @@ function mkModel(j){
     const ribAmp=o.ribAmp!=null?o.ribAmp:Math.max(.0012,Math.min(.0032,HH*.040));
     const hFn=(u)=>{
       let f;
-      if(shape==='spiny'){const saw=Math.pow(Math.abs(Math.cos(Math.PI*u*ribs)),.62); f=HH*(1-.44*u)*(.80+.20*saw);}
+      if(shape==='spiny'){const saw=Math.pow(Math.abs(Math.cos(Math.PI*u*ribs)),.55); f=HH*(1-.44*u)*(.68+.32*saw);}
       else if(shape==='sail'){f=HH*(.22+.78*Math.pow(Math.sin(Math.PI*Math.min(1,u*1.02)),.55));}
       else if(shape==='long'){f=HH*(.42+.58*Math.sin(Math.PI*Math.pow(u,.80)))*(.84+.16*Math.pow(Math.abs(Math.sin(u*Math.PI*ribs)),.8));}
       else if(shape==='shark'){f=HH*Math.pow(1-u,.78);}
@@ -1950,7 +1951,9 @@ function mkModel(j){
           const th=th0*(1-v)*(1-v*.25)+.0007;
           const y=y0-dir*inset+dir*h;
           const x=xb-sweep*h;
-          const z=s2*(th*(1+.13*wv*v))+ribAmp*wv*Math.pow(v,.75)*(shape==='spiny'?1.1:1);
+          const saw2=shape==='spiny'?Math.pow(Math.abs(Math.cos(Math.PI*u*ribs)),3):0;
+          const th2=th+(shape==='spiny'?.0032*saw2*v:0);
+          const z=s2*(th2*(1+.13*wv*v))+ribAmp*wv*Math.pow(v,.75)*(shape==='spiny'?1.1:1);
           pp.push(x,y,z); uu.push(u,v);
         }
       }
@@ -2114,7 +2117,7 @@ function mkModel(j){
   if(X.scute){for(let k=0;k<8;k++){const t=.70+k*.032, xx=.5-t; [-1,1].forEach(sd=>{const m2=new T3.Mesh(new T3.SphereGeometry(.006,8,6),new T3.MeshStandardMaterial({color:0xd8c050,roughness:.42,metalness:.3})); m2.scale.set(2.3,1.05,.5); m2.position.set(xx,surfY(t,.58),sd*(surfZ(t,.58)+.0005)); G.add(m2)})}}
   /* ---------- eyes: 구면 캡 홍채 + 투명 막 ---------- */
   const irisCol=X.iris||(X.metal>.4?'#c8ccd2':'#c9a23a');
-  const eyeR=X.eye;
+  const eyeR=X.eye*1.1;
   const mkEyeAt=(t,v,sd,r)=>{
     const yy=surfY(t,v), zz=Math.max(.004,surfZ(t,v));
     const cz=sd*(zz-r*.30);
