@@ -1,0 +1,9 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1",
+  "apkUrl": "https://jjangjunida-wq.github.io/fishing-apk/pointer/pointer-latest.apk",
+  "sha256": "2180186350c624872dd32128ef825db01a8deed08d0909efc5f17504ace233fd",
+  "sizeBytes": 6052606,
+  "notes": "앱 안 자동 업데이트 기능 추가 (새 버전 확인·다운로드·덮어쓰기 설치)",
+  "updatedAt": "2026-12-25"
+}
