@@ -1,9 +1,9 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
+  "versionCode": 3,
+  "versionName": "1.2",
   "apkUrl": "https://jjangjunida-wq.github.io/fishing-apk/pointer/pointer-latest.apk",
-  "sha256": "2180186350c624872dd32128ef825db01a8deed08d0909efc5f17504ace233fd",
-  "sizeBytes": 6052606,
-  "notes": "앱 안 자동 업데이트 기능 추가 (새 버전 확인·다운로드·덮어쓰기 설치)",
+  "sha256": "04e737cad684d450fc0ff265781966f14f3f283612e210e709e79d00ea191e11",
+  "sizeBytes": 6101329,
+  "notes": "커서 이동·터치패드 추가, 키보드 입력 강화, 앱 이름 별칭 인식(로블록스 등), 플로팅 버튼 숨기기·삭제 추가",
   "updatedAt": "2026-12-25"
 }
