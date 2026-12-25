@@ -1,9 +1,9 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2",
+  "versionCode": 4,
+  "versionName": "1.3",
   "apkUrl": "https://jjangjunida-wq.github.io/fishing-apk/pointer/pointer-latest.apk",
-  "sha256": "04e737cad684d450fc0ff265781966f14f3f283612e210e709e79d00ea191e11",
-  "sizeBytes": 6101329,
-  "notes": "커서 이동·터치패드 추가, 키보드 입력 강화, 앱 이름 별칭 인식(로블록스 등), 플로팅 버튼 숨기기·삭제 추가",
+  "sha256": "2a88193b4182739780d5bfce9e719fe7900a2a0fcf5fdeaa8a4acc87f5cdb600",
+  "sizeBytes": 6105969,
+  "notes": "버튼 누를 때 창 닫힘 버그 및 커서 이동 끊김 수정, 모드 토글 제거(명령·글자입력 통합), 검색창 자동 열기·화면 인식 검색",
   "updatedAt": "2026-12-25"
 }
