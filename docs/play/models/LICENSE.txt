@@ -1,0 +1,81 @@
+딥캐스트 v4.0.1 — models/ 3D 에셋 출처·라이선스·변형 내역
+생성: 2026-12-31 (Asia/Seoul) · 딥캐스트 v4.0.1 테스트본(Round 2) 동봉 models/ 디렉터리 기준
+이 파일의 모든 모델은 재배포가 자유로운 CC0 1.0(퍼블릭 도메인 기여) 또는 CC BY 4.0(출처 표기)입니다.
+해시는 SHA-256 입니다. "원본"은 내려받은 파일 그대로, "동봉"은 이번 빌드에 들어간 최종 파일입니다.
+
+================================================================================
+1. 낚싯대 (Grab3D — CC0 1.0)
+================================================================================
+fishing-rod.glb
+  원본 에셋 : Fishing Rod  (https://grab3d.com/dl/fishing-rod/fishing-rod.glb)
+  출처       : Grab3D (grab3d.com) — CC0 1.0 (크레딧 불요, 자발적 표기)
+  원본 파일  : 768,908 B · SHA-256 90ed203bf44cae36034e292ebfe85fb2e1e63c9ccea615cfa94b5802f15eb2a6
+  동봉 파일  : 359,780 B · SHA-256 d60b73f47cd686d0caf1f3452e0a748f70200cafed3543f0a3e8b10e793e1bc5
+  변형 내역  : 원본 11,112삼각형 2 m 스피닝 로드(포크 받침대·릴·줄·찌가 한 메시)에서 정점 연결 성분(511개) 분석으로
+               낚싯대 파츠만 추출 → 포크 받침대 780t · 줄 1,007t · 찌 535t · 원본 릴 2,626t 제거.
+               유지: 코르크 그립 2 · 다크 릴 시트 배럴 · 그린 블랭크 · 가이드 7 + 팁톱 = 6,164삼각형.
+               정규화: 버트→팁 y 0..1(원본 1.984 m 기준) · 가이드가 게임 -Z(줄 쪽)에 오도록 180° 롤 보정.
+               텍스처: base 1024² q84 · normal 1024² q84 · metallicRoughness 512² q84 (JPEG 3장 내장).
+               (별도 후보 Carve CC0 357 KB 로우폴리 모델은 재질 디테일 부족으로 미채택.)
+
+================================================================================
+2. 물고기 18종 (Mint — CC0 1.0)
+================================================================================
+원본 출처 : Mint (mint.gg) 무료 3D 모델 — https://mint.gg/free-3d-models/download/<slug>.glb (가입 없이 HTTP 200, CC0 1.0)
+공통 변형 : 텍스처 base 1024² · normal 512² · ORM 512² JPEG q84, uint16 인덱스,
+            UV 경계 보존 정점 클러스터링으로 삼각형 감축(원본 19k대 → 5.7k~11.3k),
+            방향 정규화 Ry(90°)로 +X=머리 / -X=꼬리 / 길이 1단위 / 중심 원점.
+            (v4.0.1에서 재질은 로더에서 MeshPhysical 클리어코트로 변환 — 파일 자체는 v4.0.0과 동일.)
+
+ 동봉 파일                 | 원본 모델명 / 슬러그            | 게임 매핑 어종      | 삼각형 | 원본 B / SHA-256(앞16)          | 동봉 B / SHA-256(앞16)
+ --------------------------+---------------------------------+--------------------+--------+---------------------------------+--------------------------------
+ fish-atlantic-cod.glb     | Atlantic Cod / atlantic-cod     | 대구                 |   8132 | 1,723,964 / 2315e3d4b27ceb14 |  388,172 / e91c70efc8936e01
+ fish-atlantic-mackerel.glb | Atlantic Mackerel / atlantic-mackerel | 고등어                |   6706 | 1,703,676 / be5c2b25e341a21b |  378,488 / e1919b6f86413174
+ fish-atlantic-salmon.glb  | Atlantic Salmon / atlantic-salmon | 연어                 |   7567 | 2,158,580 / 1a3fa6a871bb59fe |  410,004 / 11a14931d542d770
+ fish-bluefin-tuna.glb     | Bluefin Tuna / bluefin-tuna     | 참치                 |   7054 | 1,736,036 / 4a28df0123d6f565 |  415,496 / 443524ebd0a925aa
+ fish-channel-catfish.glb  | Channel Catfish / channel-catfish | 메기                 |   7917 | 1,469,784 / c186924b25b6d108 |  380,756 / 521ce8fc002951f4
+ fish-common-carp.glb      | Common Carp / common-carp       | 붕어·잉어              |   8968 | 1,778,180 / 67cc82ff293d72d8 |  395,224 / 407e89a4bbda7152
+ fish-european-eel.glb     | European Eel / european-eel     | 뱀장어                |   8668 | 1,609,636 / ca77f8c4261835be |  398,300 / 0bb44f6c7a3c5975
+ fish-giant-grouper.glb    | Giant Grouper / giant-grouper   | 능성어·다금바리           |   8675 | 2,371,164 / 30779885204ab732 |  441,936 / c7176437defff1be
+ fish-halibut.glb          | Halibut / halibut               | 광어·도다리             |   8782 | 1,579,880 / c3c9bb1e606630c9 |  357,080 / 079d3ee7ee3bd2ee
+ fish-largemouth-bass.glb  | Largemouth Bass / largemouth-bass | 배스                 |   8353 | 2,283,152 / f2d6a1f1b8b6fa5c |  462,028 / 432d50977b4432b3
+ fish-mahi-mahi-fish.glb   | Mahi-mahi / mahi-mahi-fish      | 만새기                |   8790 | 1,485,232 / 2adb8e3cd0759cbb |  380,128 / df46fc05ba44eede
+ fish-northern-pike.glb    | Northern Pike / northern-pike   | 가물치                |   6911 | 2,484,844 / 5f46e450fd48f9aa |  450,040 / 949319b7b376b0f3
+ fish-rainbow-trout.glb    | Rainbow Trout / rainbow-trout   | 송어·산천어             |   7455 | 2,685,176 / 0754cb4fd906a126 |  483,796 / b53140acaaee5726
+ fish-red-snapper.glb      | Red Snapper / red-snapper       | 참돔·감성돔             |   8959 | 1,805,652 / e8f5e1ee7dd1e79c |  429,212 / 2b6c3f1f9cb4384f
+ fish-sailfish.glb         | Sailfish / sailfish             | 청새치                |   5690 | 1,376,872 / 2dea473b8a687bd3 |  328,012 / e4b4ac44ace3106e
+ fish-southern-stingray.glb | Southern Stingray / southern-stingray | 가오리                |   8470 | 1,138,528 / 996fd545acb82451 |  282,576 / 263675600405aab8
+ fish-spotted-moray-eel.glb | Spotted Moray Eel / spotted-moray-eel | 붕장어                |  11295 | 2,393,976 / 6444a311eb15cc37 |  485,272 / bd500af3072af159
+ fish-yellowfin-tuna.glb   | Yellowfin Tuna / yellowfin-tuna | 황다랑어               |   7824 | 1,706,092 / 2d11460ae5b43141 |  398,032 / 576b90493665c61b
+
+ 종 오류로 매핑에서 제외한 에셋(v4.0.1):
+   - Mint oarfish (산갈치, 긴 노끈형) → 게임 "갈치"에 넣으면 종 오류 → 매핑 제거·동봉 models/에서도 삭제, 게임은 절차적 한국 갈치 모델 사용.
+   - Mint great-barracuda (바라쿠다) → 게임 "삼치"와 다른 어종 → 매핑 제거·동봉 models/에서도 삭제, 절차적 삼치 모델 사용.
+
+================================================================================
+3. 기존 5종 (v3.8.0 동봉 그대로 — v4.0.1 무변경)
+================================================================================
+fishing-reel.glb — Mint (mint.gg) "Fishing Reel" — CC0 1.0 · CC0 1.0
+  동봉 845,340 B · SHA-256 4fed0be8fe90a284303be4d9cd1a419ff255165263ae774a61907bc2be1416ee
+  변형(v3.9.0): 단일 메시를 reel_body(정적 15,044t) + reel_crank(회전 2,159t) 두 노드로 분할, 베일 후프 제거(게임 관절형 베일로 재구성),
+                텍스처 1024/512/512 JPEG 유지. v4.0.1은 측면 하우징(glb4_hubHousing 등)을 게임 코드에서 별도 메시로 덧댐 — 이 파일은 무변경.
+seagull.glb — Mint (mint.gg) "Seagull" — CC0 1.0 · CC0 1.0
+  동봉 711,964 B · SHA-256 531935278a197a9ca0e433e8d1574ae6e842b5ea9dc01d308c67cb26b9343673
+  변형(v3.8.0): 텍스처 1024²/512²/512² JPEG q84 최적화만(지오메트리·재질 원본 그대로). v4.0.1 무변경.
+grey-heron.glb — Mint (mint.gg) "Grey Heron" — CC0 1.0 · CC0 1.0
+  동봉 887,208 B · SHA-256 dc120ab37fdd32abf7cd1583425adeb606de0565db8e0d9134823f428393668f
+  변형(v3.8.0): 텍스처 1024²/512²/512² JPEG q84 최적화만(지오메트리·재질 원본 그대로). v4.0.1 무변경.
+mallard-duck.glb — Mint (mint.gg) "Mallard Duck" — CC0 1.0 · CC0 1.0
+  동봉 789,068 B · SHA-256 4c5281e50ed1585c7c6987c691bb789e2de90c2f0f0dd4f11aa4d6ce5bf07883
+  변형(v3.8.0): 텍스처 1024²/512²/512² JPEG q84 최적화만(지오메트리·재질 원본 그대로). v4.0.1 무변경.
+mallard-fly.glb — Mallard by Animundo (animundo.app) — CC BY 4.0 · CC BY 4.0
+  동봉 68,584 B · SHA-256 ac1ab1840c6cc820338d4f373a4d683b4d478b593e7c483ea0f8a36ac2d1920f
+  변형(v3.8.0): 텍스처 1024²/512²/512² JPEG q84 최적화만(지오메트리·재질 원본 그대로). v4.0.1 무변경.
+
+================================================================================
+4. 요약
+================================================================================
+ - 동봉 models/*.glb = 24종 (fishing-rod 1 + fish 18 + 기존 5). LICENSE.txt 포함.
+ - CC0 1.0(출처 표기 불요 — 설정 크레딧에 자발적 표기 유지): fishing-rod(Grab3D), fishing-reel·seagull·grey-heron·mallard-duck(Mint), fish 18종(Mint).
+ - CC BY 4.0(출처 표기 필수): mallard-fly(Mallard by Animundo).
+ - 이 게임은 원본 에셋을 변형해 사용했으며, 위 변형 내역을 함께 고지합니다.
