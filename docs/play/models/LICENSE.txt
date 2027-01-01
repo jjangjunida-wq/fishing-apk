@@ -1,5 +1,5 @@
-딥캐스트 v4.0.1 — models/ 3D 에셋 출처·라이선스·변형 내역
-생성: 2026-12-31 (Asia/Seoul) · 딥캐스트 v4.0.1 테스트본(Round 2) 동봉 models/ 디렉터리 기준
+딥캐스트 v4.0.5 — models/ 3D 에셋 출처·라이선스·변형 내역
+생성: 2026-12-31 (Asia/Seoul) · 딥캐스트 v4.0.5 테스트본(Round 6) 동봉 models/ 디렉터리 기준 (v4.0.1 기준 문서에 v4.0.5 손 GLB 항목 추가)
 이 파일의 모든 모델은 재배포가 자유로운 CC0 1.0(퍼블릭 도메인 기여) 또는 CC BY 4.0(출처 표기)입니다.
 해시는 SHA-256 입니다. "원본"은 내려받은 파일 그대로, "동봉"은 이번 빌드에 들어간 최종 파일입니다.
 
@@ -73,9 +73,26 @@ mallard-fly.glb — Mallard by Animundo (animundo.app) — CC BY 4.0 · CC BY 4.
   변형(v3.8.0): 텍스처 1024²/512²/512² JPEG q84 최적화만(지오메트리·재질 원본 그대로). v4.0.1 무변경.
 
 ================================================================================
+5. 사람 손 (WillItBlender — CC0 1.0 · v4.0.5 신규)
+================================================================================
+hand.glb
+  원본 에셋 : "3D Human Hand Model" — WillItBlender (https://willitblender.dev/assets/1fda09d0-bcdd-4696-a555-aff3022443ea)
+  출처       : WillItBlender (willitblender.dev) — CC0 1.0 (퍼블릭 도메인 기여, 크레딧 불요·자발적 표기)
+  라이선스 근거: 원본 GLB asset.copyright = 'CC0 1.0 — "3D Human Hand Model", made with WillItBlender' · 에셋 페이지 "CC0 — Free for commercial use — no attribution needed"
+  원본 파일  : 15,291,196 B · SHA-256 e1cbbf37e560ded08d78383eb049f02d5fbae3d7e7d32a3a0866e06807b2128c
+  동봉 파일  : 1,764,996 B · SHA-256 64d65001cd654b67e07230810f799477e388390a682db71af2182ec14504571b
+  구성       : 오른손 1개 리깅(37본 Mixamo식: RightHand/RightForeArm + 손가락 5지 3마디·Metacarpal·Tip, SkinnedMesh)
+               게임에서는 왼손에 X 미러(scale.x=-1) 사본을 사용. 원본 애니메이션 hand_articulation·모프 타깃 3종 제거(본을 코드로 직접 구동).
+  변형 내역  : tools/opt_hand.py — 피부 메시(90,148정점/169,718삼각형)를 2.2mm 격자 정점 클러스터링(본 관여 4개 유지·가중 평균)으로
+               12,946정점/26,272삼각형으로 감축, 손목 스텁은 y<0.023(모델) 절단, 손톱 5개(메시 15프리미티브, 15,360삼각형)는 원본 유지.
+               피부 텍스처 512² PNG → 512² JPEG q93(8,818 B) · COLOR_0/COLOR_1 정점색 제거 · 머티리얼 4종(피부·손톱3) 유지.
+               총 41,632삼각형/손(피부 26,272 + 손톱 15,360). 정규화: 원점=손목 관절, +Y=손끝, +Z=손바닥(원본은 -Z 손바닥 → Y 180° 회전), 실치수 유지(손목→중지끝 18.6cm).
+               피부 재질은 게임에서 피부 톤(ME.skin)·장갑(ME.eq.gloves) 색으로 틴트.
+
+================================================================================
 4. 요약
 ================================================================================
- - 동봉 models/*.glb = 24종 (fishing-rod 1 + fish 18 + 기존 5). LICENSE.txt 포함.
- - CC0 1.0(출처 표기 불요 — 설정 크레딧에 자발적 표기 유지): fishing-rod(Grab3D), fishing-reel·seagull·grey-heron·mallard-duck(Mint), fish 18종(Mint).
+ - 동봉 models/*.glb = 25종 (fishing-rod 1 + fish 18 + 기존 5 + 손 hand.glb 1). LICENSE.txt 포함.
+ - CC0 1.0(출처 표기 불요 — 설정 크레딧에 자발적 표기 유지): fishing-rod(Grab3D), fishing-reel·seagull·grey-heron·mallard-duck(Mint), fish 18종(Mint), hand(WillItBlender).
  - CC BY 4.0(출처 표기 필수): mallard-fly(Mallard by Animundo).
  - 이 게임은 원본 에셋을 변형해 사용했으며, 위 변형 내역을 함께 고지합니다.
