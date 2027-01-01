@@ -1,4 +1,4 @@
-딥캐스트 v4.0.5 — models/ 3D 에셋 출처·라이선스·변형 내역
+딥캐스트 v4.0.13 — models/ 3D 에셋 출처·라이선스·변형 내역 (v4.0.5 기준 문서에 v4.0.13 손 포즈 GLB 3종 추가)
 생성: 2026-12-31 (Asia/Seoul) · 딥캐스트 v4.0.5 테스트본(Round 6) 동봉 models/ 디렉터리 기준 (v4.0.1 기준 문서에 v4.0.5 손 GLB 항목 추가)
 이 파일의 모든 모델은 재배포가 자유로운 CC0 1.0(퍼블릭 도메인 기여) 또는 CC BY 4.0(출처 표기)입니다.
 해시는 SHA-256 입니다. "원본"은 내려받은 파일 그대로, "동봉"은 이번 빌드에 들어간 최종 파일입니다.
@@ -94,5 +94,62 @@ hand.glb
 ================================================================================
  - 동봉 models/*.glb = 25종 (fishing-rod 1 + fish 18 + 기존 5 + 손 hand.glb 1). LICENSE.txt 포함.
  - CC0 1.0(출처 표기 불요 — 설정 크레딧에 자발적 표기 유지): fishing-rod(Grab3D), fishing-reel·seagull·grey-heron·mallard-duck(Mint), fish 18종(Mint), hand(WillItBlender).
+ - CC BY 4.0(출처 표기 필수): mallard-fly(Mallard by Animundo).
+ - 이 게임은 원본 에셋을 변형해 사용했으며, 위 변형 내역을 함께 고지합니다.
+
+
+================================================================================
+6. 실제 CC0 손 포즈 모델 3종 (Mint — CC0 1.0 · v4.0.13 신규)
+================================================================================
+원본 출처 : Mint (mint.gg) 무료 3D 모델 — https://mint.gg/free-3d-models/<slug> · 다운로드 https://mint.gg/free-3d-models/download/<slug>.glb (가입 없이 HTTP 200, CC0 1.0 · 상업 가능 · 출처 표기 불요)
+공통 변형 : 지오메트리(정점·삼각형) 원형 그대로 보존, 텍스처만 축소 — diffuse 1024² JPEG q84 · ORM 512² JPEG q80 · normal 1024² JPEG q86 (원본 2048² 3장).
+            게임 좌표계: 원본 그대로 +Y 손끝 / +Z 손바닥 법선 / 높이 ≈1.9단위 → 게임에서 0.145배(sc)로 실치수 환산.
+            손가락 포즈를 코드로 굽히지 않고 완성된 정적 포즈를 그대로 배치한다.
+hand-grip.glb — Mint (mint.gg) "Hand Gripping Pose" — CC0 1.0 (원본 slug: hand-gripping-pose)
+  원본 파일  : 1,242,548 B · SHA-256 0df0bba58480298747aaed40a1fcbf6a9dcce716434453043e0dd849da45cd1a
+  동봉 파일  : 673624 B · SHA-256 05e287e77e56ae071fcccd4845b24f489408c45fad25823e4b2604ed5f76f31f
+  구성       : 11,400정점 / 18,894삼각형 · 오른손(원본) · 0.674 MB. 게임에서는 오른손(로드·릴시트 파지)에 사용.
+hand-pinch.glb — Mint (mint.gg) "Hand Pinch Gesture" — CC0 1.0 (원본 slug: hand-pinch-gesture)
+  원본 파일  : 1,367,140 B · SHA-256 71c51937cedc738687b07bdf3578e70f22e87fa1ea4b5a59d74acddb5396b3ea
+  동봉 파일  : 723928 B · SHA-256 f09355562e3f9425c4f7ac0cb85083ac01f7f1ca517b68264c896bfb6df81135
+  구성       : 12,175정점 / 19,902삼각형 · 왼손(원본) · 0.724 MB. 게임에서는 왼손(크랭크 노브 핀치)에 사용.
+hand-fist.glb — Mint (mint.gg) "Closed Fist Hand" — CC0 1.0 (원본 slug: closed-fist-hand)
+  원본 파일  : 1,260,028 B · SHA-256 493d9bc621fef6ddc4b9e90d12e2bf57fd34c7cc0c050224539931a5a7457e47
+  동봉 파일  : 699036 B · SHA-256 823495cc3e504f6502d7c08925ca350d0feefd54d1a1dd4ac37b131ca422752e
+  구성       : 11,726정점 / 19,818삼각형 · 오른손(원본) → 게임 왼손은 X 미러(scale.x=-1) · 0.699 MB. charge 버트캡 파워그립에 사용.
+
+================================================================================
+7. v4.0.13 요약
+================================================================================
+ - 동봉 models/*.glb = 28종 (v4.0.12의 25종 + 손 포즈 3종 hand-grip/hand-pinch/hand-fist).
+ - CC0 1.0(출처 표기 불요 — 설정 크레딧에 자발적 표기 유지): fishing-rod(Grab3D), fishing-reel·seagull·grey-heron·mallard-duck(Mint), fish 18종(Mint), hand(WillItBlender), hand-grip·hand-pinch·hand-fist(Mint).
+ - CC BY 4.0(출처 표기 필수): mallard-fly(Mallard by Animundo).
+  * v4.0.14 사용 변경: hand-grip.glb은 오른손(로드·릴시트) 외에 같은 GLB을 X 미러한 왼손(lgrip)으로 charge 버트 코르크 파지에도 사용.
+    손 포즈 3종 게임 배율 0.145 → 0.125(손목 단면-소매 커프 실측에 맞춤). 지오메트리·텍스처는 v4.0.13과 동일.
+
+
+================================================================================
+8. 실제 CC0 어부 캐릭터 몸 모델 (Mint — CC0 1.0 · v4.0.14 신규)
+================================================================================
+원본 출처 : Mint (mint.gg) 무료 3D 모델 — https://mint.gg/free-3d-models/fisherman-character
+            다운로드 https://mint.gg/free-3d-models/download/fisherman-character.glb (가입 없이 HTTP 200, CC0 1.0 · 상업 가능 · 출처 표기 불요)
+            페이지 표기: "CC0: free for commercial use, no credit needed. 19,868 triangles, 1.5 MB as GLB."
+            모델 설명(원문): 노란 방수 재킷·바지·검정 멜빵·남색 비니·검정 장갑·검정 장화의 수염 난 어부가 낚싯대를 두 손으로 들고 서 있음.
+공통 변형 : 지오메트리(정점 14,284 · 삼각형 19,868) 원형 그대로 보존, 텍스처(2048² 3장)만 축소 — diffuse 1024² JPEG q84 · ORM 512² JPEG q80 · normal 1024² JPEG q86.
+            실치수 그대로(폭 0.851 × 높이 1.914 × 깊이 0.654 m) · 원점=몸 중심, 발바닥 y=-0.955.
+            게임 내 사용: ① HUD "몸 보기" 3인칭 확인 뷰에서 전신(전체 19,868삼각형) ② 1인칭(FPH)에서는 같은 지오메트리에서
+            삼각형 중심 y ≤ -0.12(코트 자락·바지·장화 = 7,000삼각형)만 남긴 '하체 메시'를 런타임에 만들어 플레이어 발밑에 배치(시선을 아래로 내릴 때만 보임 · 1인칭 시야 무가림).
+char-body.glb — Mint (mint.gg) "Fisherman Character" — CC0 1.0 (원본 slug: fisherman-character)
+  원본 파일  : 1513624 B · SHA-256 b50ce68b5152d8e6a905627be5a2ef221c95eb661f6268f3cc103361a9e12b9e
+  동봉 파일  : 858524 B · SHA-256 4ce7dc016a7d5d31856054ab2f303ef73ae5ab5aac966d3034d62524dffbdb18
+  구성       : 14,284정점 / 19,868삼각형 · 정적(리그·애니메이션 없음) · 0.819 MB. 1인칭 하체 파생 메시 7,000삼각형(런타임 생성, 별도 파일 없음).
+
+================================================================================
+9. v4.0.14 요약
+================================================================================
+ - 동봉 models/*.glb = 29종 (v4.0.13의 28종 + 어부 캐릭터 몸 char-body.glb 1종).
+ - v4.0.14 손 포즈 3종(hand-grip/hand-pinch/hand-fist)은 v4.0.13과 같은 파일 그대로이며, 게임 배율만 0.145 → 0.125로 조정(손 크기 피드백).
+   charge 왼손(버트 파지)은 hand-grip.glb을 X 미러(lgrip)로 재사용 — hand-fist.glb은 후보(F.use='fist')로 동봉 유지.
+ - CC0 1.0(출처 표기 불요 — 설정 크레딧에 자발적 표기 유지): fishing-rod(Grab3D), fishing-reel·seagull·grey-heron·mallard-duck(Mint), fish 18종(Mint), hand(WillItBlender), hand-grip·hand-pinch·hand-fist(Mint), char-body(Fisherman Character, Mint).
  - CC BY 4.0(출처 표기 필수): mallard-fly(Mallard by Animundo).
  - 이 게임은 원본 에셋을 변형해 사용했으며, 위 변형 내역을 함께 고지합니다.
